@@ -1,0 +1,758 @@
+[
+  {
+    "path": "ava-zero_avartha_2026-11-19/benchmark-submission.json",
+    "size": 414358,
+    "sha256": "b96bdf825ed74465545724cffa7bf3dd22ac9ba675899752eb60c5cbe7d26378",
+    "git": "e5cc2e03cbc345a4a97e549d352dcb7870cad23d"
+  },
+  {
+    "path": "ava-zero_avartha_2026-11-19/benchmark-metadata.json",
+    "size": 1464,
+    "sha256": "eabf21853022c4f0d2bf1b0bd939b35e5b56196514fe50bf320a89ec7243862b",
+    "git": "6d489fcb1e4a6af7e1ff37a2a2925c6e3bc34dd8"
+  },
+  {
+    "path": "ava-zero_avartha_2026-11-19/benchmark-quality.json",
+    "size": 380926,
+    "sha256": "425b7db9746a632d7239dc3f4eee41c2330bd4a7ee46b7db385b9ef7ba6014c3",
+    "git": "2d956a2ea28d917008a8838c2e7c4e5013a4309f"
+  },
+  {
+    "path": "gemini-3-8-live-extended-thinking_google_2026-10-07/benchmark-submission.json",
+    "size": 414502,
+    "sha256": "d1a5274d4b06c549a23d5532aafed199626300863375a5d7be6c4ed9c08c0592",
+    "git": "0ba13c755dc0563391934ae67a484a80b8a95ca5"
+  },
+  {
+    "path": "gemini-3-8-live-extended-thinking_google_2026-10-07/benchmark-metadata.json",
+    "size": 1029,
+    "sha256": "f5f431f2211f4cada74cf38a74ae00b2e0b0fd7df059d9a8cbd7405723b1a617",
+    "git": "d47a0f73970c00b1403e8ae5bfdd1e25c6f6c6c8"
+  },
+  {
+    "path": "gemini-3-8-live-extended-thinking_google_2026-10-07/benchmark-quality.json",
+    "size": 380187,
+    "sha256": "02ecf2326668e143dbdf92ceeb24dfb325da3a5e133db4bb8cdf9438229a8b9f",
+    "git": "fa0bd118d1c3b46b80b8524cbf1b4d919beb9a8e"
+  },
+  {
+    "path": "gpt-live-1_openai_2026-10-20/benchmark-submission.json",
+    "size": 414498,
+    "sha256": "6ca69a56fc4d8b518c0e49d97a8b468b8885633b8d4194ffe9e2b29dc3f12f1d",
+    "git": "23cc0100977a0fb3b1a9033b0ab4a422e2eb896a"
+  },
+  {
+    "path": "gpt-live-1_openai_2026-10-20/benchmark-metadata.json",
+    "size": 915,
+    "sha256": "1811d8e3752d3070d15fbd1628dafd5314fb7395d3ef69b6e74defd5004aa0c4",
+    "git": "4006eabf14945ad9702498915cc270b4571b32cd"
+  },
+  {
+    "path": "gpt-live-1_openai_2026-10-20/benchmark-quality.json",
+    "size": 376971,
+    "sha256": "cd227b0cd237d0bb84df201c6ad2f309bca27319375301041baa5670af8509a4",
+    "git": "b1d2ec7404cc7904effbf4dd981f537ffe9b2c98"
+  },
+  {
+    "path": "grok-voice-think-fast-2-0_xai_2026-10-20/benchmark-submission.json",
+    "size": 414384,
+    "sha256": "64d959acd4cc26e9b3ec7b503bb923eb9605ff9ca2dc0074ba0a42ac382d5d67",
+    "git": "d720527e2270a7b254e47a76de5bc98b261bdb2b"
+  },
+  {
+    "path": "grok-voice-think-fast-2-0_xai_2026-10-20/benchmark-metadata.json",
+    "size": 876,
+    "sha256": "638e5acc375fe5b4e3087ad39867b2cffb4d7d8ee8555fd81f9097cad770081c",
+    "git": "5daf3b1d9897bbbfa99a007449f54ce99b08de83"
+  },
+  {
+    "path": "grok-voice-think-fast-2-0_xai_2026-10-20/benchmark-quality.json",
+    "size": 380030,
+    "sha256": "b4c2366439d007d990844b096b67e3956a28df6f395a99cc7a1b8e95afb8ee43",
+    "git": "740d1f5175c44a25efb71d4e6080951ca161f06f"
+  },
+  {
+    "path": "phonic-1-1_phonic_2026-11-23/benchmark-submission.json",
+    "size": 474741,
+    "sha256": "43cde600bed149edd6d3a93cf349ff92d931661a00fb09b251be7b697050db47",
+    "git": "83e2bb5821cc6d945282e789cc219fbba9c35130"
+  },
+  {
+    "path": "phonic-1-1_phonic_2026-11-23/benchmark-metadata.json",
+    "size": 909,
+    "sha256": "bdae8d8a6bdf86397d9a3e4a6c1e5a688627141d379c2f153ebdfbe502922207",
+    "git": "8a804e76f9783fbb0c49a905dea6e0f2a87512a8"
+  },
+  {
+    "path": "phonic-1-1_phonic_2026-11-23/benchmark-quality.json",
+    "size": 381011,
+    "sha256": "93ebb70683de4c04228a8b7f6733105541dadb7f42d0caa68c813469d4e1bb05",
+    "git": "c1376534d23b3688ec2397437e0dac5e670a9ee9"
+  },
+  {
+    "path": "phonic-1_phonic_2026-10-29/benchmark-submission.json",
+    "size": 474853,
+    "sha256": "cf402d16f1773ce3d000de43a408e51e0a6f016c83ef81da6d3112613745fa75",
+    "git": "652ffa797fd3e71f1881614cdf3294bf201a3b6a"
+  },
+  {
+    "path": "phonic-1_phonic_2026-10-29/benchmark-metadata.json",
+    "size": 836,
+    "sha256": "3399df3ce925bc6609b174667a7e5adbec230553d5c76b1dc783c6ece23359ed",
+    "git": "9b9766b173fb7d6bda202af7b878a5cf48fab33a"
+  },
+  {
+    "path": "phonic-1_phonic_2026-10-29/benchmark-quality.json",
+    "size": 380933,
+    "sha256": "0beeead840a02bd57a5618408798195cd0f1d328390e80a5bc194325add9ba70",
+    "git": "9e5c5a726412b897cc684f0288284ea422e19d1e"
+  },
+  {
+    "path": "ava-zero_avartha_2026-11-19/trajectories/en/airline/results.json",
+    "size": 555836,
+    "sha256": "46d50182644bc607a854fe0e2f47003ffba289cb377bf5338b8f68a324a20e49",
+    "git": null
+  },
+  {
+    "path": "ava-zero_avartha_2026-11-19/trajectories/en/retail/results.json",
+    "size": 568921,
+    "sha256": "46d02abb2786bd66118fef8b7324ae43098edf256cec7961eb29043ca1ca8c41",
+    "git": null
+  },
+  {
+    "path": "ava-zero_avartha_2026-11-19/trajectories/en/telecom/results.json",
+    "size": 982924,
+    "sha256": "364e61b1aa2a3c68754a857fdf42d5132dba3dcd1bb97d96152d812921d0c447",
+    "git": null
+  },
+  {
+    "path": "ava-zero_avartha_2026-11-19/trajectories/es/airline/results.json",
+    "size": 964282,
+    "sha256": "e6bbb4da003048e7e86f5356d4e5dfaeb49e91762798e1c8ddb5c1b2c79facbb",
+    "git": null
+  },
+  {
+    "path": "ava-zero_avartha_2026-11-19/trajectories/es/retail/results.json",
+    "size": 990811,
+    "sha256": "ff74c20b29f9279d6be352a55c63af9c9b4abe46bc259b448f9bb6b9fbc6175e",
+    "git": null
+  },
+  {
+    "path": "ava-zero_avartha_2026-11-19/trajectories/es/telecom/results.json",
+    "size": 1421386,
+    "sha256": "c7cbcda0913f8bddf1bcf177919b36620e56e4b6b77a53f001732109f755ee32",
+    "git": null
+  },
+  {
+    "path": "ava-zero_avartha_2026-11-19/trajectories/pt/airline/results.json",
+    "size": 1007350,
+    "sha256": "2d1ac530a84f10f107d293331a482cbdb60f95957c655e3332e81267c70fbad0",
+    "git": null
+  },
+  {
+    "path": "ava-zero_avartha_2026-11-19/trajectories/pt/retail/results.json",
+    "size": 1041537,
+    "sha256": "cc22b2cce04ae4903ed754110c4169e31cc03a72713590188846ee9d914915ad",
+    "git": null
+  },
+  {
+    "path": "ava-zero_avartha_2026-11-19/trajectories/pt/telecom/results.json",
+    "size": 1478905,
+    "sha256": "66c5b8b44be4e075695ae8efe0d41c34b298311ce133c7e4c57624ff67d0234d",
+    "git": null
+  },
+  {
+    "path": "ava-zero_avartha_2026-11-19/trajectories/hi/airline/results.json",
+    "size": 1279008,
+    "sha256": "e618c52d8b80d4058a70a74780cfccfb2076e6b1629d41a44f369175d20f2225",
+    "git": null
+  },
+  {
+    "path": "ava-zero_avartha_2026-11-19/trajectories/hi/retail/results.json",
+    "size": 1358809,
+    "sha256": "279a878be48df2e90400820bc8ce414dc576d4e478fe6900d17b22852a20ade5",
+    "git": null
+  },
+  {
+    "path": "ava-zero_avartha_2026-11-19/trajectories/hi/telecom/results.json",
+    "size": 1776262,
+    "sha256": "d98315048db5b0474b550afd7005846132aa4b07757c3cdd016c15820d13c5bc",
+    "git": null
+  },
+  {
+    "path": "ava-zero_avartha_2026-11-19/trajectories/ko/airline/results.json",
+    "size": 1100068,
+    "sha256": "f0e417425fc9bf557c02cb2f595896c6a98dbf133970d5d4bbae479ef8d297f6",
+    "git": null
+  },
+  {
+    "path": "ava-zero_avartha_2026-11-19/trajectories/ko/retail/results.json",
+    "size": 1143900,
+    "sha256": "6c7e176010ab0eaa6ce76e52980af8000ebf74d1a3478c9a52e0de0cd0feef11",
+    "git": null
+  },
+  {
+    "path": "ava-zero_avartha_2026-11-19/trajectories/ko/telecom/results.json",
+    "size": 1575270,
+    "sha256": "76c97dc3a3e227b6ee17c9a1050017acb654bcf1ad79efee023b5878d657aaee",
+    "git": null
+  },
+  {
+    "path": "ava-zero_avartha_2026-11-19/trajectories/zh/airline/results.json",
+    "size": 1042729,
+    "sha256": "0eda81b3247a1bb21e88e54f0f38cb6e781d7d839db4de4b9cd8a28e2bf9beb7",
+    "git": null
+  },
+  {
+    "path": "ava-zero_avartha_2026-11-19/trajectories/zh/retail/results.json",
+    "size": 1082014,
+    "sha256": "8d60d3c7232e1af59a5eeb855dadd3a15f414d942211518675e3ccd95e5cfbe4",
+    "git": null
+  },
+  {
+    "path": "ava-zero_avartha_2026-11-19/trajectories/zh/telecom/results.json",
+    "size": 1527955,
+    "sha256": "0847b7157d4dea901c2b5449ed5f2dfd28d7a33beac392ec7943ebb01359e686",
+    "git": null
+  },
+  {
+    "path": "gemini-3-8-live-extended-thinking_google_2026-10-07/trajectories/en/airline/results.json",
+    "size": 554117,
+    "sha256": "098cd566a094591a3fd4e074082ad3c68adc599a90649ee261dca61065a74452",
+    "git": null
+  },
+  {
+    "path": "gemini-3-8-live-extended-thinking_google_2026-10-07/trajectories/en/retail/results.json",
+    "size": 567155,
+    "sha256": "312bcf72f87987022df51164760c3527f7a66526836d7623ae5c0f55a41861b3",
+    "git": null
+  },
+  {
+    "path": "gemini-3-8-live-extended-thinking_google_2026-10-07/trajectories/en/telecom/results.json",
+    "size": 981082,
+    "sha256": "3f6ae29653a67902368dae0ec9f8f6546595ec87aa206187a29f2a2c9f1fec11",
+    "git": null
+  },
+  {
+    "path": "gemini-3-8-live-extended-thinking_google_2026-10-07/trajectories/es/airline/results.json",
+    "size": 922477,
+    "sha256": "b219491530ad58b4a06b8af837e2cc62188ae175a393daa2ff45a771fd81f90e",
+    "git": null
+  },
+  {
+    "path": "gemini-3-8-live-extended-thinking_google_2026-10-07/trajectories/es/retail/results.json",
+    "size": 944228,
+    "sha256": "81ea7a4f06cc2886aec56290b91005ac35fe02bbb29312e7a2be834910c08a99",
+    "git": null
+  },
+  {
+    "path": "gemini-3-8-live-extended-thinking_google_2026-10-07/trajectories/es/telecom/results.json",
+    "size": 1373504,
+    "sha256": "6884a8240d84514626f6ad8c1267bb90e146890b1336fda9695c585b4f2768dd",
+    "git": null
+  },
+  {
+    "path": "gemini-3-8-live-extended-thinking_google_2026-10-07/trajectories/pt/airline/results.json",
+    "size": 959374,
+    "sha256": "43a308b18a592a31f04ba8269641de6ee904ac8017590a48ac340823a0764a80",
+    "git": null
+  },
+  {
+    "path": "gemini-3-8-live-extended-thinking_google_2026-10-07/trajectories/pt/retail/results.json",
+    "size": 989917,
+    "sha256": "9401f95744861a76e838d861a916e2e00a04b6cebe37fd268ff099c456b70293",
+    "git": null
+  },
+  {
+    "path": "gemini-3-8-live-extended-thinking_google_2026-10-07/trajectories/pt/telecom/results.json",
+    "size": 1427511,
+    "sha256": "491be13b47fc57731e32f3df130dee89964d8bc3755c6ebf064e67b2f5bd7a53",
+    "git": null
+  },
+  {
+    "path": "gemini-3-8-live-extended-thinking_google_2026-10-07/trajectories/hi/airline/results.json",
+    "size": 1038573,
+    "sha256": "f44748bf60a0b1a01133173e31fe9c41b8896debbbdeaf53bfa4d5683241121f",
+    "git": null
+  },
+  {
+    "path": "gemini-3-8-live-extended-thinking_google_2026-10-07/trajectories/hi/retail/results.json",
+    "size": 1110126,
+    "sha256": "26c41a268a290c71f4c1b208c5df6206dfd68c9105e9bb70c96ff423d065a381",
+    "git": null
+  },
+  {
+    "path": "gemini-3-8-live-extended-thinking_google_2026-10-07/trajectories/hi/telecom/results.json",
+    "size": 1509883,
+    "sha256": "e0133ddb0107f96b5dd4e0d7e6f5db8c3fe4a456671faeaedec32b177d3278e8",
+    "git": null
+  },
+  {
+    "path": "gemini-3-8-live-extended-thinking_google_2026-10-07/trajectories/ko/airline/results.json",
+    "size": 918285,
+    "sha256": "b4641d4f072e73f82254694d427ca428080f210b28e3d98bd8883d24dd425e3f",
+    "git": null
+  },
+  {
+    "path": "gemini-3-8-live-extended-thinking_google_2026-10-07/trajectories/ko/retail/results.json",
+    "size": 1143900,
+    "sha256": "968fe2603907be17e8f168aa94a69dc6d913855102b50999134994b46fd63b8a",
+    "git": null
+  },
+  {
+    "path": "gemini-3-8-live-extended-thinking_google_2026-10-07/trajectories/ko/telecom/results.json",
+    "size": 1376584,
+    "sha256": "a119fb50d0c48b7f7680e90af522f88420e8bb724b9858bbbba55469789508e3",
+    "git": null
+  },
+  {
+    "path": "gemini-3-8-live-extended-thinking_google_2026-10-07/trajectories/zh/airline/results.json",
+    "size": 889154,
+    "sha256": "6d758e5255669b65eca2663b5acf6d59f10bbd4525f37b37e21a2f2eae8f14ec",
+    "git": null
+  },
+  {
+    "path": "gemini-3-8-live-extended-thinking_google_2026-10-07/trajectories/zh/retail/results.json",
+    "size": 920745,
+    "sha256": "944f0d2f23264da8b8a59b86c06bb2b4ad5d36da6ba6ea449650d32d66d5bf45",
+    "git": null
+  },
+  {
+    "path": "gemini-3-8-live-extended-thinking_google_2026-10-07/trajectories/zh/telecom/results.json",
+    "size": 1360008,
+    "sha256": "75526e9233a5af4713c2f810edf7f2cf1c94ec4a4ce61e8304d87e3804493ca3",
+    "git": null
+  },
+  {
+    "path": "gpt-live-1_openai_2026-10-20/trajectories/en/airline/results.json",
+    "size": 555292,
+    "sha256": "b05bdd364203bcd904dd2fb7f7a6cdfaebd66b88b95314ca6bf1e10b7a212aac",
+    "git": null
+  },
+  {
+    "path": "gpt-live-1_openai_2026-10-20/trajectories/en/retail/results.json",
+    "size": 568413,
+    "sha256": "0baf64fd59206039030564ebf3fa7168ccffe3a237724d6d244f3ef50186231c",
+    "git": null
+  },
+  {
+    "path": "gpt-live-1_openai_2026-10-20/trajectories/en/telecom/results.json",
+    "size": 982406,
+    "sha256": "d61611ff9f51f62b127aadf8f2e5248a77c55f5b0d4cf78279d76513b21bf8bd",
+    "git": null
+  },
+  {
+    "path": "gpt-live-1_openai_2026-10-20/trajectories/es/airline/results.json",
+    "size": 963764,
+    "sha256": "7b09dab749e48af1bf75638558d00283c720ebe8c00aebbf4e670e0e443e632d",
+    "git": null
+  },
+  {
+    "path": "gpt-live-1_openai_2026-10-20/trajectories/es/retail/results.json",
+    "size": 990272,
+    "sha256": "c7018a003c9a3e6f4bdf02f07768da31aa1dc0f0999cf19aaaf2af1bda17788e",
+    "git": null
+  },
+  {
+    "path": "gpt-live-1_openai_2026-10-20/trajectories/es/telecom/results.json",
+    "size": 1420851,
+    "sha256": "e6a6db2452a4519eee6d67b9feaf83e728ce19d5bbfd0cd01a0ea44b4d6f730a",
+    "git": null
+  },
+  {
+    "path": "gpt-live-1_openai_2026-10-20/trajectories/pt/airline/results.json",
+    "size": 1006841,
+    "sha256": "2cd06778b4870917ab7c90cfe3237498399acf34338115c25ec7118a6d452919",
+    "git": null
+  },
+  {
+    "path": "gpt-live-1_openai_2026-10-20/trajectories/pt/retail/results.json",
+    "size": 1041033,
+    "sha256": "9538d9a02083471535a6d7af60c0ca0224f1968c4b737973f4d7461d232c421a",
+    "git": null
+  },
+  {
+    "path": "gpt-live-1_openai_2026-10-20/trajectories/pt/telecom/results.json",
+    "size": 1478403,
+    "sha256": "ed54db48b922d85c5bb9c570323c89ef8ee4d72c0a56e4cbcc7763ca9d44e840",
+    "git": null
+  },
+  {
+    "path": "gpt-live-1_openai_2026-10-20/trajectories/hi/airline/results.json",
+    "size": 1278496,
+    "sha256": "19515f02ab89ddda59276c64d459391e7e4e4c43f71dd90d21a3a8f3a7077d72",
+    "git": null
+  },
+  {
+    "path": "gpt-live-1_openai_2026-10-20/trajectories/hi/retail/results.json",
+    "size": 1358295,
+    "sha256": "915e6320eb21f827ff1bd625a4dc45e3bf7c13b3952bae7889b94e6c840921fc",
+    "git": null
+  },
+  {
+    "path": "gpt-live-1_openai_2026-10-20/trajectories/hi/telecom/results.json",
+    "size": 1775749,
+    "sha256": "3ce80e0e47388e97d6e8218c3d9d17df387566451da847f352ebb996fc968e83",
+    "git": null
+  },
+  {
+    "path": "gpt-live-1_openai_2026-10-20/trajectories/ko/airline/results.json",
+    "size": 1099520,
+    "sha256": "234cddfe30d157b2db0fa228c36e303e8667b5f832bc8091c8a53aa7fd2efb80",
+    "git": null
+  },
+  {
+    "path": "gpt-live-1_openai_2026-10-20/trajectories/ko/retail/results.json",
+    "size": 1143372,
+    "sha256": "f22e540d724a00f17d7f2ac22bab08f6ab7594818d38ba5d456d2aa19858b03e",
+    "git": null
+  },
+  {
+    "path": "gpt-live-1_openai_2026-10-20/trajectories/ko/telecom/results.json",
+    "size": 1574761,
+    "sha256": "8aa496342e34652c37df74eec37dcb5861f5aed6a017e099bee85408061c33d1",
+    "git": null
+  },
+  {
+    "path": "gpt-live-1_openai_2026-10-20/trajectories/zh/airline/results.json",
+    "size": 1042191,
+    "sha256": "34d0494bff7499f11f7234d946768e749a9382605f6e32c94c949d8794b496ba",
+    "git": null
+  },
+  {
+    "path": "gpt-live-1_openai_2026-10-20/trajectories/zh/retail/results.json",
+    "size": 1081475,
+    "sha256": "a461f15b848d84c81d8257622a47b6e0bacaad6d77f4f6574d96fce84c264a93",
+    "git": null
+  },
+  {
+    "path": "gpt-live-1_openai_2026-10-20/trajectories/zh/telecom/results.json",
+    "size": 1527398,
+    "sha256": "d4f25713523ce51919b5e0fc0cf4536b23c5b8a996e168882aa5255a84f704f5",
+    "git": null
+  },
+  {
+    "path": "grok-voice-think-fast-2-0_xai_2026-10-20/trajectories/en/airline/results.json",
+    "size": 555475,
+    "sha256": "0d2e7d6a2b1b3257272e8677e5d3662356c647d52ebf2e753f8784826460a527",
+    "git": null
+  },
+  {
+    "path": "grok-voice-think-fast-2-0_xai_2026-10-20/trajectories/en/retail/results.json",
+    "size": 568614,
+    "sha256": "32babc49e49c1e6ddcb7aef720d1f3e2586292b41bcf3bf7166b1d22cc40817b",
+    "git": null
+  },
+  {
+    "path": "grok-voice-think-fast-2-0_xai_2026-10-20/trajectories/en/telecom/results.json",
+    "size": 982595,
+    "sha256": "9e45761e3241e3ffac5a91ff954130277e4641270d211f10936390db169fc09d",
+    "git": null
+  },
+  {
+    "path": "grok-voice-think-fast-2-0_xai_2026-10-20/trajectories/es/airline/results.json",
+    "size": 964038,
+    "sha256": "2dfa3b46d0abac3d73a625e515a501560859e56adce1febe08489706cb2b3f43",
+    "git": null
+  },
+  {
+    "path": "grok-voice-think-fast-2-0_xai_2026-10-20/trajectories/es/retail/results.json",
+    "size": 990522,
+    "sha256": "572eb3f5082bbf81cfd96836ff28640c9e674e347e71653309aa8a699ba4b7b3",
+    "git": null
+  },
+  {
+    "path": "grok-voice-think-fast-2-0_xai_2026-10-20/trajectories/es/telecom/results.json",
+    "size": 1421025,
+    "sha256": "764311a5896d6976d1ffdb673c363735d5b3f7b7905ab85a6228344e1ff6e54e",
+    "git": null
+  },
+  {
+    "path": "grok-voice-think-fast-2-0_xai_2026-10-20/trajectories/pt/airline/results.json",
+    "size": 1007111,
+    "sha256": "6eb4d8fb746cf023d21420fa925b8cfd4f42e46856225e54c95edf8446814532",
+    "git": null
+  },
+  {
+    "path": "grok-voice-think-fast-2-0_xai_2026-10-20/trajectories/pt/retail/results.json",
+    "size": 1041239,
+    "sha256": "00faaf43cd5d6e300361970ec7ee7e401a8ebb740d009fcc6a0fecd88908caaa",
+    "git": null
+  },
+  {
+    "path": "grok-voice-think-fast-2-0_xai_2026-10-20/trajectories/pt/telecom/results.json",
+    "size": 1478636,
+    "sha256": "ef6a7a1a2cc09805230cde43a417098cb0d36bea26ff767924cc892d3c7166a1",
+    "git": null
+  },
+  {
+    "path": "grok-voice-think-fast-2-0_xai_2026-10-20/trajectories/hi/airline/results.json",
+    "size": 1278772,
+    "sha256": "e74a4e40579d8573d28a55cf420c9e64f9b2412427a0143cc7bad6848322170d",
+    "git": null
+  },
+  {
+    "path": "grok-voice-think-fast-2-0_xai_2026-10-20/trajectories/hi/retail/results.json",
+    "size": 1358516,
+    "sha256": "e206f97657ee79e2f9a3763d4673a160e481bec85058ee6a44179cb445dab16c",
+    "git": null
+  },
+  {
+    "path": "grok-voice-think-fast-2-0_xai_2026-10-20/trajectories/hi/telecom/results.json",
+    "size": 1775988,
+    "sha256": "5d28d74c2228a1002e40fd459a03f25777367b1225a1d721dcd0cf0e179a43c2",
+    "git": null
+  },
+  {
+    "path": "grok-voice-think-fast-2-0_xai_2026-10-20/trajectories/ko/airline/results.json",
+    "size": 1099806,
+    "sha256": "54092f2b4946ba995abcb8431f78564039dee80d053c9e174c606c446700a4b7",
+    "git": null
+  },
+  {
+    "path": "grok-voice-think-fast-2-0_xai_2026-10-20/trajectories/ko/retail/results.json",
+    "size": 1143626,
+    "sha256": "ec20f452308bd9a93384613aec6e9e711ade74934d90df2e99e97cd8138b192c",
+    "git": null
+  },
+  {
+    "path": "grok-voice-think-fast-2-0_xai_2026-10-20/trajectories/ko/telecom/results.json",
+    "size": 1574953,
+    "sha256": "6ce8068e0f21fc93196b2280c1f330006684d6254cf2899ab64a50ad7d91d15d",
+    "git": null
+  },
+  {
+    "path": "grok-voice-think-fast-2-0_xai_2026-10-20/trajectories/zh/airline/results.json",
+    "size": 1042401,
+    "sha256": "6709e145e96c1a0fffdb8aa318714d94ccde442b34be4a14e397baa13ebdb6ad",
+    "git": null
+  },
+  {
+    "path": "grok-voice-think-fast-2-0_xai_2026-10-20/trajectories/zh/retail/results.json",
+    "size": 1081647,
+    "sha256": "bab36610b70b1bbe7a2f11a9d961397b0dd85a63068e9a0ace5ec65a43e98f70",
+    "git": null
+  },
+  {
+    "path": "grok-voice-think-fast-2-0_xai_2026-10-20/trajectories/zh/telecom/results.json",
+    "size": 1527637,
+    "sha256": "658402b6b574eef66430ad3da35a707f142e02b9137df6e1acac0d52999811f7",
+    "git": null
+  },
+  {
+    "path": "phonic-1-1_phonic_2026-11-23/trajectories/en/airline/results.json",
+    "size": 555754,
+    "sha256": "7ea8276e19a295cafa7731dac8316b6c68f458d18a257019f9a0539ffd3d2431",
+    "git": null
+  },
+  {
+    "path": "phonic-1-1_phonic_2026-11-23/trajectories/en/retail/results.json",
+    "size": 568936,
+    "sha256": "42330d4fa0ad322bb27dddc76cdc9e8704e8e09ade4d7f2dd02bedcff8bc1e18",
+    "git": null
+  },
+  {
+    "path": "phonic-1-1_phonic_2026-11-23/trajectories/en/telecom/results.json",
+    "size": 982937,
+    "sha256": "6a62784ad9cd4c8e71a8734c3e3bc3d01e15e1c1c40160c235cbd8cfa0a9e3a2",
+    "git": null
+  },
+  {
+    "path": "phonic-1-1_phonic_2026-11-23/trajectories/es/airline/results.json",
+    "size": 964276,
+    "sha256": "9deb1f3080ab272430d3188967bc2c7b6f823a5d6ef180da9d41e4a9c493bb11",
+    "git": null
+  },
+  {
+    "path": "phonic-1-1_phonic_2026-11-23/trajectories/es/retail/results.json",
+    "size": 990695,
+    "sha256": "596e5f8fada45679edf46e91fb07718c67dec63e0659b6db54f12fd4ceb3e189",
+    "git": null
+  },
+  {
+    "path": "phonic-1-1_phonic_2026-11-23/trajectories/es/telecom/results.json",
+    "size": 1421331,
+    "sha256": "01e4c08aa959b7a7cee9d48e3776c5001d976111b2798f66f2a558c6b4d1b1ab",
+    "git": null
+  },
+  {
+    "path": "phonic-1-1_phonic_2026-11-23/trajectories/pt/airline/results.json",
+    "size": 1007322,
+    "sha256": "36a61e531a88a3e6eb96b431da24a489c34a4f26044c7b48b29eb4a1164d923c",
+    "git": null
+  },
+  {
+    "path": "phonic-1-1_phonic_2026-11-23/trajectories/pt/retail/results.json",
+    "size": 1041536,
+    "sha256": "c251790cfe52ebeec75e695a2f1679ab77ea0e1612464114dbe045479d79554d",
+    "git": null
+  },
+  {
+    "path": "phonic-1-1_phonic_2026-11-23/trajectories/pt/telecom/results.json",
+    "size": 1478918,
+    "sha256": "34855bc598623ce89380e7fdfe1d76ca8a678f7cf098f7bb06e79edc5d7a937b",
+    "git": null
+  },
+  {
+    "path": "phonic-1-1_phonic_2026-11-23/trajectories/hi/airline/results.json",
+    "size": 1279001,
+    "sha256": "8657fd48dadab9ac0f89be87fd210f28b8b9164f22f2656540ed29d6b0ee9b54",
+    "git": null
+  },
+  {
+    "path": "phonic-1-1_phonic_2026-11-23/trajectories/hi/retail/results.json",
+    "size": 1358772,
+    "sha256": "83a6f773b284b9336dcff88c2d24aea2bca35cfd47198bc9876e03873a19c6ca",
+    "git": null
+  },
+  {
+    "path": "phonic-1-1_phonic_2026-11-23/trajectories/hi/telecom/results.json",
+    "size": 1776246,
+    "sha256": "f81b19ff130677986cfb1c4bb1e37b6df15895bc92a08592c11daaead1ef01c5",
+    "git": null
+  },
+  {
+    "path": "phonic-1-1_phonic_2026-11-23/trajectories/ko/airline/results.json",
+    "size": 1100121,
+    "sha256": "16224ad4982af2417932e11bd65ac0b10a8d32f6d4f3a06de7137bd9bbbd0fe7",
+    "git": null
+  },
+  {
+    "path": "phonic-1-1_phonic_2026-11-23/trajectories/ko/retail/results.json",
+    "size": 1143911,
+    "sha256": "0f4c1c3bf4dc2d8200fd429b6509b3acdbc72efb18dcf6d2f95b757d4de07641",
+    "git": null
+  },
+  {
+    "path": "phonic-1-1_phonic_2026-11-23/trajectories/ko/telecom/results.json",
+    "size": 1575238,
+    "sha256": "3002b1b1c04feaa06ddf14e7891f408f46951ad2a72538d40365631193b98caa",
+    "git": null
+  },
+  {
+    "path": "phonic-1-1_phonic_2026-11-23/trajectories/zh/airline/results.json",
+    "size": 1042676,
+    "sha256": "fc4fc00fc0427ea104c625b15bec2075bed648666c72b6bd76ac54eeec16cda2",
+    "git": null
+  },
+  {
+    "path": "phonic-1-1_phonic_2026-11-23/trajectories/zh/retail/results.json",
+    "size": 1082011,
+    "sha256": "bf01d14b0ad08e6433d16471c9772b43e1f94f231a7b148eb4d8a24f3c050a99",
+    "git": null
+  },
+  {
+    "path": "phonic-1-1_phonic_2026-11-23/trajectories/zh/telecom/results.json",
+    "size": 1527867,
+    "sha256": "9123f40d4aaff7526dbffb8f9a8afb497e714a3c623a9fc792c034326b9f7588",
+    "git": null
+  },
+  {
+    "path": "phonic-1_phonic_2026-10-29/trajectories/en/airline/results.json",
+    "size": 555756,
+    "sha256": "5706144ecf43fc58ed3d27631c748ce13d5a7f7d0c3b10e91ae9f713ca4919c2",
+    "git": null
+  },
+  {
+    "path": "phonic-1_phonic_2026-10-29/trajectories/en/retail/results.json",
+    "size": 568873,
+    "sha256": "794a7aac4906a7ce3b69636d36a089c7ffe092551101415dbf8a8f13a1e7dda7",
+    "git": null
+  },
+  {
+    "path": "phonic-1_phonic_2026-10-29/trajectories/en/telecom/results.json",
+    "size": 982911,
+    "sha256": "e727c8e56d55bf344cd37bc29d9eabc155c02e020dc8d055be8688bbc1d158ce",
+    "git": null
+  },
+  {
+    "path": "phonic-1_phonic_2026-10-29/trajectories/es/airline/results.json",
+    "size": 964266,
+    "sha256": "5055ea25a5ce1112274a6629100cb10abca3b1dc7b7c16d62fc01766eb2574b5",
+    "git": null
+  },
+  {
+    "path": "phonic-1_phonic_2026-10-29/trajectories/es/retail/results.json",
+    "size": 990795,
+    "sha256": "69d01cb28ddc26eab56aa4e305dac0bf6764fe2bf652e5105285787773ddba3d",
+    "git": null
+  },
+  {
+    "path": "phonic-1_phonic_2026-10-29/trajectories/es/telecom/results.json",
+    "size": 1421346,
+    "sha256": "f00b0e5e48aacae86806773100018a7423618848f6ad42c1f17428179bf4759a",
+    "git": null
+  },
+  {
+    "path": "phonic-1_phonic_2026-10-29/trajectories/pt/airline/results.json",
+    "size": 1007323,
+    "sha256": "1842f6dca4e6b501f0782f4ad00bea9898cbc3b25a751c9830844604b3f28127",
+    "git": null
+  },
+  {
+    "path": "phonic-1_phonic_2026-10-29/trajectories/pt/retail/results.json",
+    "size": 1041509,
+    "sha256": "dcab26210346274b754200724986a9dfef790ba64343187eab9a7551d1d03582",
+    "git": null
+  },
+  {
+    "path": "phonic-1_phonic_2026-10-29/trajectories/pt/telecom/results.json",
+    "size": 1478878,
+    "sha256": "243f7cb945bbd17e1904af1041d113b72283a4ce7c6f1cc1749f94fc6b462a39",
+    "git": null
+  },
+  {
+    "path": "phonic-1_phonic_2026-10-29/trajectories/hi/airline/results.json",
+    "size": 1279034,
+    "sha256": "13d99707e38349533b7bbf6ada387a7c81a8ccb4f812c393a871ad58bd0d7b6f",
+    "git": null
+  },
+  {
+    "path": "phonic-1_phonic_2026-10-29/trajectories/hi/retail/results.json",
+    "size": 1358780,
+    "sha256": "3cc977bb3ae95d550d8fdf076fa6a4e00ab95fe07bec49c17f23a2f0789ac11c",
+    "git": null
+  },
+  {
+    "path": "phonic-1_phonic_2026-10-29/trajectories/hi/telecom/results.json",
+    "size": 1776277,
+    "sha256": "fa30958f9c11db25543ee068b408650247759ef837531aef71307e557ff0260f",
+    "git": null
+  },
+  {
+    "path": "phonic-1_phonic_2026-10-29/trajectories/ko/airline/results.json",
+    "size": 1100056,
+    "sha256": "abb1f14cb6631b1db5d4a0fa355a8d000d4df32baa32749f76abee410d72b5b0",
+    "git": null
+  },
+  {
+    "path": "phonic-1_phonic_2026-10-29/trajectories/ko/retail/results.json",
+    "size": 1143837,
+    "sha256": "59bae03a9208e9e20fea7b22fcd0b2e3cc2f196b48183b495f1407eb05e682ca",
+    "git": null
+  },
+  {
+    "path": "phonic-1_phonic_2026-10-29/trajectories/ko/telecom/results.json",
+    "size": 1575224,
+    "sha256": "444a81608064cd55903ea961214dff85a98d156db1da16b64550f0541fc0d1bb",
+    "git": null
+  },
+  {
+    "path": "phonic-1_phonic_2026-10-29/trajectories/zh/airline/results.json",
+    "size": 1042666,
+    "sha256": "6bc9531f6587b1a6bbab0758b90a561d7292572b63018858eee3b6b15aac3786",
+    "git": null
+  },
+  {
+    "path": "phonic-1_phonic_2026-10-29/trajectories/zh/retail/results.json",
+    "size": 1081915,
+    "sha256": "eb76b7495f13756815da652960ae70bd013fbdeddfc1d001415b5a85b8894fe2",
+    "git": null
+  },
+  {
+    "path": "phonic-1_phonic_2026-10-29/trajectories/zh/telecom/results.json",
+    "size": 1527911,
+    "sha256": "929793a0a62bf79d87e461471cde2ad309aa1c13f31cfe1a611fdc40f7013865",
+    "git": null
+  }
+]

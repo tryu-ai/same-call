@@ -1,0 +1,22 @@
+Same Call
+© 2026 tryu-ai contributors
+New software and documentation are provided under the Apache License 2.0.
+This independent project was developed with AI assistance.
+
+Public source acknowledgements
+Sierra Research, τ-bench / tau2-bench, revision d92229001ad574251e4696545abcae1e74c3edaf
+https://github.com/sierra-research/tau2-bench/tree/d92229001ad574251e4696545abcae1e74c3edaf
+MIT notice reproduced in LICENSE-sierra.
+
+This study combines published task outcomes, per-call quality judgements and
+public simulation indexes for six standard voice-v2 submissions. Avartha,
+Google, OpenAI, xAI and Phonic are credited by their published submission
+names. The project computes new joint counts, uncertainty ranges, flag
+breakdowns and transition tables. Full inputs, unmodified hashes and links
+are identified in sources.json, sources.py and STUDY.md. No audio, call
+content, private inputs, customer information, contact fields, scenario text
+or simulation identifiers are distributed.
+
+The repository license applies to our additions. It does not grant rights
+to third-party media, models, hosted services or marks. Names identify the
+public sources. No affiliation, certification or endorsement is implied.

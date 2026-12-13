@@ -1,0 +1,2474 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Same Call · Did the same call pass all three checks?</title>
+<meta name="description" content="Two voice agents finished 786 of 900 simulated tasks each. Compare the same-call results across six submissions, then find retests in your own anonymous CSV. Local and open source.">
+<meta property="og:title" content="Both completed 786 tasks. What happens when you check the same call?">
+<meta property="og:description" content="Explore 5,400 simulated voice-agent trials, then compare your own releases offline.">
+<meta property="og:image" content="https://tryu-ai.github.io/same-call/preview.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<style>:root {
+  --bg: #f6f5ef;
+  --paper: #fffefa;
+  --ink: #162e2c;
+  --soft: #52645f;
+  --muted: #67716c;
+  --line: #d5dcd4;
+  --mint: #e2f3e9;
+  --green: #076759;
+  --dot: #137563;
+  --coral: #e36b46;
+  --brick: #a23e21;
+  --rose: #fbe5dc;
+  --fog: #dbe0dc;
+  --amber: #eca815;
+  --tint: #fff2cc;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --body: Inter, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 var(--body);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+button,
+select,
+.primary,
+.file {
+  border: 1px solid #c2ccc3;
+  background: var(--paper);
+  padding: 11px 15px;
+  cursor: pointer;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+button:hover,
+.file:hover,
+select:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+button:disabled {
+  opacity: 0.46;
+  cursor: default;
+}
+a:hover {
+  text-decoration: underline;
+}
+.primary {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+  padding: 14px 21px;
+}
+.primary:hover {
+  background: var(--green);
+  text-decoration: none;
+  color: white;
+}
+.link {
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+button:focus-visible,
+summary:focus-visible,
+a:focus-visible,
+select:focus-visible,
+.file:focus-within,
+input:focus-visible {
+  outline: 3px solid #007db8;
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-weight: 680;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(58px, 6.1vw, 82px);
+  line-height: 1;
+  letter-spacing: -0.065em;
+  margin: 26px 0 20px;
+}
+h1 em {
+  color: var(--green);
+  font:
+    italic 1.025em/1.12 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.055em;
+}
+:lang(zh) h1,
+:lang(zh) h2,
+:lang(zh) h3 {
+  letter-spacing: -0.032em;
+}
+:lang(zh) h1 {
+  font-size: clamp(38px, 4.35vw, 58px);
+  line-height: 1.28;
+}
+:lang(zh) h1 em {
+  font: inherit;
+  letter-spacing: inherit;
+}
+h2 {
+  font-size: clamp(32px, 3.5vw, 46px);
+  margin: 14px 0;
+}
+:lang(zh) h2 {
+  font-size: clamp(29px, 3.15vw, 42px);
+  line-height: 1.35;
+}
+h3 {
+  font-size: 23px;
+  line-height: 1.35;
+  margin: 0 0 10px;
+}
+p {
+  max-width: 76ch;
+}
+.bound {
+  width: min(1140px, 91%);
+  margin: auto;
+}
+.top,
+.top nav,
+.word,
+.row,
+.switch,
+.label,
+footer,
+.keys,
+.legend,
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+.top {
+  height: 80px;
+  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+}
+.word {
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.05em;
+}
+.top nav {
+  gap: 32px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.top nav a:hover {
+  color: var(--green);
+}
+.switch {
+  display: inline-flex;
+  gap: 0;
+  padding: 3px;
+  border-radius: 11px;
+  background: #e9ece5;
+  flex: none;
+}
+.switch button {
+  font-size: 13px;
+  min-height: 32px;
+  border-radius: 8px;
+  padding: 6px 14px;
+  border: 0;
+  background: none;
+  line-height: 1.3;
+}
+.switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+.label,
+.mini {
+  color: var(--green);
+  font: 600 12px/1.4 var(--mono);
+  letter-spacing: 0.055em;
+  white-space: pre-wrap;
+}
+.label {
+  gap: 9px;
+}
+.pulse {
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  background: var(--dot);
+  flex: none;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 0.89fr 1.11fr;
+  gap: 5%;
+  align-items: center;
+  padding-block: 54px;
+}
+.lead {
+  font-size: 18px;
+  line-height: 1.62;
+  letter-spacing: -0.01em;
+  color: #3e5752;
+}
+:lang(zh) .lead,
+:lang(zh) .note {
+  line-height: 1.82;
+}
+.intro .lead {
+  max-width: 39ch;
+}
+.row {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.intro .row {
+  margin: 27px 0 24px;
+  gap: 24px;
+}
+.note {
+  font-size: 14px;
+  color: var(--soft);
+  line-height: 1.65;
+  margin: 10px 0;
+  max-width: 90ch;
+  overflow-wrap: anywhere;
+}
+.intro .note {
+  font-size: 13px;
+  max-width: 48ch;
+}
+.print,
+.paper {
+  background: var(--paper);
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  box-shadow: 0 5px 18px #233e2e05;
+}
+.print {
+  padding: 24px 28px;
+  box-shadow: 0 13px 40px #162e2c0b;
+}
+.printHead {
+  justify-content: space-between;
+  gap: 8px;
+}
+.print .mini {
+  font-size: 11px;
+  color: var(--soft);
+}
+.plots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  margin: 16px 0;
+}
+.plots figure + figure {
+  position: relative;
+}
+.plots figure + figure:before {
+  position: absolute;
+  content: "";
+  left: -7.5%;
+  top: 4%;
+  height: 96%;
+  border-left: 1px solid var(--line);
+}
+.plots figcaption {
+  font-size: 17px;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+}
+.num {
+  font-size: clamp(33px, 3.4vw, 46px);
+  color: var(--green);
+  line-height: 1.15;
+  font-weight: 650;
+  letter-spacing: -0.045em;
+}
+.num small {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--soft);
+  margin-left: 6px;
+}
+.dots {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  margin: 15px 0 9px;
+}
+.miniCount {
+  display: flex;
+  justify-content: space-between;
+  gap: 3px;
+  flex-wrap: wrap;
+  color: var(--soft);
+  font-size: 12px;
+}
+.miniCount b {
+  color: var(--brick);
+}
+.keys {
+  gap: 7px 17px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.keys,
+.legend {
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.legend {
+  color: var(--soft);
+  margin-top: 7px;
+  display: block;
+  font-weight: 400;
+}
+.keys span:before,
+.swatch {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  display: inline-block;
+  vertical-align: 1px;
+  background: var(--color);
+  margin-right: 6px;
+}
+.strip {
+  background: var(--ink);
+  color: white;
+}
+.strip > div {
+  display: grid;
+  grid-template-columns: 0.68fr 1fr 1.2fr 1.2fr;
+  gap: 24px;
+  align-items: center;
+  padding-block: 28px;
+}
+.strip .mini {
+  color: #beeccd;
+}
+.strip span,
+.strip b {
+  display: block;
+}
+.strip span {
+  color: #d9e4df;
+  font-size: 14px;
+  margin-top: 3px;
+}
+.chapter {
+  margin: 0;
+  padding: 80px 0;
+  scroll-margin: 0;
+}
+.chapter + .chapter {
+  border-top: 1px solid var(--line);
+}
+.paper {
+  padding: 32px;
+  margin-top: 26px;
+}
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr auto;
+  gap: 16px;
+  align-items: end;
+}
+.filters.pair {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--soft);
+  min-width: 0;
+}
+select,
+input[type="number"] {
+  background: #fafbf7;
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+input[type="number"] {
+  height: 44px;
+  border: 1px solid #c2ccc3;
+  border-radius: 10px;
+  padding: 10px;
+}
+.scope {
+  color: var(--green);
+  background: #eff6ef;
+  border-radius: 12px;
+  padding: 15px 18px;
+  max-width: none;
+  font-size: 15px;
+  line-height: 1.58;
+  margin: 24px 0 16px;
+  font-weight: 530;
+}
+.scope b {
+  font-weight: 720;
+}
+.scope.caution {
+  background: var(--tint);
+  color: #714609;
+}
+.rrow {
+  display: grid;
+  grid-template-columns: 1.35fr 2fr 0.86fr 0.7fr 0.66fr;
+  gap: 20px;
+  align-items: center;
+  font-size: 16px;
+  text-align: right;
+  border-bottom: 1px solid #e4e8e1;
+  padding: 17px 0;
+}
+.rrow .product,
+.rrow .stack {
+  text-align: left;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.rrow .product b {
+  display: block;
+  font-weight: 640;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+.product span,
+.stack span,
+.cells small {
+  font-size: 12px;
+  color: var(--soft);
+  display: block;
+}
+.stack .base {
+  display: flex;
+  width: 100%;
+  height: 12px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--fog);
+}
+.stack .base div {
+  min-width: 0;
+  height: 100%;
+}
+.stack span {
+  margin-top: 5px;
+}
+.rrow.hd {
+  font-size: 13px;
+  color: var(--soft);
+  font-weight: 600;
+  padding: 4px 0 11px;
+}
+.cells {
+  font-weight: 580;
+}
+.rrow .ok {
+  color: var(--green);
+  font-weight: 700;
+}
+.rrow .bad {
+  color: var(--brick);
+}
+.rrow small {
+  display: none;
+}
+summary {
+  cursor: pointer;
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 630;
+  padding: 14px 0;
+  line-height: 1.45;
+}
+details {
+  margin-top: 10px;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font: inherit;
+  font-size: 14px;
+}
+th,
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  line-height: 1.4;
+}
+th {
+  font-size: 13px;
+  color: var(--soft);
+  font-weight: 550;
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+.scopeLinks {
+  display: grid;
+  gap: 9px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 18px 0;
+}
+.scopeLinks button {
+  font-size: 13px;
+  display: block;
+  text-align: left;
+  padding: 11px;
+  overflow-wrap: anywhere;
+  font-weight: 520;
+}
+.scopeLinks span {
+  display: block;
+  font-weight: 650;
+  color: var(--green);
+}
+.scopeLinks .warn {
+  background: var(--rose);
+  border-color: #f0c9bb;
+}
+.scopeLinks .warn span {
+  color: var(--brick);
+}
+
+.slim {
+  justify-content: space-between;
+  margin-top: 13px;
+}
+.slim button {
+  padding: 6px 10px;
+  font-size: 13px;
+  min-height: 36px;
+}
+.duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  margin: 28px 0 18px;
+  align-items: center;
+}
+.bigLine {
+  font-size: clamp(38px, 4vw, 52px);
+  font-weight: 680;
+  letter-spacing: -0.045em;
+  line-height: 1.25;
+  margin: 10px 0;
+}
+.bigLine b {
+  font-weight: 400;
+  color: #91a39a;
+}
+.miniGrid,
+.blended {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 16px 0 4px;
+}
+.miniGrid > div,
+.blended > div {
+  padding: 14px 15px;
+  border-radius: 10px;
+  background: #edf0e9;
+  font-size: 13px;
+  color: var(--soft);
+}
+.miniGrid b,
+.blended b {
+  font-size: 27px;
+  color: var(--ink);
+  display: block;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+.miniGrid div.lost,
+.matrix td.lost {
+  background: var(--rose);
+  color: var(--brick);
+}
+.miniGrid .lost b {
+  color: var(--brick);
+}
+.miniGrid div.won,
+.matrix td.won {
+  background: var(--mint);
+  color: var(--green);
+}
+.miniGrid .won b {
+  color: var(--green);
+}
+.matrix table {
+  border-collapse: separate;
+  border-spacing: 4px;
+  table-layout: fixed;
+}
+.matrix .note {
+  margin-bottom: 3px;
+}
+.matrix th,
+.matrix td {
+  border: none;
+  text-align: center;
+  padding: 13px 7px;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+}
+.matrix td {
+  font-size: 17px;
+  background: #f2f3ee;
+  font-weight: 570;
+}
+.matrix th:first-child {
+  text-align: left;
+}
+.matrix td.caution {
+  background: #fbf3dd;
+}
+.blend {
+  border-top: 1px dashed var(--line);
+  margin-top: 25px;
+  padding-top: 9px;
+}
+.mixControls {
+  margin: 17px 0;
+  gap: 25px;
+}
+.mixControls select {
+  min-width: 150px;
+}
+.grow {
+  flex: 1;
+}
+input[type="range"] {
+  min-height: 40px;
+  max-width: 100%;
+  accent-color: var(--green);
+  margin: 0;
+}
+output {
+  font-size: 27px;
+  color: var(--green);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  min-width: 3.5em;
+  text-align: right;
+  padding-top: 22px;
+}
+.blended {
+  grid-template-columns: 1fr 1fr;
+  margin: 12px 0;
+}
+.blended > div {
+  background: #eef3ee;
+}
+.blended b {
+  font-size: 20px;
+  margin: 5px 0;
+}
+.blended i {
+  font-style: normal;
+  color: var(--ink);
+  font-size: 14px;
+}
+.divider {
+  margin: 30px 0;
+  border-top: 1px solid var(--line);
+}
+.work {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  align-items: center;
+  margin: 20px 0;
+}
+.work .filters {
+  grid-template-columns: 1.6fr 0.9fr 0.8fr;
+  gap: 10px;
+}
+.answer {
+  background: var(--ink);
+  border-radius: 14px;
+  padding: 22px 26px;
+  color: #fff;
+}
+.answer b {
+  font-size: 28px;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+}
+.answer p {
+  color: #d6e6de;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.answer b strong {
+  color: #b7f2bf;
+}
+.answer.invalid {
+  background: #80391b;
+}
+.callout {
+  font-size: 17px;
+  font-weight: 660;
+}
+.localIntro {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 7%;
+}
+.localIntro .row {
+  margin-top: 15px;
+  align-items: end;
+}
+.file {
+  width: 100%;
+  padding: 19px 10px;
+  color: var(--green);
+  background: var(--mint);
+  border: 1px dashed var(--dot);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+pre {
+  background: #eff2eb;
+  max-width: 100%;
+  overflow: auto;
+  border-radius: 10px;
+  padding: 14px;
+  font: 13px/1.65 var(--mono);
+}
+.methods {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px 48px;
+  margin: 28px 0;
+}
+.methods h3 {
+  font-size: 18px;
+  color: var(--green);
+}
+.methods p {
+  color: var(--soft);
+  line-height: 1.75;
+  font-size: 15px;
+}
+#method .row {
+  gap: 25px;
+}
+footer {
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--soft);
+  padding: 23px 0 40px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+footer b {
+  font-size: 18px;
+  color: var(--ink);
+}
+@media (max-width: 1000px) {
+  .bound {
+    width: 92%;
+  }
+  .hero {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 4%;
+  }
+  h1 {
+    font-size: 6.6vw;
+  }
+  :lang(zh) h1 {
+    font-size: 4.25vw;
+  }
+  .print,
+  .paper {
+    padding: 21px;
+  }
+  .lead {
+    font-size: 17px;
+  }
+  .intro .row {
+    gap: 14px;
+  }
+  .switch button {
+    padding: 7px 11px;
+  }
+  .duo,
+  .work {
+    gap: 3%;
+  }
+  .miniGrid {
+    gap: 7px;
+  }
+  .miniGrid > div {
+    padding: 11px 10px;
+  }
+  .matrix th,
+  .matrix td {
+    padding: 11px 5px;
+  }
+  .work {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .rrow {
+    gap: 12px;
+  }
+  .rrow .product b {
+    font-size: 15px;
+  }
+  .rrow {
+    grid-template-columns: 1.35fr 1.55fr 0.66fr 0.68fr 0.56fr;
+  }
+  .strip > div {
+    grid-template-columns: 0.5fr 1fr 1.1fr 1.1fr;
+    gap: 16px;
+  }
+}
+@media (max-width: 800px) {
+  .top {
+    height: 67px;
+  }
+  .top nav {
+    display: none;
+  }
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-block: 34px;
+    gap: 23px;
+  }
+  .bound {
+    width: min(600px, 91%);
+  }
+  .intro .row {
+    margin: 19px 0;
+  }
+  .intro .note,
+  .intro .lead {
+    max-width: none;
+  }
+  .intro .note {
+    font-size: 12px;
+    margin-bottom: 0;
+  }
+  h1 {
+    font-size: clamp(48px, 12vw, 70px);
+    margin: 15px 0 12px;
+  }
+  :lang(zh) h1 {
+    font-size: clamp(33px, 8.3vw, 56px);
+  }
+  h2 {
+    font-size: 32px;
+  }
+  h3 {
+    font-size: 20px;
+  }
+  .lead {
+    font-size: 16px;
+  }
+  .num {
+    font-size: 38px;
+  }
+  .strip > div {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding-block: 21px;
+  }
+  .strip .mini {
+    grid-column: 1/-1;
+  }
+  .strip b {
+    font-size: 14px;
+  }
+  .strip span {
+    font-size: 13px;
+  }
+  .chapter {
+    padding: 52px 0;
+  }
+  .paper {
+    margin-top: 19px;
+  }
+  .filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 13px;
+  }
+  .filters:not(.pair):not(.cost) > button {
+    width: 105px;
+    justify-self: end;
+  }
+  .filters.pair {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+  .filters.pair label:first-child {
+    grid-column: 1/3;
+  }
+  .filters.pair label:last-child {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  .rrow {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 9px 11px;
+  }
+  .rrow .product,
+  .rrow .stack {
+    grid-column: 1/-1;
+  }
+  .rrow.hd {
+    display: none;
+  }
+  .rrow small {
+    display: block;
+    color: var(--soft);
+    font-size: 12px;
+  }
+  .rrow .cells {
+    text-align: left;
+    font-size: 18px;
+  }
+  .rrow .product span {
+    margin-left: 10px;
+  }
+  .rrow .product span,
+  .rrow .product b {
+    display: inline;
+  }
+  .scopeLinks {
+    grid-template-columns: 1fr 1fr;
+  }
+  .duo,
+  .work,
+  .localIntro,
+  .methods {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .work .filters {
+    grid-template-columns: 1.45fr 0.8fr 0.8fr;
+  }
+  .blended {
+    grid-template-columns: 1fr;
+  }
+  .matrix th,
+  .matrix td {
+    padding: 10px 3px;
+  }
+  .mixControls {
+    gap: 14px;
+  }
+  .mixControls label:first-child {
+    width: 100%;
+  }
+  .answer {
+    padding: 18px;
+  }
+  .intro .primary {
+    padding: 13px 15px;
+  }
+  .label {
+    font-size: 11px;
+  }
+}
+@media (max-width: 510px) {
+  .print,
+  .paper {
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .printHead .mini {
+    font-size: 10px;
+  }
+  .switch button {
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+  .plots figcaption {
+    font-size: 14px;
+  }
+  .plots {
+    margin: 14px 0;
+  }
+  .num {
+    font-size: 33px;
+  }
+  .num small {
+    font-size: 12px;
+  }
+  .dots {
+    margin: 10px 0 7px;
+  }
+  .miniCount,
+  .keys,
+  .legend {
+    font-size: 11px;
+  }
+  .keys {
+    gap: 7px 11px;
+  }
+  .intro .row {
+    gap: 15px;
+  }
+  button,
+  .primary,
+  select,
+  .link {
+    font-size: 13px;
+  }
+  select {
+    padding: 10px;
+  }
+  .rrow .cells {
+    font-size: 17px;
+  }
+  .miniGrid > div {
+    font-size: 12px;
+  }
+  .miniGrid b {
+    font-size: 23px;
+  }
+  .work .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .work .filters label:first-child {
+    grid-column: 1/-1;
+  }
+  .blended b {
+    font-size: 17px;
+  }
+  .mixControls {
+    gap: 9px;
+  }
+  .matrix th {
+    font-size: 12px;
+  }
+  .matrix td {
+    font-size: 15px;
+  }
+  .matrix table {
+    border-spacing: 3px;
+  }
+  .note {
+    font-size: 13px;
+  }
+  .scope {
+    font-size: 14px;
+    padding: 13px;
+  }
+  .scopeLinks {
+    grid-template-columns: 1fr;
+  }
+  .methods p {
+    font-size: 14px;
+  }
+  .paper .primary {
+    padding: 13px;
+  }
+  .print .switch button {
+    min-height: 32px;
+  }
+}
+@media (max-width: 370px) {
+  .printHead {
+    align-items: start;
+  }
+  .paper,
+  .print {
+    padding: 14px;
+  }
+  .label {
+    letter-spacing: 0;
+  }
+  .miniGrid {
+    gap: 4px;
+  }
+  .strip > div {
+    gap: 9px;
+  }
+  .strip b {
+    font-size: 13px;
+  }
+  .strip span {
+    font-size: 12px;
+  }
+  .intro .row {
+    gap: 11px;
+  }
+  .legend {
+    font-size: 11px;
+  }
+  #method .row {
+    gap: 14px;
+  }
+  .miniGrid > div {
+    padding: 9px;
+  }
+}
+@media print {
+  .chapter,
+  .hero {
+    break-inside: avoid;
+    padding: 20px 0;
+  }
+  .paper,
+  .print {
+    box-shadow: none;
+  }
+  .top nav,
+  .switch {
+    display: none;
+  }
+  body {
+    background: white;
+  }
+  * {
+    print-color-adjust: exact;
+  }
+}</style></head>
+<body>
+<header class="bound top">
+<a class="word" id="logo" href="#en"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect rx="10" width="32" height="32" fill="#143c39"/><g fill="none" stroke="#bcf6be" stroke-width="2.3" stroke-linecap="round"><path d="M7 14v4M11.5 9v14M16 12v8M20.5 7v18M25 13v6"/></g></svg>Same Call</a>
+<nav>
+<a href="#all" data-en="Results" data-zh="六组结果"></a>
+<a href="#moves" data-en="What changed?" data-zh="逐题变化"></a>
+<a href="#own" data-en="Your CSV" data-zh="本地复测"></a>
+<a href="#method" data-en="Method" data-zh="方法"></a>
+</nav>
+<div class="switch"><button id="langZh" lang="zh">中文</button><button id="langEn" lang="en">EN</button></div>
+</header>
+<main>
+<noscript>This offline page requires JavaScript. 打开本地脚本后即可交互。</noscript>
+<div class="bound hero">
+<section class="intro">
+<div class="label"><span class="pulse"></span><span data-en="VOICE AGENTS  /  5,400 SIMULATED TRIALS" data-zh="语音智能体   /   5,400 次模拟测试"></span></div>
+<h1><span data-en="A tie at 786." data-zh="同样完成 786 次。"></span><br><em data-en="Still a tie?" data-zh="还算平手吗？"></em></h1>
+<p class="lead" data-en="Two systems each completed 786 of 900 tasks. How often did they also pass interaction and speech quality on that very call?" data-zh="两套系统各完成了 900 次模拟任务中的 786 次。如果同一通电话还要兼顾交互和语音生成质量，结果会怎样？"></p>
+<div class="row"><a class="primary" href="#all" data-en="Compare six systems ↓" data-zh="看全部六套系统 ↓"></a><a class="link" href="#own" data-en="Try my own CSV" data-zh="用自己的 CSV 复测"></a></div>
+<p class="note" data-en="Independent analysis of public τ³-Voice results. One attempt per task. Different settings. No customer calls." data-zh="独立复算公开的 τ³-Voice 成绩。每题只试一次，配置有差异。未使用客户来电。"></p>
+</section>
+<div class="print">
+<div class="row printHead"><span class="mini" data-en="ONE CELL = ONE TRIAL" data-zh="一格代表一次模拟测试"></span>
+<div class="switch"><button id="solo" data-en="Task" data-zh="仅看任务"></button><button id="joint" data-en="All three" data-zh="三项都过"></button></div></div>
+<div class="plots" id="gallery" aria-live="polite"></div>
+<div class="keys" id="key"></div><p class="legend" id="explain"></p>
+</div>
+</div>
+<div class="strip"><div class="bound">
+<div class="mini" data-en="THE TEST" data-zh="三种判断"></div>
+<div><b data-en="Task" data-zh="任务"></b><span data-en="Did the scenario succeed?" data-zh="模拟的任务做成了吗？"></span></div>
+<div><b data-en="Interaction" data-zh="交互"></b><span data-en="Did it handle turn-taking and tools?" data-zh="接话、让话和工具使用合格吗？"></span></div>
+<div><b data-en="Generation" data-zh="语音生成"></b><span data-en="Was the speech natural and faithful?" data-zh="语音的自然度与保真度合格吗？"></span></div>
+</div></div>
+<div class="bound">
+<section class="chapter" id="all">
+<div class="label" data-en="01   /   PUBLIC RESULTS" data-zh="01   /   公开结果"></div>
+<h2 data-en="Would you pick the same system?" data-zh="换一条验收条件，你还会做同一个选择吗？"></h2>
+<p class="lead" data-en="Choose a language, a domain and the checks you require on the same call. Every scheduled trial stays in the denominator." data-zh="选择语言、领域和同一通电话必须通过的检查。分母始终包含所有计划测试的题目。"></p>
+<div class="paper">
+<div class="filters">
+<label><span data-en="Language" data-zh="语言"></span><select id="locale"></select></label>
+<label><span data-en="Domain" data-zh="领域"></span><select id="area"></select></label>
+<label><span data-en="Required checks" data-zh="必须通过的项目"></span><select id="rule"></select></label>
+<button id="reset" data-en="Reset" data-zh="重置"></button>
+</div>
+<div id="scope" class="scope" aria-live="polite"></div>
+<div id="grid"></div>
+<p class="note" id="unknown"></p>
+<details><summary data-en="See the three separate checks and all 15 comparisons" data-zh="看各项通过数和全部 15 对比较"></summary>
+<div id="singles" class="scroll"></div><p class="note" id="denoms"></p><div id="vs" class="scopeLinks"></div><p class="note" id="opposite"></p></details>
+</div>
+</section>
+<section class="chapter" id="moves">
+<div class="label" data-en="02   /   MATCH THE TEST CASES" data-zh="02   /   按同一道题配对"></div>
+<h2 data-en="What do the totals hide?" data-zh="通过数的变化藏着多少需要复测的题？"></h2>
+<p class="lead" data-en="A and B attempted the same assigned scenarios. The conversations differed. A pass that turns into a fail is a reason to retest." data-zh="A 和 B 尝试的是同一批题，各自经历的对话不同。一次从通过变为失败，值得重新测试。"></p>
+<div class="paper">
+<div class="filters pair">
+<label><span data-en="A · Reference" data-zh="A · 参照"></span><select id="old"></select></label>
+<button id="flip" data-en="Swap" data-zh="互换"></button>
+<label><span data-en="B · Candidate" data-zh="B · 候选"></span><select id="new"></select></label>
+</div>
+<div class="row slim"><a href="#all" class="link" id="setting"></a><button id="back" data-en="Load version example" data-zh="看同厂两版示例"></button></div>
+<div class="duo" id="duo"></div>
+<p class="note" id="matrixNote"></p>
+<details class="blend" open>
+<summary data-en="What if one language dominates your calls?" data-zh="如果来电集中在一种语言，会怎样？"></summary>
+<p class="note" data-en="A separate what-if for the A and B above. Use all three domains equally. Split the remaining share evenly across five languages." data-zh="单独推演上面的 A 和 B。这里始终把三个领域等权，剩余占比均分给其他五种语言。"></p>
+<div class="row mixControls">
+<label><span data-en="Focus language" data-zh="主要语言"></span><select id="focus"></select></label>
+<label class="grow"><span data-en="Assumed share" data-zh="假设占比"></span><input id="share" type="range" min="0" max="100" value="60"></label><output id="percent" for="share"></output>
+</div>
+<div id="blended" class="blended"></div>
+<p class="note" id="tipping"></p>
+</details>
+<div class="divider"></div>
+<h3 data-en="Which calls would you check first?" data-zh="先把复查时间花在哪些题上？"></h3>
+<p class="note" data-en="Count A passes lost in B, B outcomes still unresolved, and B passes with a chosen flag. These groups do not overlap." data-zh="把 A 过而 B 没过的题、B 待定的题、B 通过但有指定标记的题分开数，三类互不重叠。"></p>
+<div id="review"></div>
+<p class="note" id="flagNote"></p>
+</div>
+</section>
+
+<section class="chapter" id="own">
+<div class="label" data-en="03   /   LOCAL REVIEW" data-zh="03   /   本地复测"></div>
+<h2 data-en="Make your own retest list." data-zh="生成自己的复测清单"></h2>
+<p class="lead" data-en="Already have test results? Use anonymous scores only. This page makes no network requests for your data. You can save the page and work offline." data-zh="已经有测试结果了？只需匿名分数。页面不会把文件发送到网上，保存本页也能断网使用。"></p>
+<div class="paper">
+<div class="localIntro">
+<div>
+<h3 data-en="1. Prepare an anonymous CSV" data-zh="1. 准备匿名 CSV"></h3>
+<p class="note" data-en="Assign each scenario a temporary number from 1 to N. Put A and B on one row only if both tried the same scenario. One attempt per system. No phone numbers, call IDs, transcripts or audio." data-zh="从 1 到 N 临时给每道题编号。两版都做了同一道题才放在一行，每版一次。禁止填写手机号、真实记录编号、文字对话或录音。"></p>
+<div class="row"><button id="download" data-en="Example CSV ↓" data-zh="下载示例 ↓"></button><button id="example" data-en="Try 12 fictional cases" data-zh="试用 12 道虚构题"></button></div>
+</div>
+<div><h3 data-en="2. Check the results" data-zh="2. 核对测试结果"></h3>
+<label class="file"><span data-en="Read a CSV on this device" data-zh="在本机读取一个 CSV"></span><input id="file" type="file" accept=".csv,text/csv"></label>
+<div class="row"><label class="grow"><span data-en="Required checks" data-zh="必须通过的项目"></span><select id="mine"></select></label><button id="clear" data-en="Clear" data-zh="清空"></button></div>
+</div>
+</div>
+<details id="headers"><summary data-en="Column formats, limits and examples" data-zh="表头、取值与限制"></summary>
+<p class="note" data-en="UTF-8 CSV. No quotes or spaces. 1 means pass, 0 fail and ? unknown. In the optional tool column 1 means flagged, 0 unflagged and ? unknown. Pick one header. For single runs, include every failed case. Maximum 3 MB and 100,000 rows." data-zh="UTF-8 CSV，不加引号或空格。1 为通过，0 为失败，? 为未知。可选工具列中 1 表示有标记，0 为无标记，? 为未知。任选一种表头。单次结果的清单会列出全部失败题。最多 3 MB 和 10 万行。"></p>
+<pre id="templates"></pre>
+<p class="note" data-en="Task, interaction and generation can stand for any three binary checks set before the test. A tool flag never changes a pass. Use the same scoring scheme and case mapping on both sides. A missing observation needs a ?, never an invented score." data-zh="任务、交互和语音生成三列也可以对应你事先定义的三项检查。工具标记不会改写通过结果。两版应使用同样的判断规则与题号。缺失的分数填 ?。"></p>
+</details>
+<p role="status" id="status" class="scope"></p>
+<div id="localResult" hidden>
+<div class="duo" id="localMatrix"></div>
+<div class="divider"></div><div id="localReview"></div>
+<div class="row"><button id="queue" class="primary" data-zh="导出复查题号 CSV ↓" data-en="Download retest CSV ↓"></button><span class="note" id="listNote"></span></div>
+<p class="note" data-en="lost = A passed and B failed. fail = failed single run. unknown = unresolved in B. tool = B passed with a tool flag. The CSV includes the case number, check outcomes and selected rule." data-zh="lost 表示 A 过而 B 失败，fail 是单次失败，unknown 是 B 待定，tool 是 B 过但工具有标记。导出文件含临时题号、各项结果与所选规则。"></p>
+</div>
+</div>
+</section>
+<section class="chapter" id="method">
+<div class="label" data-en="04   /   METHODS &amp; LIMITS" data-zh="04   /   方法与局限"></div>
+<h2 data-en="How to read these numbers" data-zh="这些数字能说明什么？"></h2>
+<div class="methods" id="notes"></div>
+<div class="row"><a class="primary" href="https://github.com/tryu-ai/same-call" data-en="Code and data ↗" data-zh="代码与数据 ↗"></a>
+<a class="link" href="https://github.com/tryu-ai/same-call/blob/main/STUDY.md" data-zh="完整分析 ↗" data-en="Full results ↗"></a>
+<a class="link" href="https://github.com/sierra-research/tau2-bench/blob/d92229001ad574251e4696545abcae1e74c3edaf/docs/glossary.md#interaction" data-en="Scoring definitions ↗" data-zh="原始计分规则 ↗"></a>
+<a class="link" href="https://taubench.com/leaderboard?benchmark=voice" data-en="τ-bench ↗" data-zh="τ-bench 原榜 ↗"></a>
+</div>
+</section>
+<footer><b>Same Call</b><span data-en="Independent, AI-assisted study · December 2026" data-zh="独立研究 · AI 辅助 · 2026 年 12 月"></span><a href="#logo" data-en="Top ↑" data-zh="回到顶部 ↑"></a></footer>
+</div>
+</main>
+<script id="assets" type="application/json">{"hist":{"bins":[[0,"en","airline","00110001",1],[0,"en","airline","00110100",1],[0,"en","airline","01000001",1],[0,"en","airline","01100000",1],[0,"en","airline","01100001",5],[0,"en","airline","01100100",1],[0,"en","airline","10100101",5],[0,"en","airline","10110001",4],[0,"en","airline","10110100",2],[0,"en","airline","10110101",2],[0,"en","airline","11000000",1],[0,"en","airline","11000001",2],[0,"en","airline","11100000",7],[0,"en","airline","11100001",14],[0,"en","airline","11100100",1],[0,"en","airline","11110000",2],[0,"en","retail","00010101",2],[0,"en","retail","00100101",1],[0,"en","retail","00111100",1],[0,"en","retail","01010000",1],[0,"en","retail","01100000",2],[0,"en","retail","01100001",1],[0,"en","retail","10000101",2],[0,"en","retail","10010010",1],[0,"en","retail","10110100",3],[0,"en","retail","10111001",1],[0,"en","retail","10111101",1],[0,"en","retail","11000000",3],[0,"en","retail","11000100",1],[0,"en","retail","11010000",2],[0,"en","retail","11100000",18],[0,"en","retail","11100001",2],[0,"en","retail","11100100",5],[0,"en","retail","11110000",2],[0,"en","retail","11?00000",1],[0,"en","telecom","00111100",1],[0,"en","telecom","01100100",3],[0,"en","telecom","10010100",1],[0,"en","telecom","10011100",1],[0,"en","telecom","10100101",2],[0,"en","telecom","10101100",1],[0,"en","telecom","10110100",1],[0,"en","telecom","10111100",2],[0,"en","telecom","11100000",11],[0,"en","telecom","11100001",4],[0,"en","telecom","11100100",19],[0,"en","telecom","11110000",4],[0,"es","airline","00010001",1],[0,"es","airline","00010100",1],[0,"es","airline","00011010",1],[0,"es","airline","00011100",1],[0,"es","airline","00011101",1],[0,"es","airline","00101100",1],[0,"es","airline","00101101",1],[0,"es","airline","01000000",1],[0,"es","airline","01110000",1],[0,"es","airline","10000101",3],[0,"es","airline","10001001",1],[0,"es","airline","10010001",2],[0,"es","airline","10010100",2],[0,"es","airline","10010101",1],[0,"es","airline","10011001",1],[0,"es","airline","10011101",2],[0,"es","airline","10100101",2],[0,"es","airline","10101100",1],[0,"es","airline","10101101",1],[0,"es","airline","10110001",2],[0,"es","airline","10110100",1],[0,"es","airline","10111001",1],[0,"es","airline","10111100",1],[0,"es","airline","10111101",2],[0,"es","airline","11000000",4],[0,"es","airline","11000001",2],[0,"es","airline","11100000",5],[0,"es","airline","11100001",4],[0,"es","airline","11110000",2],[0,"es","airline","1?01000?",1],[0,"es","retail","00010101",1],[0,"es","retail","00011001",1],[0,"es","retail","00011100",1],[0,"es","retail","00111101",1],[0,"es","retail","01000000",1],[0,"es","retail","01000001",1],[0,"es","retail","10000101",1],[0,"es","retail","10001101",1],[0,"es","retail","10010001",1],[0,"es","retail","10010100",2],[0,"es","retail","10011000",2],[0,"es","retail","10011100",1],[0,"es","retail","10100101",2],[0,"es","retail","10101001",1],[0,"es","retail","10110100",3],[0,"es","retail","10111001",1],[0,"es","retail","10111100",1],[0,"es","retail","10111101",1],[0,"es","retail","11000000",2],[0,"es","retail","11000001",2],[0,"es","retail","11010000",4],[0,"es","retail","11100000",8],[0,"es","retail","11100001",3],[0,"es","retail","11100100",4],[0,"es","retail","11110000",4],[0,"es","telecom","00111101",2],[0,"es","telecom","01100100",2],[0,"es","telecom","01110000",1],[0,"es","telecom","10001101",2],[0,"es","telecom","10010001",1],[0,"es","telecom","10010100",1],[0,"es","telecom","10011100",1],[0,"es","telecom","10011101",1],[0,"es","telecom","10101100",2],[0,"es","telecom","10101101",1],[0,"es","telecom","10110100",1],[0,"es","telecom","10111001",1],[0,"es","telecom","10111100",5],[0,"es","telecom","10111101",1],[0,"es","telecom","11000000",2],[0,"es","telecom","11000001",1],[0,"es","telecom","11010000",2],[0,"es","telecom","11100000",11],[0,"es","telecom","11100001",1],[0,"es","telecom","11100100",4],[0,"es","telecom","11101000",4],[0,"es","telecom","11110000",3],[0,"hi","airline","00001101",1],[0,"hi","airline","00010001",2],[0,"hi","airline","00?00101",1],[0,"hi","airline","01000000",2],[0,"hi","airline","10000101",2],[0,"hi","airline","10001100",1],[0,"hi","airline","10001101",2],[0,"hi","airline","10010001",3],[0,"hi","airline","10010100",1],[0,"hi","airline","10010101",1],[0,"hi","airline","10011000",1],[0,"hi","airline","10011001",3],[0,"hi","airline","10011101",3],[0,"hi","airline","10101101",1],[0,"hi","airline","10111000",1],[0,"hi","airline","10111001",1],[0,"hi","airline","11000000",8],[0,"hi","airline","11000001",6],[0,"hi","airline","11000100",2],[0,"hi","airline","11001000",1],[0,"hi","airline","11010000",2],[0,"hi","airline","11100000",1],[0,"hi","airline","11100001",4],[0,"hi","retail","00000101",1],[0,"hi","retail","00001001",2],[0,"hi","retail","00010001",1],[0,"hi","retail","00011100",1],[0,"hi","retail","01000000",1],[0,"hi","retail","01100001",1],[0,"hi","retail","10001001",2],[0,"hi","retail","10010001",2],[0,"hi","retail","10010100",2],[0,"hi","retail","10010101",2],[0,"hi","retail","10011000",2],[0,"hi","retail","10011100",3],[0,"hi","retail","10011101",2],[0,"hi","retail","10101100",1],[0,"hi","retail","10101101",1],[0,"hi","retail","10110100",1],[0,"hi","retail","10110101",1],[0,"hi","retail","11000000",5],[0,"hi","retail","11000001",2],[0,"hi","retail","11000100",6],[0,"hi","retail","11001000",1],[0,"hi","retail","11010000",6],[0,"hi","retail","11100000",2],[0,"hi","retail","11100001",2],[0,"hi","telecom","00101100",1],[0,"hi","telecom","01000100",1],[0,"hi","telecom","01100100",2],[0,"hi","telecom","10000101",1],[0,"hi","telecom","10001100",2],[0,"hi","telecom","10010100",2],[0,"hi","telecom","10011100",2],[0,"hi","telecom","10011101",2],[0,"hi","telecom","10101100",5],[0,"hi","telecom","10101101",1],[0,"hi","telecom","10110100",3],[0,"hi","telecom","10110101",1],[0,"hi","telecom","10111000",2],[0,"hi","telecom","10111100",2],[0,"hi","telecom","10111101",1],[0,"hi","telecom","11000000",2],[0,"hi","telecom","11000001",1],[0,"hi","telecom","11000100",2],[0,"hi","telecom","11001000",1],[0,"hi","telecom","11010000",2],[0,"hi","telecom","11100000",6],[0,"hi","telecom","11100100",6],[0,"hi","telecom","11110000",1],[0,"hi","telecom","11?00100",1],[0,"ko","airline","00010101",2],[0,"ko","airline","00011000",1],[0,"ko","airline","00100101",2],[0,"ko","airline","00110101",2],[0,"ko","airline","10000011",1],[0,"ko","airline","10000101",2],[0,"ko","airline","10010001",5],[0,"ko","airline","10010100",1],[0,"ko","airline","10011001",1],[0,"ko","airline","10100101",7],[0,"ko","airline","10110001",2],[0,"ko","airline","10110100",3],[0,"ko","airline","10111101",2],[0,"ko","airline","11000000",1],[0,"ko","airline","11000001",5],[0,"ko","airline","11000100",1],[0,"ko","airline","11001000",1],[0,"ko","airline","11010000",2],[0,"ko","airline","11100000",2],[0,"ko","airline","11100001",5],[0,"ko","airline","11101000",1],[0,"ko","airline","11110000",1],[0,"ko","retail","00000101",3],[0,"ko","retail","00110001",1],[0,"ko","retail","00110101",1],[0,"ko","retail","01000001",2],[0,"ko","retail","01100000",1],[0,"ko","retail","10000101",2],[0,"ko","retail","10010100",2],[0,"ko","retail","10010101",1],[0,"ko","retail","10011100",1],[0,"ko","retail","10011101",2],[0,"ko","retail","10100101",2],[0,"ko","retail","10101001",1],[0,"ko","retail","10110010",1],[0,"ko","retail","10110100",1],[0,"ko","retail","10111100",1],[0,"ko","retail","10111101",1],[0,"ko","retail","11000000",2],[0,"ko","retail","11000001",3],[0,"ko","retail","11000100",4],[0,"ko","retail","11100000",8],[0,"ko","retail","11100001",4],[0,"ko","retail","11100100",3],[0,"ko","retail","11110000",1],[0,"ko","retail","11?00001",1],[0,"ko","retail","11?00100",1],[0,"ko","telecom","00101101",1],[0,"ko","telecom","00110101",1],[0,"ko","telecom","01100100",1],[0,"ko","telecom","10010100",1],[0,"ko","telecom","10100101",3],[0,"ko","telecom","10101100",2],[0,"ko","telecom","10110001",1],[0,"ko","telecom","10110100",1],[0,"ko","telecom","10110101",2],[0,"ko","telecom","10111100",1],[0,"ko","telecom","11000001",2],[0,"ko","telecom","11100000",12],[0,"ko","telecom","11100001",6],[0,"ko","telecom","11100100",9],[0,"ko","telecom","11101000",2],[0,"ko","telecom","11110000",3],[0,"ko","telecom","11?00100",2],[0,"pt","airline","00010001",2],[0,"pt","airline","00010100",3],[0,"pt","airline","00010111",1],[0,"pt","airline","00100101",1],[0,"pt","airline","00110101",1],[0,"pt","airline","01000000",1],[0,"pt","airline","01100001",1],[0,"pt","airline","0?110?00",1],[0,"pt","airline","10000101",1],[0,"pt","airline","10100101",2],[0,"pt","airline","10101001",1],[0,"pt","airline","10101101",1],[0,"pt","airline","10110001",4],[0,"pt","airline","10110101",2],[0,"pt","airline","11000000",3],[0,"pt","airline","11000001",2],[0,"pt","airline","11010000",2],[0,"pt","airline","11100000",7],[0,"pt","airline","11100001",7],[0,"pt","airline","11100100",4],[0,"pt","airline","11110000",3],[0,"pt","retail","00001100",1],[0,"pt","retail","00110101",2],[0,"pt","retail","01100000",2],[0,"pt","retail","01100001",1],[0,"pt","retail","01110000",1],[0,"pt","retail","10000101",1],[0,"pt","retail","10010001",1],[0,"pt","retail","10010100",1],[0,"pt","retail","10100101",3],[0,"pt","retail","10101101",1],[0,"pt","retail","10110001",2],[0,"pt","retail","10110100",2],[0,"pt","retail","10110101",1],[0,"pt","retail","11000000",1],[0,"pt","retail","11000001",5],[0,"pt","retail","11000100",2],[0,"pt","retail","11010000",4],[0,"pt","retail","11100000",9],[0,"pt","retail","11100001",3],[0,"pt","retail","11100100",1],[0,"pt","retail","11110000",6],[0,"pt","telecom","00110100",1],[0,"pt","telecom","01100100",1],[0,"pt","telecom","01110000",1],[0,"pt","telecom","10100101",1],[0,"pt","telecom","10101100",2],[0,"pt","telecom","10110100",7],[0,"pt","telecom","10111100",1],[0,"pt","telecom","11000000",1],[0,"pt","telecom","11000100",3],[0,"pt","telecom","11010000",1],[0,"pt","telecom","11100000",21],[0,"pt","telecom","11100001",1],[0,"pt","telecom","11100010",1],[0,"pt","telecom","11100100",6],[0,"pt","telecom","11110000",1],[0,"pt","telecom","11?00000",1],[0,"zh","airline","00010001",1],[0,"zh","airline","00110001",1],[0,"zh","airline","00110101",1],[0,"zh","airline","00?01011",1],[0,"zh","airline","01110000",1],[0,"zh","airline","10001101",1],[0,"zh","airline","10010001",3],[0,"zh","airline","10010101",2],[0,"zh","airline","10100011",1],[0,"zh","airline","10100101",2],[0,"zh","airline","10101001",2],[0,"zh","airline","10101101",1],[0,"zh","airline","10110001",6],[0,"zh","airline","10110101",2],[0,"zh","airline","10111000",1],[0,"zh","airline","10111001",4],[0,"zh","airline","10111100",3],[0,"zh","airline","10?01100",1],[0,"zh","airline","11000000",2],[0,"zh","airline","11000001",2],[0,"zh","airline","11100000",5],[0,"zh","airline","11100001",2],[0,"zh","airline","11100100",1],[0,"zh","airline","11101000",2],[0,"zh","airline","11110000",2],[0,"zh","retail","00010111",1],[0,"zh","retail","00011000",1],[0,"zh","retail","00011001",1],[0,"zh","retail","00110001",1],[0,"zh","retail","00110101",1],[0,"zh","retail","00111001",1],[0,"zh","retail","01100000",2],[0,"zh","retail","10001001",1],[0,"zh","retail","10001010",1],[0,"zh","retail","10010001",1],[0,"zh","retail","10010100",1],[0,"zh","retail","10010101",1],[0,"zh","retail","10011101",1],[0,"zh","retail","10110001",1],[0,"zh","retail","10110111",1],[0,"zh","retail","10111000",2],[0,"zh","retail","10111100",2],[0,"zh","retail","10111101",1],[0,"zh","retail","11000000",6],[0,"zh","retail","11000001",1],[0,"zh","retail","11000100",1],[0,"zh","retail","11001000",1],[0,"zh","retail","11010000",4],[0,"zh","retail","11100000",9],[0,"zh","retail","11100100",3],[0,"zh","retail","11110000",4],[0,"zh","telecom","00101001",1],[0,"zh","telecom","00101100",1],[0,"zh","telecom","01?00100",1],[0,"zh","telecom","10010100",1],[0,"zh","telecom","10010101",1],[0,"zh","telecom","10011000",1],[0,"zh","telecom","10100101",3],[0,"zh","telecom","10101001",2],[0,"zh","telecom","10101100",5],[0,"zh","telecom","10110001",1],[0,"zh","telecom","10110100",3],[0,"zh","telecom","10110101",1],[0,"zh","telecom","10111000",1],[0,"zh","telecom","10?01101",1],[0,"zh","telecom","10?11100",1],[0,"zh","telecom","11000000",3],[0,"zh","telecom","11000100",1],[0,"zh","telecom","11100000",10],[0,"zh","telecom","11100001",2],[0,"zh","telecom","11100100",2],[0,"zh","telecom","11110000",5],[0,"zh","telecom","11?00100",3],[1,"en","airline","00011110",1],[1,"en","airline","00101101",1],[1,"en","airline","00110011",1],[1,"en","airline","00111001",2],[1,"en","airline","00111100",1],[1,"en","airline","00111101",1],[1,"en","airline","00111111",1],[1,"en","airline","00?01001",1],[1,"en","airline","01100001",1],[1,"en","airline","10010101",2],[1,"en","airline","10011001",1],[1,"en","airline","10011100",1],[1,"en","airline","10011101",1],[1,"en","airline","10110001",3],[1,"en","airline","10110010",1],[1,"en","airline","10110011",1],[1,"en","airline","10110100",2],[1,"en","airline","10110101",3],[1,"en","airline","10111000",1],[1,"en","airline","10111001",6],[1,"en","airline","10111100",1],[1,"en","airline","10111101",3],[1,"en","airline","10?11101",1],[1,"en","airline","11010000",1],[1,"en","airline","11100000",3],[1,"en","airline","11110000",8],[1,"en","airline","11?01000",1],[1,"en","retail","00011000",1],[1,"en","retail","00110001",1],[1,"en","retail","00110100",1],[1,"en","retail","00110101",1],[1,"en","retail","00111001",2],[1,"en","retail","00111100",2],[1,"en","retail","00111101",2],[1,"en","retail","01100001",2],[1,"en","retail","01110000",1],[1,"en","retail","10010001",1],[1,"en","retail","10010100",1],[1,"en","retail","10011000",5],[1,"en","retail","10011100",3],[1,"en","retail","10011101",5],[1,"en","retail","10011111",1],[1,"en","retail","10110001",1],[1,"en","retail","10110101",1],[1,"en","retail","10111001",2],[1,"en","retail","10111100",4],[1,"en","retail","10111101",5],[1,"en","retail","10?10100",1],[1,"en","retail","11000010",1],[1,"en","retail","11000100",1],[1,"en","retail","11010000",1],[1,"en","retail","11100000",2],[1,"en","retail","11101000",1],[1,"en","retail","11110000",1],[1,"en","telecom","00011100",1],[1,"en","telecom","00011101",1],[1,"en","telecom","01010000",1],[1,"en","telecom","01100001",1],[1,"en","telecom","0?110?0?",1],[1,"en","telecom","10001100",2],[1,"en","telecom","10010001",3],[1,"en","telecom","10010100",1],[1,"en","telecom","10011100",13],[1,"en","telecom","10011101",4],[1,"en","telecom","10011110",1],[1,"en","telecom","10011111",1],[1,"en","telecom","10111000",4],[1,"en","telecom","10111100",7],[1,"en","telecom","10111101",2],[1,"en","telecom","10?11100",1],[1,"en","telecom","10?11101",1],[1,"en","telecom","11000000",1],[1,"en","telecom","11000100",1],[1,"en","telecom","11010000",1],[1,"en","telecom","11100000",2],[1,"es","airline","00010001",1],[1,"es","airline","00010101",1],[1,"es","airline","00011101",2],[1,"es","airline","00011111",1],[1,"es","airline","00101100",1],[1,"es","airline","00110001",3],[1,"es","airline","01000010",1],[1,"es","airline","01100001",2],[1,"es","airline","01110000",1],[1,"es","airline","10000101",1],[1,"es","airline","10000111",1],[1,"es","airline","10001101",2],[1,"es","airline","10010001",1],[1,"es","airline","10010011",1],[1,"es","airline","10010100",1],[1,"es","airline","10010101",2],[1,"es","airline","10011100",3],[1,"es","airline","10011101",5],[1,"es","airline","10011111",3],[1,"es","airline","10110001",2],[1,"es","airline","10110100",1],[1,"es","airline","10110101",2],[1,"es","airline","10111100",2],[1,"es","airline","11000000",1],[1,"es","airline","11000001",2],[1,"es","airline","11000100",1],[1,"es","airline","11010000",2],[1,"es","airline","11100000",1],[1,"es","airline","11100001",1],[1,"es","airline","11110000",2],[1,"es","retail","00000101",1],[1,"es","retail","00010100",1],[1,"es","retail","00010101",2],[1,"es","retail","00011001",2],[1,"es","retail","00011100",1],[1,"es","retail","00011101",3],[1,"es","retail","00101011",1],[1,"es","retail","00110001",4],[1,"es","retail","00?10101",1],[1,"es","retail","01000001",2],[1,"es","retail","10000110",1],[1,"es","retail","10001101",1],[1,"es","retail","10001110",1],[1,"es","retail","10010100",5],[1,"es","retail","10010101",1],[1,"es","retail","10010110",3],[1,"es","retail","10011000",1],[1,"es","retail","10011100",1],[1,"es","retail","10011101",6],[1,"es","retail","10011111",1],[1,"es","retail","10101100",1],[1,"es","retail","10110001",1],[1,"es","retail","10110100",1],[1,"es","retail","10110101",1],[1,"es","retail","10111101",1],[1,"es","retail","10?00101",1],[1,"es","retail","10?10100",1],[1,"es","retail","11010000",3],[1,"es","retail","11110000",1],[1,"es","telecom","00001100",1],[1,"es","telecom","00010001",1],[1,"es","telecom","00011001",1],[1,"es","telecom","00011101",1],[1,"es","telecom","00011111",1],[1,"es","telecom","00101101",1],[1,"es","telecom","00111001",1],[1,"es","telecom","10000110",1],[1,"es","telecom","10010100",1],[1,"es","telecom","10010110",1],[1,"es","telecom","10011000",1],[1,"es","telecom","10011001",2],[1,"es","telecom","10011010",1],[1,"es","telecom","10011100",11],[1,"es","telecom","10011101",10],[1,"es","telecom","10011110",1],[1,"es","telecom","10011111",1],[1,"es","telecom","10101101",1],[1,"es","telecom","10110010",1],[1,"es","telecom","10110110",1],[1,"es","telecom","10111100",4],[1,"es","telecom","10?10101",1],[1,"es","telecom","11000000",1],[1,"es","telecom","11010000",3],[1,"es","telecom","11100100",1],[1,"hi","airline","00011100",3],[1,"hi","airline","00011101",3],[1,"hi","airline","00100101",1],[1,"hi","airline","00110001",1],[1,"hi","airline","01000001",1],[1,"hi","airline","10000101",1],[1,"hi","airline","10010001",3],[1,"hi","airline","10010011",1],[1,"hi","airline","10010100",2],[1,"hi","airline","10010101",2],[1,"hi","airline","10011000",1],[1,"hi","airline","10011001",2],[1,"hi","airline","10011010",1],[1,"hi","airline","10011100",3],[1,"hi","airline","10011101",5],[1,"hi","airline","10110001",2],[1,"hi","airline","10110100",1],[1,"hi","airline","10111001",1],[1,"hi","airline","10111010",1],[1,"hi","airline","10111100",3],[1,"hi","airline","10111101",1],[1,"hi","airline","11000000",2],[1,"hi","airline","11000001",1],[1,"hi","airline","11000100",1],[1,"hi","airline","11010000",3],[1,"hi","airline","11100000",1],[1,"hi","airline","11100100",1],[1,"hi","airline","11110000",2],[1,"hi","retail","00001101",1],[1,"hi","retail","00010001",3],[1,"hi","retail","00010101",1],[1,"hi","retail","00010111",1],[1,"hi","retail","00011001",3],[1,"hi","retail","00011100",1],[1,"hi","retail","00011101",3],[1,"hi","retail","00111101",1],[1,"hi","retail","01000001",1],[1,"hi","retail","01100001",1],[1,"hi","retail","01?00001",1],[1,"hi","retail","10000101",2],[1,"hi","retail","10000111",1],[1,"hi","retail","10010001",1],[1,"hi","retail","10010011",1],[1,"hi","retail","10010101",5],[1,"hi","retail","10011001",1],[1,"hi","retail","10011100",4],[1,"hi","retail","10011101",9],[1,"hi","retail","10011110",1],[1,"hi","retail","10110101",2],[1,"hi","retail","10?11101",1],[1,"hi","retail","11000001",1],[1,"hi","retail","11000010",1],[1,"hi","retail","11010000",3],[1,"hi","telecom","00010001",1],[1,"hi","telecom","00011011",1],[1,"hi","telecom","00011100",1],[1,"hi","telecom","00011101",2],[1,"hi","telecom","00011111",1],[1,"hi","telecom","01010000",1],[1,"hi","telecom","01110000",1],[1,"hi","telecom","10010001",1],[1,"hi","telecom","10010100",2],[1,"hi","telecom","10010101",1],[1,"hi","telecom","10011100",18],[1,"hi","telecom","10011101",9],[1,"hi","telecom","10011110",2],[1,"hi","telecom","10011111",1],[1,"hi","telecom","10110001",1],[1,"hi","telecom","10111100",1],[1,"hi","telecom","11000000",1],[1,"hi","telecom","11000100",1],[1,"hi","telecom","11010000",3],[1,"hi","telecom","11110000",1],[1,"ko","airline","00000101",1],[1,"ko","airline","00010001",3],[1,"ko","airline","00010?01",1],[1,"ko","airline","00011001",3],[1,"ko","airline","00011101",1],[1,"ko","airline","00101001",3],[1,"ko","airline","00110001",10],[1,"ko","airline","00110011",1],[1,"ko","airline","00110?01",1],[1,"ko","airline","00111001",8],[1,"ko","airline","00111101",2],[1,"ko","airline","00?10001",1],[1,"ko","airline","00?10101",1],[1,"ko","airline","01000001",1],[1,"ko","airline","01100001",5],[1,"ko","airline","0110000?",1],[1,"ko","airline","10000011",1],[1,"ko","airline","10011101",1],[1,"ko","airline","10111101",3],[1,"ko","airline","10?11101",1],[1,"ko","airline","????????",1],[1,"ko","retail","00001101",1],[1,"ko","retail","00001111",1],[1,"ko","retail","00010001",4],[1,"ko","retail","00010100",1],[1,"ko","retail","00011001",4],[1,"ko","retail","00011101",1],[1,"ko","retail","00101101",1],[1,"ko","retail","00101?01",1],[1,"ko","retail","00110001",5],[1,"ko","retail","00110101",1],[1,"ko","retail","00111000",2],[1,"ko","retail","00111001",6],[1,"ko","retail","00111101",2],[1,"ko","retail","01100001",2],[1,"ko","retail","01100010",1],[1,"ko","retail","10000101",1],[1,"ko","retail","10001100",1],[1,"ko","retail","10010001",1],[1,"ko","retail","10011100",2],[1,"ko","retail","10011101",4],[1,"ko","retail","10110111",1],[1,"ko","retail","10111100",2],[1,"ko","retail","10111101",3],[1,"ko","retail","11000000",1],[1,"ko","retail","11100001",1],[1,"ko","telecom","00011001",1],[1,"ko","telecom","00011101",2],[1,"ko","telecom","00011110",2],[1,"ko","telecom","00110001",1],[1,"ko","telecom","00111001",4],[1,"ko","telecom","00111101",1],[1,"ko","telecom","00111?01",1],[1,"ko","telecom","10001100",1],[1,"ko","telecom","10001110",1],[1,"ko","telecom","10011000",1],[1,"ko","telecom","10011001",1],[1,"ko","telecom","10011100",7],[1,"ko","telecom","10011101",4],[1,"ko","telecom","10011111",1],[1,"ko","telecom","10101010",1],[1,"ko","telecom","10101100",1],[1,"ko","telecom","10110101",1],[1,"ko","telecom","10111001",3],[1,"ko","telecom","10111100",4],[1,"ko","telecom","10111101",4],[1,"ko","telecom","10111110",2],[1,"ko","telecom","10?01101",1],[1,"ko","telecom","11000000",1],[1,"ko","telecom","11000100",1],[1,"ko","telecom","11100100",1],[1,"ko","telecom","11110000",1],[1,"ko","telecom","1?110?00",1],[1,"pt","airline","00010100",1],[1,"pt","airline","00010101",1],[1,"pt","airline","00011101",1],[1,"pt","airline","00011111",2],[1,"pt","airline","00111101",1],[1,"pt","airline","01000001",2],[1,"pt","airline","01100001",1],[1,"pt","airline","10000101",1],[1,"pt","airline","10001101",1],[1,"pt","airline","10001111",1],[1,"pt","airline","10010001",1],[1,"pt","airline","10011100",1],[1,"pt","airline","10011101",3],[1,"pt","airline","10100011",1],[1,"pt","airline","10100101",1],[1,"pt","airline","10100110",1],[1,"pt","airline","10100111",1],[1,"pt","airline","10101101",1],[1,"pt","airline","10110001",2],[1,"pt","airline","10110100",1],[1,"pt","airline","10110101",6],[1,"pt","airline","10111000",1],[1,"pt","airline","10111100",3],[1,"pt","airline","10111101",2],[1,"pt","airline","10?10100",1],[1,"pt","airline","11000000",1],[1,"pt","airline","11000001",1],[1,"pt","airline","11000100",1],[1,"pt","airline","11010000",3],[1,"pt","airline","11100000",2],[1,"pt","airline","11100001",1],[1,"pt","airline","11100100",1],[1,"pt","airline","11110000",2],[1,"pt","retail","00000101",1],[1,"pt","retail","00010001",3],[1,"pt","retail","00010100",1],[1,"pt","retail","00010101",1],[1,"pt","retail","00010111",1],[1,"pt","retail","00110001",7],[1,"pt","retail","01000001",1],[1,"pt","retail","01000100",1],[1,"pt","retail","01100001",2],[1,"pt","retail","01100100",1],[1,"pt","retail","0?10010?",1],[1,"pt","retail","10000101",2],[1,"pt","retail","10001100",1],[1,"pt","retail","10001110",1],[1,"pt","retail","10010001",3],[1,"pt","retail","10010101",2],[1,"pt","retail","10010111",1],[1,"pt","retail","10011011",1],[1,"pt","retail","10011100",2],[1,"pt","retail","10011101",4],[1,"pt","retail","10011111",1],[1,"pt","retail","10100101",1],[1,"pt","retail","10100110",1],[1,"pt","retail","10110001",1],[1,"pt","retail","10110101",3],[1,"pt","retail","10111100",1],[1,"pt","retail","10111101",3],[1,"pt","retail","11100?00",1],[1,"pt","retail","11110000",1],[1,"pt","telecom","00010001",1],[1,"pt","telecom","00011100",1],[1,"pt","telecom","00011111",1],[1,"pt","telecom","00111101",1],[1,"pt","telecom","00?11101",1],[1,"pt","telecom","01100001",1],[1,"pt","telecom","10010010",1],[1,"pt","telecom","10010100",1],[1,"pt","telecom","10010101",1],[1,"pt","telecom","10011100",6],[1,"pt","telecom","10011101",4],[1,"pt","telecom","10011110",3],[1,"pt","telecom","10101100",2],[1,"pt","telecom","10101101",1],[1,"pt","telecom","10110001",2],[1,"pt","telecom","10110100",1],[1,"pt","telecom","10111001",3],[1,"pt","telecom","10111100",10],[1,"pt","telecom","10111101",3],[1,"pt","telecom","10?11000",1],[1,"pt","telecom","11000100",3],[1,"pt","telecom","11010000",1],[1,"pt","telecom","11100000",1],[1,"zh","airline","00000011",1],[1,"zh","airline","00010001",9],[1,"zh","airline","00011001",6],[1,"zh","airline","00011101",2],[1,"zh","airline","00011111",2],[1,"zh","airline","00101001",1],[1,"zh","airline","00111001",2],[1,"zh","airline","01000001",3],[1,"zh","airline","01100001",1],[1,"zh","airline","10000101",1],[1,"zh","airline","10001101",1],[1,"zh","airline","10010001",2],[1,"zh","airline","10010100",3],[1,"zh","airline","10010101",1],[1,"zh","airline","10011001",1],[1,"zh","airline","10011100",1],[1,"zh","airline","10011101",7],[1,"zh","airline","10011111",1],[1,"zh","airline","10111001",1],[1,"zh","airline","10?11001",1],[1,"zh","airline","11000100",1],[1,"zh","airline","11010000",1],[1,"zh","airline","????????",1],[1,"zh","retail","00000101",1],[1,"zh","retail","00010001",8],[1,"zh","retail","00010101",1],[1,"zh","retail","00010?01",1],[1,"zh","retail","00011001",2],[1,"zh","retail","00011101",2],[1,"zh","retail","00110001",5],[1,"zh","retail","00111001",1],[1,"zh","retail","01000000",1],[1,"zh","retail","01000001",1],[1,"zh","retail","01100000",1],[1,"zh","retail","10000011",1],[1,"zh","retail","10001100",1],[1,"zh","retail","10001101",1],[1,"zh","retail","10010001",1],[1,"zh","retail","10010100",1],[1,"zh","retail","10011000",1],[1,"zh","retail","10011001",1],[1,"zh","retail","10011010",1],[1,"zh","retail","10011100",4],[1,"zh","retail","10011101",6],[1,"zh","retail","10011111",1],[1,"zh","retail","10110100",1],[1,"zh","retail","10111010",1],[1,"zh","retail","10111111",1],[1,"zh","retail","10?11000",1],[1,"zh","retail","11000100",1],[1,"zh","retail","11001000",1],[1,"zh","retail","1?110?00",1],[1,"zh","telecom","00000101",1],[1,"zh","telecom","00001001",1],[1,"zh","telecom","00010101",1],[1,"zh","telecom","00011001",1],[1,"zh","telecom","00011100",1],[1,"zh","telecom","00011101",1],[1,"zh","telecom","00111001",1],[1,"zh","telecom","01000001",1],[1,"zh","telecom","10001001",1],[1,"zh","telecom","10010101",3],[1,"zh","telecom","10010110",1],[1,"zh","telecom","10011000",2],[1,"zh","telecom","10011001",3],[1,"zh","telecom","10011100",14],[1,"zh","telecom","10011101",9],[1,"zh","telecom","10011110",2],[1,"zh","telecom","10011111",2],[1,"zh","telecom","10110101",1],[1,"zh","telecom","10?01101",1],[1,"zh","telecom","10?10100",1],[1,"zh","telecom","10?11101",1],[1,"zh","telecom","11010000",1],[2,"en","airline","00010001",2],[2,"en","airline","00011001",1],[2,"en","airline","00110001",1],[2,"en","airline","00111100",1],[2,"en","airline","01010000",1],[2,"en","airline","01110000",1],[2,"en","airline","10010001",2],[2,"en","airline","10011001",2],[2,"en","airline","10011100",1],[2,"en","airline","10110001",9],[2,"en","airline","10110?01",1],[2,"en","airline","10111000",3],[2,"en","airline","10111001",8],[2,"en","airline","10111101",1],[2,"en","airline","11010000",3],[2,"en","airline","11100000",1],[2,"en","airline","11101000",1],[2,"en","airline","11110000",11],[2,"en","retail","00010001",1],[2,"en","retail","00101001",1],[2,"en","retail","00110001",2],[2,"en","retail","00111000",1],[2,"en","retail","00111100",1],[2,"en","retail","01000000",1],[2,"en","retail","01010000",1],[2,"en","retail","01100000",2],[2,"en","retail","01110000",3],[2,"en","retail","10010001",2],[2,"en","retail","10011000",1],[2,"en","retail","10011100",2],[2,"en","retail","10110001",4],[2,"en","retail","10111000",5],[2,"en","retail","10111001",6],[2,"en","retail","10111101",2],[2,"en","retail","10?10001",1],[2,"en","retail","11000000",2],[2,"en","retail","11010000",1],[2,"en","retail","11100000",2],[2,"en","retail","11100001",1],[2,"en","retail","11101000",1],[2,"en","retail","11110000",7],[2,"en","telecom","00011100",1],[2,"en","telecom","00111101",1],[2,"en","telecom","01110000",1],[2,"en","telecom","10011000",2],[2,"en","telecom","10011001",1],[2,"en","telecom","10011100",1],[2,"en","telecom","10110001",1],[2,"en","telecom","10110100",7],[2,"en","telecom","10111000",7],[2,"en","telecom","10111100",7],[2,"en","telecom","11010000",1],[2,"en","telecom","11100000",3],[2,"en","telecom","11101000",3],[2,"en","telecom","11110000",14],[2,"es","airline","00010010",1],[2,"es","airline","00011000",3],[2,"es","airline","00011101",1],[2,"es","airline","00110001",1],[2,"es","airline","00110101",1],[2,"es","airline","00111100",1],[2,"es","airline","10001100",1],[2,"es","airline","10010100",1],[2,"es","airline","10011000",5],[2,"es","airline","10011001",2],[2,"es","airline","10011100",3],[2,"es","airline","10101100",1],[2,"es","airline","10110001",2],[2,"es","airline","10110100",1],[2,"es","airline","10111000",4],[2,"es","airline","10111001",2],[2,"es","airline","10111100",1],[2,"es","airline","11000000",1],[2,"es","airline","11010000",4],[2,"es","airline","11100000",4],[2,"es","airline","11100001",3],[2,"es","airline","11110000",7],[2,"es","retail","00010001",1],[2,"es","retail","00011101",2],[2,"es","retail","00110001",1],[2,"es","retail","00111000",1],[2,"es","retail","01001000",1],[2,"es","retail","01010000",2],[2,"es","retail","01100000",3],[2,"es","retail","01110000",3],[2,"es","retail","10010101",2],[2,"es","retail","10011000",7],[2,"es","retail","10011100",2],[2,"es","retail","10110001",1],[2,"es","retail","10110100",2],[2,"es","retail","10111000",3],[2,"es","retail","10111001",2],[2,"es","retail","10111100",2],[2,"es","retail","11000000",1],[2,"es","retail","11010000",4],[2,"es","retail","11100000",3],[2,"es","retail","11110000",7],[2,"es","telecom","00110001",1],[2,"es","telecom","01110000",1],[2,"es","telecom","10010001",1],[2,"es","telecom","10010100",1],[2,"es","telecom","10011000",1],[2,"es","telecom","10011100",2],[2,"es","telecom","10101100",3],[2,"es","telecom","10110100",7],[2,"es","telecom","10111000",8],[2,"es","telecom","10111100",7],[2,"es","telecom","11010000",4],[2,"es","telecom","11100000",6],[2,"es","telecom","11100?00",1],[2,"es","telecom","11110000",7],[2,"hi","airline","00010001",1],[2,"hi","airline","00011000",1],[2,"hi","airline","00011001",3],[2,"hi","airline","00011010",1],[2,"hi","airline","00011101",1],[2,"hi","airline","00110001",1],[2,"hi","airline","10010001",3],[2,"hi","airline","10010100",2],[2,"hi","airline","10011000",7],[2,"hi","airline","10011001",4],[2,"hi","airline","10011100",1],[2,"hi","airline","10011101",1],[2,"hi","airline","10110001",2],[2,"hi","airline","10110100",1],[2,"hi","airline","10111000",2],[2,"hi","airline","10111001",1],[2,"hi","airline","11000000",2],[2,"hi","airline","11000001",1],[2,"hi","airline","11001000",1],[2,"hi","airline","11010000",9],[2,"hi","airline","11100000",1],[2,"hi","airline","11110000",3],[2,"hi","airline","11?10000",1],[2,"hi","retail","00010001",2],[2,"hi","retail","00010010",1],[2,"hi","retail","00010101",1],[2,"hi","retail","00010110",1],[2,"hi","retail","00011000",1],[2,"hi","retail","00011001",1],[2,"hi","retail","00011100",1],[2,"hi","retail","00110001",1],[2,"hi","retail","01000000",1],[2,"hi","retail","01000100",1],[2,"hi","retail","01010000",3],[2,"hi","retail","01110000",1],[2,"hi","retail","10010001",8],[2,"hi","retail","10010010",1],[2,"hi","retail","10011000",7],[2,"hi","retail","10011001",2],[2,"hi","retail","10011100",3],[2,"hi","retail","10110101",1],[2,"hi","retail","10111000",1],[2,"hi","retail","10111100",1],[2,"hi","retail","11000000",1],[2,"hi","retail","11010000",8],[2,"hi","retail","11101000",1],[2,"hi","retail","11110000",1],[2,"hi","telecom","00010001",1],[2,"hi","telecom","00010100",1],[2,"hi","telecom","00110001",2],[2,"hi","telecom","00111100",2],[2,"hi","telecom","01000001",1],[2,"hi","telecom","10010001",1],[2,"hi","telecom","10010100",5],[2,"hi","telecom","10011000",4],[2,"hi","telecom","10011100",5],[2,"hi","telecom","10011101",1],[2,"hi","telecom","10110100",3],[2,"hi","telecom","10111000",5],[2,"hi","telecom","10111100",3],[2,"hi","telecom","11010000",5],[2,"hi","telecom","11100000",3],[2,"hi","telecom","11101000",1],[2,"hi","telecom","11110000",6],[2,"hi","telecom","????????",1],[2,"ko","airline","00010101",1],[2,"ko","airline","00011000",1],[2,"ko","airline","00011001",2],[2,"ko","airline","00011100",2],[2,"ko","airline","00011101",1],[2,"ko","airline","00110001",2],[2,"ko","airline","00110101",1],[2,"ko","airline","00111001",1],[2,"ko","airline","10010001",6],[2,"ko","airline","10010100",4],[2,"ko","airline","10011000",1],[2,"ko","airline","10011001",8],[2,"ko","airline","10011100",1],[2,"ko","airline","10011101",1],[2,"ko","airline","10110001",2],[2,"ko","airline","10111000",4],[2,"ko","airline","10111001",3],[2,"ko","airline","10111101",3],[2,"ko","airline","11100?00",1],[2,"ko","airline","11101000",1],[2,"ko","airline","11110000",4],[2,"ko","retail","00001001",1],[2,"ko","retail","00010001",1],[2,"ko","retail","00110001",4],[2,"ko","retail","00111001",4],[2,"ko","retail","00111101",3],[2,"ko","retail","00?11001",1],[2,"ko","retail","01000001",1],[2,"ko","retail","01010000",3],[2,"ko","retail","01100001",1],[2,"ko","retail","10010001",4],[2,"ko","retail","10010100",1],[2,"ko","retail","10010101",1],[2,"ko","retail","10011000",1],[2,"ko","retail","10011001",2],[2,"ko","retail","10011100",1],[2,"ko","retail","10011101",4],[2,"ko","retail","10110001",2],[2,"ko","retail","10110100",2],[2,"ko","retail","10110101",1],[2,"ko","retail","10111000",2],[2,"ko","retail","10111001",3],[2,"ko","retail","10111101",1],[2,"ko","retail","10?11001",1],[2,"ko","retail","11010000",3],[2,"ko","retail","11110000",2],[2,"ko","telecom","00010001",1],[2,"ko","telecom","00010101",1],[2,"ko","telecom","00011000",1],[2,"ko","telecom","00011001",1],[2,"ko","telecom","00110001",2],[2,"ko","telecom","00110101",2],[2,"ko","telecom","00111001",2],[2,"ko","telecom","00111100",1],[2,"ko","telecom","01000000",1],[2,"ko","telecom","01110000",1],[2,"ko","telecom","10010100",3],[2,"ko","telecom","10010101",1],[2,"ko","telecom","10011000",2],[2,"ko","telecom","10011001",2],[2,"ko","telecom","10011100",2],[2,"ko","telecom","10100101",1],[2,"ko","telecom","10110100",3],[2,"ko","telecom","10110101",1],[2,"ko","telecom","10111000",5],[2,"ko","telecom","10111100",9],[2,"ko","telecom","10111101",2],[2,"ko","telecom","11010000",1],[2,"ko","telecom","11100000",1],[2,"ko","telecom","11100100",1],[2,"ko","telecom","11110000",3],[2,"pt","airline","00011000",1],[2,"pt","airline","00111000",2],[2,"pt","airline","01001000",1],[2,"pt","airline","01010000",1],[2,"pt","airline","01110000",2],[2,"pt","airline","10010001",1],[2,"pt","airline","10010101",1],[2,"pt","airline","10011000",4],[2,"pt","airline","10011001",2],[2,"pt","airline","10101001",2],[2,"pt","airline","10101100",1],[2,"pt","airline","10110001",5],[2,"pt","airline","10111000",5],[2,"pt","airline","10111001",5],[2,"pt","airline","10111100",1],[2,"pt","airline","10111101",3],[2,"pt","airline","10?10001",1],[2,"pt","airline","11000000",1],[2,"pt","airline","11000001",1],[2,"pt","airline","11100000",2],[2,"pt","airline","11100001",1],[2,"pt","airline","11100100",1],[2,"pt","airline","11101000",1],[2,"pt","airline","11110000",5],[2,"pt","retail","00011000",2],[2,"pt","retail","00111000",1],[2,"pt","retail","00111001",2],[2,"pt","retail","00111101",2],[2,"pt","retail","01110000",2],[2,"pt","retail","0?01000?",1],[2,"pt","retail","10011001",1],[2,"pt","retail","10011100",1],[2,"pt","retail","10101101",1],[2,"pt","retail","10110001",2],[2,"pt","retail","10110010",1],[2,"pt","retail","10110100",2],[2,"pt","retail","10110101",2],[2,"pt","retail","10111000",2],[2,"pt","retail","10111001",5],[2,"pt","retail","10111010",1],[2,"pt","retail","10111100",5],[2,"pt","retail","10111101",1],[2,"pt","retail","11001000",1],[2,"pt","retail","11010000",3],[2,"pt","retail","11100000",2],[2,"pt","retail","11110000",9],[2,"pt","retail","11?10000",1],[2,"pt","telecom","00101001",1],[2,"pt","telecom","00110001",5],[2,"pt","telecom","00110100",1],[2,"pt","telecom","00110101",1],[2,"pt","telecom","00111000",2],[2,"pt","telecom","01000001",1],[2,"pt","telecom","01100000",1],[2,"pt","telecom","01110000",1],[2,"pt","telecom","01?00000",1],[2,"pt","telecom","10011000",1],[2,"pt","telecom","10101100",3],[2,"pt","telecom","10110100",1],[2,"pt","telecom","10111000",4],[2,"pt","telecom","10111001",2],[2,"pt","telecom","10111100",13],[2,"pt","telecom","11001000",1],[2,"pt","telecom","11100000",2],[2,"pt","telecom","11101000",2],[2,"pt","telecom","11110000",7],[2,"zh","airline","00010001",1],[2,"zh","airline","00011000",1],[2,"zh","airline","00011001",2],[2,"zh","airline","00011100",1],[2,"zh","airline","00110001",1],[2,"zh","airline","00111010",1],[2,"zh","airline","00111100",1],[2,"zh","airline","01110000",1],[2,"zh","airline","10001100",1],[2,"zh","airline","10010001",5],[2,"zh","airline","10011000",2],[2,"zh","airline","10011001",2],[2,"zh","airline","10011101",3],[2,"zh","airline","10101001",1],[2,"zh","airline","10110001",5],[2,"zh","airline","10111000",2],[2,"zh","airline","10111001",4],[2,"zh","airline","10111011",1],[2,"zh","airline","10111100",1],[2,"zh","airline","10111101",1],[2,"zh","airline","10111110",1],[2,"zh","airline","10?10001",1],[2,"zh","airline","10?10100",1],[2,"zh","airline","10?11001",1],[2,"zh","airline","11001000",1],[2,"zh","airline","11010000",5],[2,"zh","airline","11100000",1],[2,"zh","airline","11110000",2],[2,"zh","retail","00010001",1],[2,"zh","retail","00011101",1],[2,"zh","retail","00101001",1],[2,"zh","retail","00110001",1],[2,"zh","retail","00110100",1],[2,"zh","retail","00111000",1],[2,"zh","retail","00111100",1],[2,"zh","retail","01000000",1],[2,"zh","retail","01010000",1],[2,"zh","retail","01110000",1],[2,"zh","retail","10010001",1],[2,"zh","retail","10010101",1],[2,"zh","retail","10011000",3],[2,"zh","retail","10011001",2],[2,"zh","retail","10011010",1],[2,"zh","retail","10011100",1],[2,"zh","retail","10101110",1],[2,"zh","retail","10110001",1],[2,"zh","retail","10110101",1],[2,"zh","retail","10111000",8],[2,"zh","retail","10111001",5],[2,"zh","retail","10111100",2],[2,"zh","retail","11000000",1],[2,"zh","retail","11010000",5],[2,"zh","retail","11110000",3],[2,"zh","retail","11?10000",2],[2,"zh","retail","????????",2],[2,"zh","telecom","00010100",1],[2,"zh","telecom","00011100",2],[2,"zh","telecom","00011101",1],[2,"zh","telecom","00111000",2],[2,"zh","telecom","00111100",1],[2,"zh","telecom","01010000",1],[2,"zh","telecom","01110000",1],[2,"zh","telecom","10010101",1],[2,"zh","telecom","10011000",2],[2,"zh","telecom","10011100",2],[2,"zh","telecom","10011101",1],[2,"zh","telecom","10110100",2],[2,"zh","telecom","10111000",5],[2,"zh","telecom","10111001",2],[2,"zh","telecom","10111100",7],[2,"zh","telecom","10?10100",1],[2,"zh","telecom","11001000",1],[2,"zh","telecom","11010000",3],[2,"zh","telecom","11110000",8],[2,"zh","telecom","????????",6],[3,"en","airline","00000101",1],[3,"en","airline","00001111",1],[3,"en","airline","00010001",2],[3,"en","airline","00100101",2],[3,"en","airline","00100111",1],[3,"en","airline","00?01001",1],[3,"en","airline","01000000",1],[3,"en","airline","01000001",3],[3,"en","airline","01100000",1],[3,"en","airline","01100001",1],[3,"en","airline","01110000",1],[3,"en","airline","0?100?01",2],[3,"en","airline","10000101",1],[3,"en","airline","10000110",1],[3,"en","airline","10001100",1],[3,"en","airline","10010001",2],[3,"en","airline","10100101",2],[3,"en","airline","10100111",1],[3,"en","airline","10101001",1],[3,"en","airline","10101101",1],[3,"en","airline","10?00101",1],[3,"en","airline","11000000",5],[3,"en","airline","11000001",3],[3,"en","airline","11000100",1],[3,"en","airline","11001000",1],[3,"en","airline","11100000",4],[3,"en","airline","11100001",4],[3,"en","airline","11100010",1],[3,"en","airline","11110000",1],[3,"en","airline","11?00?00",2],[3,"en","retail","00110101",1],[3,"en","retail","00111101",1],[3,"en","retail","01000001",5],[3,"en","retail","01000010",1],[3,"en","retail","01010000",1],[3,"en","retail","01100001",5],[3,"en","retail","10000011",1],[3,"en","retail","10000101",5],[3,"en","retail","10001101",1],[3,"en","retail","10010001",2],[3,"en","retail","10010011",1],[3,"en","retail","10010101",2],[3,"en","retail","10010110",1],[3,"en","retail","10100011",1],[3,"en","retail","10100101",1],[3,"en","retail","10111000",1],[3,"en","retail","11000000",3],[3,"en","retail","11000001",4],[3,"en","retail","11000100",3],[3,"en","retail","11010000",1],[3,"en","retail","11100000",3],[3,"en","retail","11100001",3],[3,"en","retail","11100100",2],[3,"en","retail","11110000",1],[3,"en","telecom","00001100",1],[3,"en","telecom","00001101",2],[3,"en","telecom","00010001",1],[3,"en","telecom","00110100",1],[3,"en","telecom","10001100",11],[3,"en","telecom","10001101",1],[3,"en","telecom","10010100",1],[3,"en","telecom","10010101",2],[3,"en","telecom","10011101",1],[3,"en","telecom","11000000",15],[3,"en","telecom","11000100",9],[3,"en","telecom","11001000",2],[3,"en","telecom","11010000",1],[3,"en","telecom","11100000",2],[3,"es","airline","00000101",6],[3,"es","airline","00001101",1],[3,"es","airline","00010101",1],[3,"es","airline","00011101",1],[3,"es","airline","01000000",1],[3,"es","airline","01000001",2],[3,"es","airline","01100001",3],[3,"es","airline","10000011",1],[3,"es","airline","10000101",5],[3,"es","airline","10001101",1],[3,"es","airline","10010001",1],[3,"es","airline","10011000",1],[3,"es","airline","10100101",2],[3,"es","airline","11000000",6],[3,"es","airline","11000001",15],[3,"es","airline","11000100",1],[3,"es","airline","11100001",2],[3,"es","retail","00000101",6],[3,"es","retail","00000111",2],[3,"es","retail","00010111",1],[3,"es","retail","01000001",2],[3,"es","retail","01000100",1],[3,"es","retail","01100001",1],[3,"es","retail","10000011",1],[3,"es","retail","10000101",14],[3,"es","retail","10000111",1],[3,"es","retail","10001101",2],[3,"es","retail","10010100",1],[3,"es","retail","10010101",1],[3,"es","retail","10011101",1],[3,"es","retail","10100101",1],[3,"es","retail","10101101",1],[3,"es","retail","11000000",5],[3,"es","retail","11000001",2],[3,"es","retail","11000100",6],[3,"es","retail","11100000",1],[3,"es","telecom","00000101",3],[3,"es","telecom","00001101",1],[3,"es","telecom","00?00101",1],[3,"es","telecom","01000000",1],[3,"es","telecom","01000001",1],[3,"es","telecom","01000100",1],[3,"es","telecom","10000101",4],[3,"es","telecom","10001100",3],[3,"es","telecom","10001101",7],[3,"es","telecom","10010001",1],[3,"es","telecom","10010100",1],[3,"es","telecom","10011100",3],[3,"es","telecom","10011101",1],[3,"es","telecom","11000000",10],[3,"es","telecom","11000001",2],[3,"es","telecom","11000100",9],[3,"es","telecom","11100000",1],[3,"hi","airline","00000101",4],[3,"hi","airline","00000111",1],[3,"hi","airline","00001101",2],[3,"hi","airline","00011101",1],[3,"hi","airline","00110101",1],[3,"hi","airline","01000001",6],[3,"hi","airline","01100001",1],[3,"hi","airline","10000011",1],[3,"hi","airline","10000101",3],[3,"hi","airline","10000111",1],[3,"hi","airline","10001101",2],[3,"hi","airline","10011101",1],[3,"hi","airline","10100101",1],[3,"hi","airline","10100111",1],[3,"hi","airline","10110101",1],[3,"hi","airline","11000000",5],[3,"hi","airline","11000001",10],[3,"hi","airline","11000100",2],[3,"hi","airline","11100000",2],[3,"hi","airline","11100001",1],[3,"hi","airline","11?00000",1],[3,"hi","airline","11?00?00",1],[3,"hi","airline","1??00?01",1],[3,"hi","retail","00000101",6],[3,"hi","retail","00001001",1],[3,"hi","retail","00100101",1],[3,"hi","retail","01000000",3],[3,"hi","retail","01000001",2],[3,"hi","retail","01000100",1],[3,"hi","retail","01100001",4],[3,"hi","retail","10000101",4],[3,"hi","retail","10000111",1],[3,"hi","retail","10001101",1],[3,"hi","retail","10010100",1],[3,"hi","retail","11000000",8],[3,"hi","retail","11000001",9],[3,"hi","retail","11000010",1],[3,"hi","retail","11000100",4],[3,"hi","retail","11010000",1],[3,"hi","retail","11100000",1],[3,"hi","retail","11100100",1],[3,"hi","telecom","00000101",1],[3,"hi","telecom","00010101",1],[3,"hi","telecom","01000000",4],[3,"hi","telecom","10000101",3],[3,"hi","telecom","10001100",4],[3,"hi","telecom","10001101",1],[3,"hi","telecom","10010100",1],[3,"hi","telecom","10010101",1],[3,"hi","telecom","10011100",1],[3,"hi","telecom","11000000",11],[3,"hi","telecom","11000001",3],[3,"hi","telecom","11000100",16],[3,"hi","telecom","11010000",2],[3,"hi","telecom","11100001",1],[3,"ko","airline","00000101",4],[3,"ko","airline","00001101",3],[3,"ko","airline","00001111",1],[3,"ko","airline","00011101",2],[3,"ko","airline","00101001",4],[3,"ko","airline","00101101",2],[3,"ko","airline","00101?01",1],[3,"ko","airline","01000001",2],[3,"ko","airline","01100001",5],[3,"ko","airline","10000101",7],[3,"ko","airline","10000111",3],[3,"ko","airline","10001101",1],[3,"ko","airline","10011101",2],[3,"ko","airline","10100101",2],[3,"ko","airline","10101111",1],[3,"ko","airline","11000000",1],[3,"ko","airline","11000001",2],[3,"ko","airline","11100001",5],[3,"ko","airline","1?000?01",1],[3,"ko","airline","1?1?0001",1],[3,"ko","retail","00000101",2],[3,"ko","retail","00000111",2],[3,"ko","retail","00001001",2],[3,"ko","retail","00001101",4],[3,"ko","retail","00011001",1],[3,"ko","retail","00011101",1],[3,"ko","retail","01000001",9],[3,"ko","retail","01000100",2],[3,"ko","retail","01100001",4],[3,"ko","retail","0???0??0",1],[3,"ko","retail","10000101",4],[3,"ko","retail","10000111",1],[3,"ko","retail","10001101",3],[3,"ko","retail","10010101",1],[3,"ko","retail","10011101",2],[3,"ko","retail","10?01001",1],[3,"ko","retail","10?11001",1],[3,"ko","retail","11000000",2],[3,"ko","retail","11000001",5],[3,"ko","retail","11000100",1],[3,"ko","retail","11100001",1],[3,"ko","telecom","00011100",1],[3,"ko","telecom","00011101",3],[3,"ko","telecom","01000100",1],[3,"ko","telecom","10000101",3],[3,"ko","telecom","10001001",3],[3,"ko","telecom","10001100",2],[3,"ko","telecom","10001101",10],[3,"ko","telecom","10010100",1],[3,"ko","telecom","10010101",1],[3,"ko","telecom","10011000",1],[3,"ko","telecom","10011100",1],[3,"ko","telecom","10011101",8],[3,"ko","telecom","10101001",1],[3,"ko","telecom","10101101",1],[3,"ko","telecom","10?00101",1],[3,"ko","telecom","11000000",3],[3,"ko","telecom","11000001",3],[3,"ko","telecom","11000100",6],[3,"pt","airline","00000011",1],[3,"pt","airline","00000101",1],[3,"pt","airline","00010001",2],[3,"pt","airline","00010101",1],[3,"pt","airline","00010111",1],[3,"pt","airline","00011100",1],[3,"pt","airline","00100101",1],[3,"pt","airline","01000001",6],[3,"pt","airline","01001000",1],[3,"pt","airline","01100000",1],[3,"pt","airline","01100001",2],[3,"pt","airline","10000011",1],[3,"pt","airline","10000101",4],[3,"pt","airline","10001001",1],[3,"pt","airline","10010001",1],[3,"pt","airline","10110001",1],[3,"pt","airline","11000000",7],[3,"pt","airline","11000001",2],[3,"pt","airline","11000100",1],[3,"pt","airline","11010000",2],[3,"pt","airline","11100000",2],[3,"pt","airline","11100001",9],[3,"pt","airline","11?00?00",1],[3,"pt","retail","00000011",1],[3,"pt","retail","00000101",3],[3,"pt","retail","00001001",2],[3,"pt","retail","00100101",1],[3,"pt","retail","00111101",1],[3,"pt","retail","01000001",9],[3,"pt","retail","01100001",7],[3,"pt","retail","01100?00",1],[3,"pt","retail","0?100?01",3],[3,"pt","retail","10000101",5],[3,"pt","retail","10001101",1],[3,"pt","retail","10010101",2],[3,"pt","retail","10100101",2],[3,"pt","retail","11000000",2],[3,"pt","retail","11000001",6],[3,"pt","retail","11000100",1],[3,"pt","retail","11100001",3],[3,"pt","telecom","00000101",1],[3,"pt","telecom","00001100",1],[3,"pt","telecom","01000001",1],[3,"pt","telecom","01000100",1],[3,"pt","telecom","10001100",12],[3,"pt","telecom","10010001",1],[3,"pt","telecom","10010100",1],[3,"pt","telecom","10011100",2],[3,"pt","telecom","11000000",15],[3,"pt","telecom","11000100",5],[3,"pt","telecom","11001000",1],[3,"pt","telecom","11010000",2],[3,"pt","telecom","11100000",3],[3,"pt","telecom","11100001",1],[3,"pt","telecom","11100100",2],[3,"pt","telecom","11110000",1],[3,"zh","airline","00001001",3],[3,"zh","airline","00001101",2],[3,"zh","airline","00010001",3],[3,"zh","airline","00010101",1],[3,"zh","airline","00011001",2],[3,"zh","airline","00011011",1],[3,"zh","airline","00011101",2],[3,"zh","airline","00101001",1],[3,"zh","airline","01000001",2],[3,"zh","airline","01100001",1],[3,"zh","airline","10000011",1],[3,"zh","airline","10001001",2],[3,"zh","airline","10001101",5],[3,"zh","airline","10010011",1],[3,"zh","airline","10010101",5],[3,"zh","airline","10011001",1],[3,"zh","airline","10011101",2],[3,"zh","airline","100?1001",1],[3,"zh","airline","10101001",3],[3,"zh","airline","10110001",2],[3,"zh","airline","10110101",1],[3,"zh","airline","11000000",2],[3,"zh","airline","11000001",4],[3,"zh","airline","11?00?00",1],[3,"zh","airline","????????",1],[3,"zh","retail","00000011",1],[3,"zh","retail","00010110",1],[3,"zh","retail","00011101",1],[3,"zh","retail","00011111",1],[3,"zh","retail","01000000",1],[3,"zh","retail","01000001",5],[3,"zh","retail","01000100",1],[3,"zh","retail","01100001",4],[3,"zh","retail","10000011",1],[3,"zh","retail","10000101",4],[3,"zh","retail","10000111",1],[3,"zh","retail","10001101",2],[3,"zh","retail","10001110",1],[3,"zh","retail","10010001",4],[3,"zh","retail","10010011",1],[3,"zh","retail","10010101",3],[3,"zh","retail","10011001",1],[3,"zh","retail","11000000",5],[3,"zh","retail","11000001",5],[3,"zh","retail","11000010",1],[3,"zh","retail","11010000",2],[3,"zh","retail","11100001",1],[3,"zh","retail","11?00000",1],[3,"zh","retail","11?00100",1],[3,"zh","retail","????????",1],[3,"zh","telecom","00001101",1],[3,"zh","telecom","00010100",1],[3,"zh","telecom","00010101",1],[3,"zh","telecom","00011001",1],[3,"zh","telecom","01000001",1],[3,"zh","telecom","10001001",3],[3,"zh","telecom","10001010",1],[3,"zh","telecom","10001100",6],[3,"zh","telecom","10001101",7],[3,"zh","telecom","10010001",1],[3,"zh","telecom","10010100",1],[3,"zh","telecom","10010101",2],[3,"zh","telecom","10011101",4],[3,"zh","telecom","10101100",1],[3,"zh","telecom","11000000",4],[3,"zh","telecom","11000001",5],[3,"zh","telecom","11000100",4],[3,"zh","telecom","11001000",2],[3,"zh","telecom","11010000",4],[4,"en","airline","00001001",1],[4,"en","airline","00011100",1],[4,"en","airline","00011111",1],[4,"en","airline","00?01111",1],[4,"en","airline","01100001",1],[4,"en","airline","01101000",1],[4,"en","airline","10001001",1],[4,"en","airline","10001100",1],[4,"en","airline","10001101",1],[4,"en","airline","10011101",1],[4,"en","airline","10100101",1],[4,"en","airline","10101001",6],[4,"en","airline","10101100",3],[4,"en","airline","10101101",10],[4,"en","airline","10110001",1],[4,"en","airline","10111001",1],[4,"en","airline","10111100",2],[4,"en","airline","11000000",1],[4,"en","airline","11000100",1],[4,"en","airline","11000?00",1],[4,"en","airline","11001000",1],[4,"en","airline","11100000",4],[4,"en","airline","11100001",5],[4,"en","airline","11100100",2],[4,"en","airline","11101000",1],[4,"en","retail","00000101",1],[4,"en","retail","00001001",3],[4,"en","retail","00011000",1],[4,"en","retail","00011101",1],[4,"en","retail","00100101",1],[4,"en","retail","00101001",1],[4,"en","retail","00101101",2],[4,"en","retail","01100001",1],[4,"en","retail","10001001",3],[4,"en","retail","10001100",2],[4,"en","retail","10001101",10],[4,"en","retail","10011100",2],[4,"en","retail","10011101",2],[4,"en","retail","10101001",3],[4,"en","retail","10101100",1],[4,"en","retail","10101101",2],[4,"en","retail","10111000",1],[4,"en","retail","10111101",2],[4,"en","retail","11000000",6],[4,"en","retail","11000001",3],[4,"en","retail","11001000",1],[4,"en","retail","11100001",1],[4,"en","telecom","00001101",1],[4,"en","telecom","00111101",1],[4,"en","telecom","10001001",1],[4,"en","telecom","10001100",6],[4,"en","telecom","10001101",5],[4,"en","telecom","10011101",1],[4,"en","telecom","10101100",8],[4,"en","telecom","10101101",4],[4,"en","telecom","10110001",1],[4,"en","telecom","10111100",1],[4,"en","telecom","10111101",1],[4,"en","telecom","11000000",1],[4,"en","telecom","11000100",1],[4,"en","telecom","11001000",1],[4,"en","telecom","11100000",9],[4,"en","telecom","11100001",1],[4,"en","telecom","11100100",2],[4,"en","telecom","11101000",5],[4,"es","airline","00000101",1],[4,"es","airline","00001100",1],[4,"es","airline","00001101",5],[4,"es","airline","01001000",1],[4,"es","airline","10000101",2],[4,"es","airline","10000111",1],[4,"es","airline","10001001",2],[4,"es","airline","10001100",5],[4,"es","airline","10001101",15],[4,"es","airline","10100101",1],[4,"es","airline","10101100",3],[4,"es","airline","10101101",3],[4,"es","airline","11000000",2],[4,"es","airline","11000001",3],[4,"es","airline","11001000",1],[4,"es","airline","11100000",2],[4,"es","airline","11100100",1],[4,"es","airline","11101000",1],[4,"es","retail","00000101",1],[4,"es","retail","00001101",1],[4,"es","retail","00101101",1],[4,"es","retail","10000101",2],[4,"es","retail","10001001",2],[4,"es","retail","10001100",15],[4,"es","retail","10001101",17],[4,"es","retail","10011101",1],[4,"es","retail","10101100",1],[4,"es","retail","11000000",2],[4,"es","retail","11000001",1],[4,"es","retail","11000100",3],[4,"es","retail","11100000",1],[4,"es","retail","11100100",1],[4,"es","retail","11101000",1],[4,"es","telecom","10001100",10],[4,"es","telecom","10001101",10],[4,"es","telecom","10001111",2],[4,"es","telecom","10011100",1],[4,"es","telecom","10100101",2],[4,"es","telecom","10101001",1],[4,"es","telecom","10101100",7],[4,"es","telecom","10101101",4],[4,"es","telecom","10?01111",1],[4,"es","telecom","11000000",4],[4,"es","telecom","11000100",2],[4,"es","telecom","11001000",2],[4,"es","telecom","11100000",2],[4,"es","telecom","11100100",1],[4,"es","telecom","11101000",1],[4,"hi","airline","00001001",1],[4,"hi","airline","00001100",1],[4,"hi","airline","00001101",2],[4,"hi","airline","00011100",1],[4,"hi","airline","00011101",1],[4,"hi","airline","10000101",3],[4,"hi","airline","10001001",2],[4,"hi","airline","10001100",9],[4,"hi","airline","10001101",7],[4,"hi","airline","10011101",1],[4,"hi","airline","10101001",1],[4,"hi","airline","10101101",1],[4,"hi","airline","10110101",1],[4,"hi","airline","11000000",3],[4,"hi","airline","11000001",6],[4,"hi","airline","11000100",3],[4,"hi","airline","11100000",3],[4,"hi","airline","11100001",4],[4,"hi","retail","00000101",1],[4,"hi","retail","00000111",1],[4,"hi","retail","00001001",1],[4,"hi","retail","00001100",1],[4,"hi","retail","00001101",2],[4,"hi","retail","00001111",1],[4,"hi","retail","01000001",1],[4,"hi","retail","10000101",7],[4,"hi","retail","10001001",3],[4,"hi","retail","10001101",19],[4,"hi","retail","10001111",1],[4,"hi","retail","10010100",1],[4,"hi","retail","10011001",2],[4,"hi","retail","10011101",3],[4,"hi","retail","10101101",1],[4,"hi","retail","10?01101",1],[4,"hi","retail","11000000",1],[4,"hi","retail","11000001",2],[4,"hi","retail","11?00100",1],[4,"hi","telecom","10000101",2],[4,"hi","telecom","10001100",6],[4,"hi","telecom","10001101",6],[4,"hi","telecom","10010100",1],[4,"hi","telecom","10011000",2],[4,"hi","telecom","10011100",7],[4,"hi","telecom","10011101",2],[4,"hi","telecom","10100101",1],[4,"hi","telecom","10101100",3],[4,"hi","telecom","10111100",1],[4,"hi","telecom","11000000",4],[4,"hi","telecom","11000001",2],[4,"hi","telecom","11000100",7],[4,"hi","telecom","11000?00",1],[4,"hi","telecom","11001000",2],[4,"hi","telecom","11100100",3],[4,"ko","airline","00001001",2],[4,"ko","airline","00001100",1],[4,"ko","airline","00001101",9],[4,"ko","airline","00011001",1],[4,"ko","airline","00?01101",1],[4,"ko","airline","01000001",4],[4,"ko","airline","0?000?01",1],[4,"ko","airline","10000101",4],[4,"ko","airline","10001001",3],[4,"ko","airline","10001101",15],[4,"ko","airline","10010001",1],[4,"ko","airline","10011101",4],[4,"ko","airline","10101001",1],[4,"ko","airline","1010110?",1],[4,"ko","airline","11000100",1],[4,"ko","airline","11100001",1],[4,"ko","retail","00001001",4],[4,"ko","retail","00001101",5],[4,"ko","retail","00011101",2],[4,"ko","retail","00101001",1],[4,"ko","retail","00111101",1],[4,"ko","retail","01000001",2],[4,"ko","retail","10000101",2],[4,"ko","retail","10001001",3],[4,"ko","retail","10001101",15],[4,"ko","retail","10010101",1],[4,"ko","retail","10011001",1],[4,"ko","retail","10011100",1],[4,"ko","retail","10011101",4],[4,"ko","retail","10011111",1],[4,"ko","retail","10100101",2],[4,"ko","retail","10101001",1],[4,"ko","retail","10101101",1],[4,"ko","retail","10101111",1],[4,"ko","retail","10111101",1],[4,"ko","retail","10?11101",1],[4,"ko","telecom","10001001",2],[4,"ko","telecom","10001100",6],[4,"ko","telecom","10001101",8],[4,"ko","telecom","10001110",3],[4,"ko","telecom","10001111",6],[4,"ko","telecom","10011100",1],[4,"ko","telecom","10011101",2],[4,"ko","telecom","10011111",1],[4,"ko","telecom","10100101",1],[4,"ko","telecom","10101001",1],[4,"ko","telecom","10101101",5],[4,"ko","telecom","10111001",1],[4,"ko","telecom","10?01100",2],[4,"ko","telecom","10?01101",1],[4,"ko","telecom","10?01111",2],[4,"ko","telecom","10?11101",1],[4,"ko","telecom","10?11111",1],[4,"ko","telecom","11000000",2],[4,"ko","telecom","11000100",1],[4,"ko","telecom","11001000",1],[4,"ko","telecom","11100100",1],[4,"ko","telecom","1?101?00",1],[4,"pt","airline","00001100",1],[4,"pt","airline","00001101",3],[4,"pt","airline","00011100",1],[4,"pt","airline","01001000",2],[4,"pt","airline","10000101",1],[4,"pt","airline","10000110",1],[4,"pt","airline","10001001",2],[4,"pt","airline","10001100",4],[4,"pt","airline","10001101",6],[4,"pt","airline","10011101",1],[4,"pt","airline","10100101",2],[4,"pt","airline","10101001",1],[4,"pt","airline","10101100",4],[4,"pt","airline","10101101",4],[4,"pt","airline","10101111",1],[4,"pt","airline","10111001",1],[4,"pt","airline","10111100",1],[4,"pt","airline","10111101",1],[4,"pt","airline","11000000",2],[4,"pt","airline","11000001",1],[4,"pt","airline","11000100",1],[4,"pt","airline","11100000",3],[4,"pt","airline","11100001",3],[4,"pt","airline","11100100",2],[4,"pt","airline","11101000",1],[4,"pt","retail","00000101",1],[4,"pt","retail","00001001",3],[4,"pt","retail","00001101",4],[4,"pt","retail","00011101",2],[4,"pt","retail","00101100",1],[4,"pt","retail","10000101",5],[4,"pt","retail","10001001",2],[4,"pt","retail","10001100",2],[4,"pt","retail","10001101",13],[4,"pt","retail","10011101",1],[4,"pt","retail","10101101",3],[4,"pt","retail","11000000",2],[4,"pt","retail","11000001",5],[4,"pt","retail","11000100",5],[4,"pt","retail","11001000",1],[4,"pt","telecom","00001101",1],[4,"pt","telecom","10001100",10],[4,"pt","telecom","10001101",9],[4,"pt","telecom","10011100",2],[4,"pt","telecom","10100101",1],[4,"pt","telecom","10101100",7],[4,"pt","telecom","10101101",2],[4,"pt","telecom","10111000",1],[4,"pt","telecom","10111100",1],[4,"pt","telecom","10111101",1],[4,"pt","telecom","11000000",2],[4,"pt","telecom","11000100",1],[4,"pt","telecom","11001000",1],[4,"pt","telecom","11100000",6],[4,"pt","telecom","11100001",1],[4,"pt","telecom","11100100",3],[4,"pt","telecom","11101000",1],[4,"zh","airline","00001100",1],[4,"zh","airline","00001101",4],[4,"zh","airline","00001110",1],[4,"zh","airline","00101101",1],[4,"zh","airline","01100100",1],[4,"zh","airline","10000101",1],[4,"zh","airline","10001100",3],[4,"zh","airline","10001101",6],[4,"zh","airline","10001110",1],[4,"zh","airline","10100101",1],[4,"zh","airline","10101001",4],[4,"zh","airline","10101100",4],[4,"zh","airline","10101101",11],[4,"zh","airline","10?01101",1],[4,"zh","airline","11000001",3],[4,"zh","airline","11000100",2],[4,"zh","airline","11100000",3],[4,"zh","airline","11100001",1],[4,"zh","airline","11100100",1],[4,"zh","retail","00000101",2],[4,"zh","retail","00001100",1],[4,"zh","retail","00001101",2],[4,"zh","retail","00100101",1],[4,"zh","retail","00101101",1],[4,"zh","retail","01000000",1],[4,"zh","retail","01000001",1],[4,"zh","retail","10000101",2],[4,"zh","retail","10001001",1],[4,"zh","retail","10001100",10],[4,"zh","retail","10001101",14],[4,"zh","retail","10101101",4],[4,"zh","retail","10?01100",1],[4,"zh","retail","11000100",5],[4,"zh","retail","11100000",1],[4,"zh","retail","11100001",1],[4,"zh","retail","11100100",1],[4,"zh","retail","11100?00",1],[4,"zh","telecom","10000110",1],[4,"zh","telecom","10001100",13],[4,"zh","telecom","10001101",8],[4,"zh","telecom","10001110",1],[4,"zh","telecom","10001111",2],[4,"zh","telecom","10011100",1],[4,"zh","telecom","10100101",1],[4,"zh","telecom","10101001",1],[4,"zh","telecom","10101100",2],[4,"zh","telecom","10101101",3],[4,"zh","telecom","10111100",1],[4,"zh","telecom","10?01100",1],[4,"zh","telecom","11000000",3],[4,"zh","telecom","11000001",1],[4,"zh","telecom","11000100",4],[4,"zh","telecom","11001000",1],[4,"zh","telecom","11100000",2],[4,"zh","telecom","11100100",4],[5,"en","airline","00001001",1],[5,"en","airline","00011111",1],[5,"en","airline","00101100",2],[5,"en","airline","01001000",1],[5,"en","airline","01100000",2],[5,"en","airline","01100001",1],[5,"en","airline","10000101",1],[5,"en","airline","10001001",2],[5,"en","airline","10001100",1],[5,"en","airline","10001101",2],[5,"en","airline","10010001",1],[5,"en","airline","10101001",5],[5,"en","airline","10101100",2],[5,"en","airline","10101111",1],[5,"en","airline","10110001",1],[5,"en","airline","10111100",1],[5,"en","airline","11000000",1],[5,"en","airline","11000001",1],[5,"en","airline","11000100",1],[5,"en","airline","11001000",1],[5,"en","airline","11100000",4],[5,"en","airline","11100001",11],[5,"en","airline","11100100",2],[5,"en","airline","11101000",4],[5,"en","retail","00001001",1],[5,"en","retail","00001100",1],[5,"en","retail","00011000",1],[5,"en","retail","00101001",1],[5,"en","retail","00101101",3],[5,"en","retail","01100001",3],[5,"en","retail","01100010",1],[5,"en","retail","01101000",1],[5,"en","retail","10000011",1],[5,"en","retail","10000101",2],[5,"en","retail","10001001",2],[5,"en","retail","10001100",1],[5,"en","retail","10001101",3],[5,"en","retail","10011101",1],[5,"en","retail","10101001",2],[5,"en","retail","10101100",3],[5,"en","retail","10101101",1],[5,"en","retail","10111000",1],[5,"en","retail","10111100",2],[5,"en","retail","10111101",1],[5,"en","retail","11000000",3],[5,"en","retail","11000001",4],[5,"en","retail","11000100",1],[5,"en","retail","11001000",3],[5,"en","retail","11100001",5],[5,"en","retail","11100100",1],[5,"en","retail","11101000",1],[5,"en","telecom","00001101",1],[5,"en","telecom","00101101",1],[5,"en","telecom","10001100",8],[5,"en","telecom","10001101",3],[5,"en","telecom","10010001",1],[5,"en","telecom","10101001",3],[5,"en","telecom","10101100",9],[5,"en","telecom","10101101",5],[5,"en","telecom","11000000",1],[5,"en","telecom","11000100",1],[5,"en","telecom","11001000",2],[5,"en","telecom","11100000",7],[5,"en","telecom","11100001",1],[5,"en","telecom","11100100",1],[5,"en","telecom","11101000",6],[5,"es","airline","00001001",1],[5,"es","airline","00001100",1],[5,"es","airline","00001101",1],[5,"es","airline","00?01110",1],[5,"es","airline","10000101",3],[5,"es","airline","10001001",2],[5,"es","airline","10001100",4],[5,"es","airline","10001101",8],[5,"es","airline","10001111",2],[5,"es","airline","10011101",1],[5,"es","airline","10101101",1],[5,"es","airline","11000000",4],[5,"es","airline","11000001",4],[5,"es","airline","11000100",2],[5,"es","airline","11001000",2],[5,"es","airline","11100000",7],[5,"es","airline","11100001",3],[5,"es","airline","11100100",1],[5,"es","airline","11101000",2],[5,"es","retail","00001100",1],[5,"es","retail","00001101",3],[5,"es","retail","00011101",1],[5,"es","retail","01000001",2],[5,"es","retail","01000100",1],[5,"es","retail","01001000",1],[5,"es","retail","10000101",2],[5,"es","retail","10001001",1],[5,"es","retail","10001100",5],[5,"es","retail","10001101",10],[5,"es","retail","10011001",1],[5,"es","retail","10011100",1],[5,"es","retail","10101101",1],[5,"es","retail","11000000",5],[5,"es","retail","11000001",4],[5,"es","retail","11000100",3],[5,"es","retail","11001000",5],[5,"es","retail","11100000",1],[5,"es","retail","11100001",1],[5,"es","retail","11101000",1],[5,"es","telecom","00001101",1],[5,"es","telecom","10000101",1],[5,"es","telecom","10001001",2],[5,"es","telecom","10001100",11],[5,"es","telecom","10001101",6],[5,"es","telecom","10011000",1],[5,"es","telecom","10011100",2],[5,"es","telecom","10011101",2],[5,"es","telecom","10101100",4],[5,"es","telecom","10101101",4],[5,"es","telecom","11000000",5],[5,"es","telecom","11000100",1],[5,"es","telecom","11000?00",1],[5,"es","telecom","11001000",3],[5,"es","telecom","11100?00",1],[5,"es","telecom","11101000",4],[5,"es","telecom","11110000",1],[5,"hi","airline","00000101",1],[5,"hi","airline","00000111",1],[5,"hi","airline","00001101",4],[5,"hi","airline","00001111",1],[5,"hi","airline","01000001",1],[5,"hi","airline","01000100",2],[5,"hi","airline","10000101",3],[5,"hi","airline","10000110",1],[5,"hi","airline","10001100",3],[5,"hi","airline","10001101",7],[5,"hi","airline","10001111",1],[5,"hi","airline","10010110",1],[5,"hi","airline","10011100",2],[5,"hi","airline","10011101",1],[5,"hi","airline","10101100",1],[5,"hi","airline","11000000",4],[5,"hi","airline","11000001",7],[5,"hi","airline","11000100",3],[5,"hi","airline","11100000",1],[5,"hi","airline","11100001",3],[5,"hi","airline","11100100",1],[5,"hi","airline","11101000",1],[5,"hi","retail","00000011",1],[5,"hi","retail","00000101",3],[5,"hi","retail","00001001",3],[5,"hi","retail","00001100",1],[5,"hi","retail","00001101",1],[5,"hi","retail","00011101",1],[5,"hi","retail","00100101",2],[5,"hi","retail","01000001",9],[5,"hi","retail","01100001",1],[5,"hi","retail","10000101",8],[5,"hi","retail","10000110",1],[5,"hi","retail","10000111",2],[5,"hi","retail","10001101",6],[5,"hi","retail","10010101",1],[5,"hi","retail","10011101",1],[5,"hi","retail","10011111",1],[5,"hi","retail","11000000",2],[5,"hi","retail","11000001",4],[5,"hi","retail","11000100",1],[5,"hi","retail","11001000",1],[5,"hi","telecom","10000101",2],[5,"hi","telecom","10001100",13],[5,"hi","telecom","10001101",5],[5,"hi","telecom","10010101",1],[5,"hi","telecom","10011100",2],[5,"hi","telecom","10011101",1],[5,"hi","telecom","10101100",2],[5,"hi","telecom","11000000",10],[5,"hi","telecom","11000001",2],[5,"hi","telecom","11000100",7],[5,"hi","telecom","11001000",1],[5,"hi","telecom","11010000",1],[5,"hi","telecom","11100000",2],[5,"hi","telecom","11100001",1],[5,"ko","airline","00001001",2],[5,"ko","airline","00001101",4],[5,"ko","airline","00001111",2],[5,"ko","airline","00010101",1],[5,"ko","airline","00011101",1],[5,"ko","airline","00101001",2],[5,"ko","airline","00101101",1],[5,"ko","airline","01000001",3],[5,"ko","airline","0?000?01",1],[5,"ko","airline","10000101",6],[5,"ko","airline","10001001",4],[5,"ko","airline","10001100",2],[5,"ko","airline","10001101",10],[5,"ko","airline","10010001",1],[5,"ko","airline","10100101",1],[5,"ko","airline","10101001",3],[5,"ko","airline","11000001",1],[5,"ko","airline","11000100",1],[5,"ko","airline","11001000",1],[5,"ko","airline","11100000",1],[5,"ko","airline","11100001",2],[5,"ko","retail","00000101",1],[5,"ko","retail","00000111",1],[5,"ko","retail","00001001",3],[5,"ko","retail","00001101",2],[5,"ko","retail","00011001",1],[5,"ko","retail","00100101",1],[5,"ko","retail","00101001",4],[5,"ko","retail","00101101",6],[5,"ko","retail","00101?01",1],[5,"ko","retail","00111001",2],[5,"ko","retail","0011100?",1],[5,"ko","retail","01000000",1],[5,"ko","retail","01000001",5],[5,"ko","retail","01100001",1],[5,"ko","retail","0110000?",1],[5,"ko","retail","10000111",2],[5,"ko","retail","10001100",1],[5,"ko","retail","10001101",13],[5,"ko","retail","10100101",1],[5,"ko","retail","10101001",1],[5,"ko","retail","11000001",1],[5,"ko","telecom","00001101",2],[5,"ko","telecom","00101001",1],[5,"ko","telecom","0011100?",1],[5,"ko","telecom","01100001",1],[5,"ko","telecom","10001001",3],[5,"ko","telecom","10001100",9],[5,"ko","telecom","10001101",14],[5,"ko","telecom","10001111",1],[5,"ko","telecom","10010101",1],[5,"ko","telecom","10011101",2],[5,"ko","telecom","10100101",1],[5,"ko","telecom","10101001",3],[5,"ko","telecom","10101100",1],[5,"ko","telecom","10101101",3],[5,"ko","telecom","10111001",1],[5,"ko","telecom","11000000",2],[5,"ko","telecom","11000100",1],[5,"ko","telecom","11001000",1],[5,"ko","telecom","11100000",1],[5,"ko","telecom","11101000",1],[5,"pt","airline","00001001",1],[5,"pt","airline","00001010",1],[5,"pt","airline","00001100",1],[5,"pt","airline","00001110",2],[5,"pt","airline","00001111",1],[5,"pt","airline","01000000",1],[5,"pt","airline","01000100",1],[5,"pt","airline","01100001",1],[5,"pt","airline","10000101",1],[5,"pt","airline","10001001",5],[5,"pt","airline","10001100",2],[5,"pt","airline","10001101",3],[5,"pt","airline","10001111",2],[5,"pt","airline","10011100",2],[5,"pt","airline","10100101",2],[5,"pt","airline","10101001",1],[5,"pt","airline","11000000",2],[5,"pt","airline","11000001",2],[5,"pt","airline","11000100",2],[5,"pt","airline","11001000",1],[5,"pt","airline","11100000",5],[5,"pt","airline","11100001",5],[5,"pt","airline","11100100",2],[5,"pt","airline","11101000",4],[5,"pt","retail","00000101",2],[5,"pt","retail","00001100",1],[5,"pt","retail","00011000",1],[5,"pt","retail","01000001",1],[5,"pt","retail","01000100",1],[5,"pt","retail","01100001",1],[5,"pt","retail","10000101",8],[5,"pt","retail","10001001",1],[5,"pt","retail","10001011",1],[5,"pt","retail","10001100",4],[5,"pt","retail","10001101",9],[5,"pt","retail","10011100",1],[5,"pt","retail","10011101",1],[5,"pt","retail","10100101",1],[5,"pt","retail","10101101",3],[5,"pt","retail","11000001",12],[5,"pt","retail","11100001",2],[5,"pt","telecom","10001100",6],[5,"pt","telecom","10001101",4],[5,"pt","telecom","10011101",2],[5,"pt","telecom","10101100",13],[5,"pt","telecom","10101101",2],[5,"pt","telecom","10111101",1],[5,"pt","telecom","11000000",3],[5,"pt","telecom","11000001",1],[5,"pt","telecom","11000100",1],[5,"pt","telecom","11001000",3],[5,"pt","telecom","11100000",10],[5,"pt","telecom","11100001",1],[5,"pt","telecom","11100100",1],[5,"pt","telecom","11101000",2],[5,"zh","airline","00001001",1],[5,"zh","airline","00001101",2],[5,"zh","airline","00001110",1],[5,"zh","airline","00001111",1],[5,"zh","airline","00101101",2],[5,"zh","airline","10001100",3],[5,"zh","airline","10001101",12],[5,"zh","airline","10001110",2],[5,"zh","airline","10011100",1],[5,"zh","airline","10011101",2],[5,"zh","airline","10101001",4],[5,"zh","airline","10101100",1],[5,"zh","airline","10101101",5],[5,"zh","airline","10110001",1],[5,"zh","airline","11000000",1],[5,"zh","airline","11000001",4],[5,"zh","airline","11000100",2],[5,"zh","airline","11100001",2],[5,"zh","airline","11100100",1],[5,"zh","airline","11101000",2],[5,"zh","retail","00001001",1],[5,"zh","retail","00001100",1],[5,"zh","retail","00001101",2],[5,"zh","retail","00011101",1],[5,"zh","retail","00101101",1],[5,"zh","retail","01100001",1],[5,"zh","retail","10000101",2],[5,"zh","retail","10001001",3],[5,"zh","retail","10001100",8],[5,"zh","retail","10001101",9],[5,"zh","retail","10001110",1],[5,"zh","retail","10001111",2],[5,"zh","retail","10011101",1],[5,"zh","retail","10101001",1],[5,"zh","retail","10101100",1],[5,"zh","retail","11000000",3],[5,"zh","retail","11000100",6],[5,"zh","retail","11001000",4],[5,"zh","retail","11010000",1],[5,"zh","retail","11100001",1],[5,"zh","telecom","10000101",1],[5,"zh","telecom","10001100",11],[5,"zh","telecom","10001101",12],[5,"zh","telecom","10001110",3],[5,"zh","telecom","10011100",1],[5,"zh","telecom","10011101",3],[5,"zh","telecom","10101001",3],[5,"zh","telecom","10101100",1],[5,"zh","telecom","10101101",6],[5,"zh","telecom","10111101",3],[5,"zh","telecom","11000000",2],[5,"zh","telecom","11000001",1],[5,"zh","telecom","11100000",1],[5,"zh","telecom","11101000",2]],"flags":["nonresponse","interruption","selectivity","monologue","tool_misuse"],"revision":"d92229001ad574251e4696545abcae1e74c3edaf","submissions":[{"condition":"2db7110bf70a04d8203941aae2f11133384c7f1e6400f5af6f5ffc5a4631a5bb","date":"2026-11-19","evidence":"matrix","id":"ava-zero_avartha_2026-11-19","name":"Ava Zero","official":0.8733333333333333,"vendor":"Avartha"},{"condition":"8a5ec17f0e8175231c0670f0dba0ba6eb261e233f3521f9f09bf584f5df22ea0","date":"2026-10-07","evidence":"historical-voice-v2-2026-10-02","id":"gemini-3-8-live-extended-thinking_google_2026-10-07","name":"gemini-3.8-live-extended-thinking","official":0.6850793650793651,"vendor":"Google"},{"condition":"b9cda6528787e2e2eb95e9aa13274aa9695ab3964105527e570cb4a9a84ed520","date":"2026-10-20","evidence":"historical-voice-v2-2026-10-02","id":"gpt-live-1_openai_2026-10-20","name":"gpt-live-1","official":0.7991257816257816,"vendor":"OpenAI"},{"condition":"73cd0023129ad2c966c4b26883e8bad150c1d0c943dbe85eb56ce7bc1dca95b1","date":"2026-10-20","evidence":"historical-voice-v2-2026-10-02","id":"grok-voice-think-fast-2-0_xai_2026-10-20","name":"grok-voice-think-fast-2.0","official":0.7136961451247166,"vendor":"xAI"},{"condition":"31980dbcc863149f5aa5dca56364b672e39f6b2c20a8f21e42e81252027d641e","date":"2026-11-23","evidence":"matrix","id":"phonic-1-1_phonic_2026-11-23","name":"phonic-1.1","official":0.8733333333333333,"vendor":"Phonic"},{"condition":"cabb6e7b03f3e8c963ff1c094ae3bb1c72a14ca4f75a3175694c3c65f317be7d","date":"2026-10-29","evidence":"matrix","id":"phonic-1_phonic_2026-10-29","name":"phonic-1","official":0.8322222222222222,"vendor":"Phonic"}],"version":1},"pairs":{"pairs":[[0,1,"en","airline",[[35,5,0,5,5,0,0,0,0],[11,24,0,3,12,0,0,0,0],[36,7,3,4,0,0,0,0,0],[10,17,0,3,20,0,0,0,0],[25,11,1,7,5,1,0,0,0],[10,21,0,2,16,1,0,0,0],[9,15,0,2,23,1,0,0,0]]],[0,1,"en","retail",[[36,6,0,1,7,0,0,0,0],[9,29,0,1,11,0,0,0,0],[21,15,1,7,5,0,1,0,0],[7,27,0,0,16,0,0,0,0],[14,17,1,2,15,0,1,0,0],[4,26,0,3,16,0,0,1,0],[4,23,0,0,22,0,0,1,0]]],[0,1,"en","telecom",[[43,3,0,2,2,0,0,0,0],[6,34,1,1,8,0,0,0,0],[16,30,2,1,1,0,0,0,0],[4,34,0,1,11,0,0,0,0],[12,30,2,3,3,0,0,0,0],[3,37,1,0,9,0,0,0,0],[2,36,0,0,12,0,0,0,0]]],[0,1,"es","airline",[[33,8,0,4,5,0,0,0,0],[10,9,0,4,26,0,0,1,0],[10,15,0,8,17,0,0,0,0],[6,11,0,4,28,0,0,1,0],[5,17,0,6,22,0,0,0,0],[2,10,0,5,33,0,0,0,0],[1,10,0,3,36,0,0,0,0]]],[0,1,"es","retail",[[30,14,0,2,4,0,0,0,0],[6,23,0,0,21,0,0,0,0],[7,20,2,4,16,1,0,0,0],[4,23,0,0,23,0,0,0,0],[3,23,2,3,19,0,0,0,0],[1,18,0,0,31,0,0,0,0],[1,18,0,0,31,0,0,0,0]]],[0,1,"es","telecom",[[40,5,0,3,2,0,0,0,0],[4,27,0,1,18,0,0,0,0],[6,32,1,4,7,0,0,0,0],[4,24,0,1,21,0,0,0,0],[4,29,1,4,12,0,0,0,0],[0,26,0,1,23,0,0,0,0],[0,23,0,1,26,0,0,0,0]]],[0,1,"hi","airline",[[39,5,0,2,4,0,0,0,0],[9,17,0,3,21,0,0,0,0],[4,4,0,10,31,0,1,0,0],[8,16,0,3,23,0,0,0,0],[4,4,0,9,33,0,0,0,0],[2,3,0,2,43,0,0,0,0],[2,3,0,2,43,0,0,0,0]]],[0,1,"hi","retail",[[30,13,0,3,4,0,0,0,0],[3,23,0,5,19,0,0,0,0],[0,9,0,4,35,2,0,0,0],[1,23,0,4,22,0,0,0,0],[0,8,0,2,39,1,0,0,0],[0,5,0,1,43,1,0,0,0],[0,4,0,0,46,0,0,0,0]]],[0,1,"hi","telecom",[[38,8,0,4,0,0,0,0,0],[8,17,0,0,25,0,0,0,0],[2,29,0,2,16,0,0,1,0],[6,16,0,0,28,0,0,0,0],[2,26,0,1,20,0,0,1,0],[1,14,0,1,33,0,0,1,0],[1,12,0,0,36,0,0,1,0]]],[0,1,"ko","airline",[[5,37,1,1,6,0,0,0,0],[1,18,0,6,24,1,0,0,0],[20,6,1,14,6,3,0,0,0],[0,19,0,0,30,1,0,0,0],[1,22,0,2,23,2,0,0,0],[0,9,0,6,34,1,0,0,0],[0,9,0,0,40,1,0,0,0]]],[0,1,"ko","retail",[[16,26,0,1,7,0,0,0,0],[4,26,0,1,19,0,0,0,0],[15,11,0,12,10,0,1,1,0],[1,26,0,1,22,0,0,0,0],[3,20,0,4,21,0,0,2,0],[1,16,0,3,28,0,0,2,0],[0,16,0,1,31,0,0,2,0]]],[0,1,"ko","telecom",[[36,11,0,2,1,0,0,0,0],[4,32,1,0,13,0,0,0,0],[24,20,1,2,1,0,0,2,0],[4,31,1,0,14,0,0,0,0],[16,25,1,3,3,0,0,2,0],[2,30,1,0,15,0,0,2,0],[2,29,1,0,16,0,0,2,0]]],[0,1,"pt","airline",[[34,5,0,7,4,0,0,0,0],[10,20,0,4,15,0,1,0,0],[21,13,1,7,8,0,0,0,0],[9,19,0,3,19,0,0,0,0],[19,11,1,7,12,0,0,0,0],[6,16,0,1,26,0,0,1,0],[5,16,0,1,28,0,0,0,0]]],[0,1,"pt","retail",[[28,15,0,2,5,0,0,0,0],[5,29,1,2,13,0,0,0,0],[15,19,0,8,8,0,0,0,0],[1,30,0,1,18,0,0,0,0],[5,23,0,7,15,0,0,0,0],[2,20,1,3,24,0,0,0,0],[0,19,0,2,29,0,0,0,0]]],[0,1,"pt","telecom",[[43,4,0,1,2,0,0,0,0],[5,33,0,1,11,0,0,0,0],[21,21,2,4,1,0,0,1,0],[3,33,0,2,12,0,0,0,0],[19,21,1,4,4,0,0,1,0],[2,30,0,0,17,0,0,1,0],[1,29,0,0,19,0,0,1,0]]],[0,1,"zh","airline",[[20,24,1,2,3,0,0,0,0],[2,15,0,4,28,1,0,0,0],[5,30,2,0,11,0,0,2,0],[0,16,0,2,31,1,0,0,0],[1,31,2,0,15,0,0,1,0],[1,12,0,0,36,1,0,0,0],[0,12,0,0,37,1,0,0,0]]],[0,1,"zh","retail",[[25,17,0,1,7,0,0,0,0],[1,29,1,4,15,0,0,0,0],[9,18,1,2,20,0,0,0,0],[0,28,1,2,19,0,0,0,0],[4,18,1,0,27,0,0,0,0],[0,17,1,1,31,0,0,0,0],[0,15,1,0,34,0,0,0,0]]],[0,1,"zh","telecom",[[40,7,0,2,1,0,0,0,0],[2,25,0,0,23,0,0,0,0],[1,33,3,1,6,0,0,6,0],[1,25,0,0,24,0,0,0,0],[1,31,3,0,10,0,0,5,0],[0,19,0,0,27,0,0,4,0],[0,19,0,0,28,0,0,3,0]]],[0,2,"en","airline",[[37,3,0,6,4,0,0,0,0],[12,23,0,6,9,0,0,0,0],[37,9,0,1,3,0,0,0,0],[8,19,0,8,15,0,0,0,0],[31,6,0,4,9,0,0,0,0],[8,23,0,6,13,0,0,0,0],[6,18,0,7,19,0,0,0,0]]],[0,2,"en","retail",[[33,9,0,4,4,0,0,0,0],[15,23,0,6,6,0,0,0,0],[28,9,0,9,2,1,1,0,0],[11,23,0,3,13,0,0,0,0],[19,13,0,8,8,1,1,0,0],[9,21,0,7,12,0,0,1,0],[8,19,0,3,19,0,0,1,0]]],[0,2,"en","telecom",[[44,2,0,3,1,0,0,0,0],[19,22,0,3,6,0,0,0,0],[42,6,0,2,0,0,0,0,0],[19,19,0,2,10,0,0,0,0],[38,6,0,4,2,0,0,0,0],[18,23,0,3,6,0,0,0,0],[18,20,0,2,10,0,0,0,0]]],[0,2,"es","airline",[[38,3,0,4,5,0,0,0,0],[11,8,0,8,22,0,0,1,0],[18,7,0,10,15,0,0,0,0],[10,7,0,9,23,0,0,1,0],[14,8,0,11,17,0,0,0,0],[6,6,0,8,30,0,0,0,0],[6,5,0,8,31,0,0,0,0]]],[0,2,"es","retail",[[34,10,0,2,4,0,0,0,0],[14,15,0,10,11,0,0,0,0],[14,15,0,14,7,0,0,0,0],[11,16,0,4,19,0,0,0,0],[10,18,0,10,12,0,0,0,0],[8,11,0,8,23,0,0,0,0],[6,13,0,4,27,0,0,0,0]]],[0,2,"es","telecom",[[44,1,0,4,1,0,0,0,0],[12,19,0,7,12,0,0,0,0],[30,9,0,11,0,0,0,0,0],[11,17,0,7,15,0,0,0,0],[25,9,0,14,2,0,0,0,0],[8,18,0,7,17,0,0,0,0],[7,16,0,7,20,0,0,0,0]]],[0,2,"hi","airline",[[40,4,0,2,4,0,0,0,0],[13,13,0,5,19,0,0,0,0],[2,6,0,9,31,1,0,1,0],[12,12,0,6,20,0,0,0,0],[2,6,0,8,33,1,0,0,0],[0,5,0,4,40,1,0,0,0],[0,5,0,4,40,1,0,0,0]]],[0,2,"hi","retail",[[33,10,0,2,5,0,0,0,0],[8,18,0,9,15,0,0,0,0],[1,8,0,6,35,0,0,0,0],[4,20,0,7,19,0,0,0,0],[1,7,0,4,38,0,0,0,0],[0,5,0,3,42,0,0,0,0],[0,4,0,2,44,0,0,0,0]]],[0,2,"hi","telecom",[[39,7,0,3,0,1,0,0,0],[12,12,1,4,21,0,0,0,0],[17,14,0,7,10,1,1,0,0],[11,11,0,4,23,1,0,0,0],[13,15,0,7,13,1,1,0,0],[6,9,0,4,29,1,0,1,0],[5,8,0,5,30,1,0,1,0]]],[0,2,"ko","airline",[[37,6,0,2,5,0,0,0,0],[3,16,0,3,28,0,0,0,0],[13,14,0,9,14,0,0,0,0],[3,16,0,3,28,0,0,0,0],[11,12,0,7,20,0,0,0,0],[2,7,0,4,37,0,0,0,0],[2,7,0,4,37,0,0,0,0]]],[0,2,"ko","retail",[[27,15,0,4,4,0,0,0,0],[6,24,0,4,16,0,0,0,0],[11,14,1,12,9,1,2,0,0],[4,23,0,1,22,0,0,0,0],[7,16,0,6,18,1,0,2,0],[1,16,0,2,29,0,0,2,0],[1,15,0,1,31,0,0,2,0]]],[0,2,"ko","telecom",[[35,12,0,2,1,0,0,0,0],[8,29,0,0,13,0,0,0,0],[32,13,0,1,2,0,1,1,0],[6,30,0,0,14,0,0,0,0],[24,18,0,1,5,0,1,1,0],[6,27,0,0,15,0,0,2,0],[5,27,0,0,16,0,0,2,0]]],[0,2,"pt","airline",[[38,1,0,5,6,0,0,0,0],[8,22,0,7,12,0,1,0,0],[28,6,1,8,7,0,0,0,0],[8,20,0,4,18,0,0,0,0],[26,4,1,6,13,0,0,0,0],[5,17,0,6,21,0,1,0,0],[5,16,0,5,24,0,0,0,0]]],[0,2,"pt","retail",[[37,6,0,3,4,0,0,0,0],[13,21,1,5,10,0,0,0,0],[26,7,1,14,2,0,0,0,0],[10,21,0,6,13,0,0,0,0],[20,7,1,13,9,0,0,0,0],[5,17,1,8,19,0,0,0,0],[5,13,1,6,25,0,0,0,0]]],[0,2,"pt","telecom",[[34,13,0,2,1,0,0,0,0],[15,23,0,1,11,0,0,0,0],[40,3,1,5,0,0,1,0,0],[10,26,0,2,12,0,0,0,0],[26,15,0,7,1,0,1,0,0],[10,21,1,3,14,0,0,1,0],[7,23,0,4,15,0,0,1,0]]],[0,2,"zh","airline",[[40,5,0,1,4,0,0,0,0],[5,12,0,5,28,0,0,0,0],[17,18,2,4,6,1,2,0,0],[5,11,0,4,30,0,0,0,0],[14,18,2,4,10,1,1,0,0],[1,12,0,3,34,0,0,0,0],[1,11,0,2,36,0,0,0,0]]],[0,2,"zh","retail",[[35,7,0,3,3,2,0,0,0],[10,21,0,4,13,2,0,0,0],[18,9,1,9,10,3,0,0,0],[9,20,0,2,17,2,0,0,0],[13,9,1,8,16,3,0,0,0],[3,14,1,1,28,3,0,0,0],[2,13,1,1,30,3,0,0,0]]],[0,2,"zh","telecom",[[32,9,6,3,0,0,0,0,0],[8,15,4,6,15,2,0,0,0],[24,7,6,3,3,1,1,5,0],[5,17,4,7,15,2,0,0,0],[19,10,6,4,5,1,1,4,0],[3,13,3,6,18,3,0,4,0],[2,14,3,6,19,3,0,3,0]]],[0,3,"en","airline",[[29,11,0,4,6,0,0,0,0],[23,10,2,6,9,0,0,0,0],[21,22,3,2,1,1,0,0,0],[15,12,0,7,16,0,0,0,0],[12,23,2,3,9,1,0,0,0],[9,20,2,4,13,2,0,0,0],[5,18,1,5,20,1,0,0,0]]],[0,3,"en","retail",[[32,10,0,4,4,0,0,0,0],[25,13,0,7,5,0,0,0,0],[17,20,0,1,11,0,1,0,0],[15,19,0,5,11,0,0,0,0],[9,23,0,2,15,0,1,0,0],[12,18,0,2,17,0,0,1,0],[7,20,0,2,20,0,0,1,0]]],[0,3,"en","telecom",[[42,4,0,3,1,0,0,0,0],[26,15,0,3,6,0,0,0,0],[3,45,0,0,2,0,0,0,0],[26,12,0,3,9,0,0,0,0],[2,42,0,0,6,0,0,0,0],[2,39,0,0,9,0,0,0,0],[2,36,0,0,12,0,0,0,0]]],[0,3,"es","airline",[[31,10,0,4,5,0,0,0,0],[15,4,0,14,16,0,1,0,0],[4,21,0,3,22,0,0,0,0],[14,3,0,9,23,0,1,0,0],[0,22,0,4,24,0,0,0,0],[0,12,0,5,33,0,0,0,0],[0,11,0,2,37,0,0,0,0]]],[0,3,"es","retail",[[32,12,0,5,1,0,0,0,0],[13,16,0,5,16,0,0,0,0],[3,26,0,1,20,0,0,0,0],[11,16,0,3,20,0,0,0,0],[2,26,0,1,21,0,0,0,0],[1,18,0,1,30,0,0,0,0],[1,18,0,0,31,0,0,0,0]]],[0,3,"es","telecom",[[38,7,0,4,1,0,0,0,0],[18,13,0,7,12,0,0,0,0],[1,37,1,0,11,0,0,0,0],[15,13,0,7,15,0,0,0,0],[1,33,0,0,16,0,0,0,0],[1,25,0,0,24,0,0,0,0],[1,22,0,0,27,0,0,0,0]]],[0,3,"hi","airline",[[29,15,0,5,1,0,0,0,0],[16,9,1,13,11,0,0,0,0],[1,7,0,7,31,3,0,1,0],[13,10,1,9,17,0,0,0,0],[1,7,0,5,34,3,0,0,0],[1,4,0,3,39,3,0,0,0],[1,4,0,2,40,3,0,0,0]]],[0,3,"hi","retail",[[30,13,0,2,5,0,0,0,0],[18,8,0,17,7,0,0,0,0],[0,9,0,7,34,0,0,0,0],[14,10,0,11,15,0,0,0,0],[0,8,0,2,40,0,0,0,0],[0,5,0,6,39,0,0,0,0],[0,4,0,2,44,0,0,0,0]]],[0,3,"hi","telecom",[[41,5,0,3,1,0,0,0,0],[20,5,0,17,8,0,0,0,0],[1,30,0,0,18,0,0,1,0],[17,5,0,16,12,0,0,0,0],[0,28,0,1,20,0,0,1,0],[1,14,0,0,34,0,0,1,0],[0,13,0,1,35,0,0,1,0]]],[0,3,"ko","airline",[[22,21,0,4,3,0,0,0,0],[7,10,2,8,23,0,0,0,0],[10,17,0,11,12,0,0,0,0],[4,13,2,4,27,0,0,0,0],[3,20,0,6,21,0,0,0,0],[2,6,1,8,33,0,0,0,0],[2,6,1,3,38,0,0,0,0]]],[0,3,"ko","retail",[[20,22,0,2,6,0,0,0,0],[14,15,1,10,10,0,0,0,0],[3,21,2,2,20,0,0,1,1],[6,21,0,3,20,0,0,0,0],[1,21,1,0,24,1,0,2,0],[2,15,0,3,28,0,0,1,1],[1,15,0,0,32,0,0,2,0]]],[0,3,"ko","telecom",[[42,5,0,3,0,0,0,0,0],[11,26,0,2,11,0,0,0,0],[1,44,0,1,1,1,0,2,0],[9,27,0,3,11,0,0,0,0],[1,41,0,1,4,1,0,2,0],[0,33,0,0,15,0,0,2,0],[0,32,0,0,16,0,0,2,0]]],[0,3,"pt","airline",[[27,12,0,5,6,0,0,0,0],[24,6,0,9,10,0,1,0,0],[13,21,1,3,12,0,0,0,0],[18,10,0,6,16,0,0,0,0],[11,19,1,1,18,0,0,0,0],[8,13,1,6,21,0,0,1,0],[7,13,1,4,25,0,0,0,0]]],[0,3,"pt","retail",[[22,21,0,0,7,0,0,0,0],[22,11,2,7,7,1,0,0,0],[11,23,0,7,9,0,0,0,0],[9,22,0,3,16,0,0,0,0],[3,25,0,2,20,0,0,0,0],[4,18,1,7,18,2,0,0,0],[1,18,0,2,29,0,0,0,0]]],[0,3,"pt","telecom",[[43,4,0,3,0,0,0,0,0],[27,11,0,5,7,0,0,0,0],[6,38,0,1,4,0,0,1,0],[25,11,0,5,9,0,0,0,0],[6,35,0,1,7,0,0,1,0],[5,27,0,2,15,0,0,1,0],[5,25,0,2,17,0,0,1,0]]],[0,3,"zh","airline",[[30,14,1,1,4,0,0,0,0],[5,11,1,5,28,0,0,0,0],[8,27,2,0,11,0,0,2,0],[4,11,1,3,31,0,0,0,0],[6,26,2,0,15,0,0,1,0],[0,12,1,1,35,1,0,0,0],[0,11,1,0,37,1,0,0,0]]],[0,3,"zh","retail",[[32,9,1,2,6,0,0,0,0],[22,8,1,5,14,0,0,0,0],[4,22,2,1,20,1,0,0,0],[13,15,1,3,18,0,0,0,0],[1,20,2,0,26,1,0,0,0],[3,14,1,2,28,2,0,0,0],[1,14,1,0,32,2,0,0,0]]],[0,3,"zh","telecom",[[42,5,0,3,0,0,0,0,0],[15,12,0,5,18,0,0,0,0],[1,36,0,0,7,0,0,6,0],[13,13,0,6,18,0,0,0,0],[1,34,0,0,10,0,0,5,0],[0,19,0,0,27,0,0,4,0],[0,19,0,0,28,0,0,3,0]]],[0,4,"en","airline",[[38,2,0,6,4,0,0,0,0],[12,23,0,6,9,0,0,0,0],[34,11,1,4,0,0,0,0,0],[9,18,0,7,16,0,0,0,0],[30,7,0,6,7,0,0,0,0],[10,21,0,4,15,0,0,0,0],[8,16,0,4,22,0,0,0,0]]],[0,4,"en","retail",[[35,7,0,4,4,0,0,0,0],[12,26,0,0,12,0,0,0,0],[11,26,0,4,8,0,0,1,0],[10,24,0,1,15,0,0,0,0],[9,23,0,1,16,0,0,1,0],[1,29,0,1,18,0,0,1,0],[1,26,0,0,22,0,0,1,0]]],[0,4,"en","telecom",[[44,2,0,4,0,0,0,0,0],[19,22,0,1,8,0,0,0,0],[31,17,0,2,0,0,0,0,0],[19,19,0,1,11,0,0,0,0],[30,14,0,2,4,0,0,0,0],[16,25,0,1,8,0,0,0,0],[16,22,0,1,11,0,0,0,0]]],[0,4,"es","airline",[[39,2,0,3,6,0,0,0,0],[7,12,0,3,27,0,1,0,0],[5,20,0,6,19,0,0,0,0],[6,11,0,3,29,0,1,0,0],[5,17,0,6,22,0,0,0,0],[3,9,0,1,37,0,0,0,0],[3,8,0,1,38,0,0,0,0]]],[0,4,"es","retail",[[43,1,0,4,2,0,0,0,0],[8,21,0,1,20,0,0,0,0],[3,26,0,2,19,0,0,0,0],[8,19,0,1,22,0,0,0,0],[3,25,0,1,21,0,0,0,0],[2,17,0,1,30,0,0,0,0],[2,17,0,1,30,0,0,0,0]]],[0,4,"es","telecom",[[45,0,0,5,0,0,0,0,0],[10,21,0,2,17,0,0,0,0],[15,24,0,3,7,1,0,0,0],[9,19,0,3,19,0,0,0,0],[13,21,0,5,10,1,0,0,0],[2,24,0,2,22,0,0,0,0],[2,21,0,2,25,0,0,0,0]]],[0,4,"hi","airline",[[42,2,0,2,4,0,0,0,0],[13,13,0,6,18,0,0,0,0],[3,5,0,7,34,0,0,1,0],[13,11,0,6,20,0,0,0,0],[3,5,0,7,35,0,0,0,0],[1,4,0,6,39,0,0,0,0],[1,4,0,6,39,0,0,0,0]]],[0,4,"hi","retail",[[37,6,0,5,2,0,0,0,0],[5,21,0,0,24,0,0,0,0],[1,8,0,0,39,2,0,0,0],[4,20,0,0,26,0,0,0,0],[0,8,0,1,39,2,0,0,0],[0,5,0,0,44,1,0,0,0],[0,4,0,0,45,1,0,0,0]]],[0,4,"hi","telecom",[[46,0,0,4,0,0,0,0,0],[12,13,0,7,18,0,0,0,0],[6,25,0,2,16,0,0,1,0],[11,11,0,8,20,0,0,0,0],[6,22,0,2,19,0,0,1,0],[1,14,0,2,32,0,0,1,0],[1,12,0,2,34,0,0,1,0]]],[0,4,"ko","airline",[[28,15,0,3,4,0,0,0,0],[2,17,0,4,26,1,0,0,0],[1,26,0,2,20,1,0,0,0],[1,18,0,1,30,0,0,0,0],[1,22,0,2,25,0,0,0,0],[0,9,0,1,40,0,0,0,0],[0,9,0,1,40,0,0,0,0]]],[0,4,"ko","retail",[[31,11,0,4,4,0,0,0,0],[2,28,0,0,20,0,0,0,0],[4,21,1,3,19,0,1,1,0],[0,27,0,0,23,0,0,0,0],[3,20,0,2,22,1,1,1,0],[0,17,0,0,31,0,0,2,0],[0,16,0,0,32,0,0,2,0]]],[0,4,"ko","telecom",[[47,0,0,3,0,0,0,0,0],[4,32,1,1,12,0,0,0,0],[8,31,6,2,0,1,0,2,0],[4,31,1,1,13,0,0,0,0],[7,30,5,3,1,2,0,2,0],[1,32,0,0,14,1,0,2,0],[1,31,0,0,15,1,0,2,0]]],[0,4,"pt","airline",[[37,2,0,6,5,0,0,0,0],[10,20,0,4,15,0,1,0,0],[16,19,0,8,7,0,0,0,0],[10,18,0,3,19,0,0,0,0],[15,16,0,9,10,0,0,0,0],[6,16,0,2,25,0,1,0,0],[6,15,0,3,26,0,0,0,0]]],[0,4,"pt","retail",[[37,6,0,2,5,0,0,0,0],[9,26,0,4,11,0,0,0,0],[4,30,0,0,16,0,0,0,0],[9,22,0,4,15,0,0,0,0],[3,25,0,0,22,0,0,0,0],[0,23,0,0,27,0,0,0,0],[0,19,0,0,31,0,0,0,0]]],[0,4,"pt","telecom",[[46,1,0,3,0,0,0,0,0],[14,24,0,1,11,0,0,0,0],[21,23,0,3,2,0,0,1,0],[13,23,0,2,12,0,0,0,0],[20,21,0,4,4,0,0,1,0],[10,22,0,1,16,0,0,1,0],[9,21,0,2,17,0,0,1,0]]],[0,4,"zh","airline",[[40,5,0,2,3,0,0,0,0],[5,12,0,6,27,0,0,0,0],[18,18,1,8,3,0,1,1,0],[5,11,0,5,29,0,0,0,0],[15,18,1,9,6,0,1,0,0],[2,11,0,4,33,0,0,0,0],[2,10,0,3,35,0,0,0,0]]],[0,4,"zh","retail",[[37,5,0,4,4,0,0,0,0],[8,23,0,3,16,0,0,0,0],[7,21,0,3,18,1,0,0,0],[7,22,0,2,19,0,0,0,0],[4,19,0,4,22,1,0,0,0],[2,16,0,2,30,0,0,0,0],[2,14,0,2,32,0,0,0,0]]],[0,4,"zh","telecom",[[47,0,0,3,0,0,0,0,0],[10,17,0,5,18,0,0,0,0],[12,24,1,2,5,0,0,6,0],[10,16,0,5,19,0,0,0,0],[11,23,1,3,7,0,0,5,0],[5,14,0,1,26,0,0,4,0],[5,14,0,1,27,0,0,3,0]]],[0,5,"en","airline",[[37,3,0,5,5,0,0,0,0],[21,14,0,8,7,0,0,0,0],[32,14,0,4,0,0,0,0,0],[16,11,0,9,14,0,0,0,0],[26,11,0,5,8,0,0,0,0],[14,17,0,10,9,0,0,0,0],[12,12,0,9,17,0,0,0,0]]],[0,5,"en","retail",[[36,6,0,2,6,0,0,0,0],[20,18,0,3,9,0,0,0,0],[19,18,0,6,6,0,1,0,0],[15,19,0,3,13,0,0,0,0],[12,20,0,4,13,0,1,0,0],[9,21,0,3,16,0,0,1,0],[4,23,0,3,19,0,0,1,0]]],[0,5,"en","telecom",[[44,2,0,4,0,0,0,0,0],[16,25,0,3,6,0,0,0,0],[33,15,0,0,2,0,0,0,0],[16,22,0,3,9,0,0,0,0],[29,15,0,3,3,0,0,0,0],[14,27,0,1,8,0,0,0,0],[14,24,0,1,11,0,0,0,0]]],[0,5,"es","airline",[[41,0,0,5,4,0,0,0,0],[15,4,0,9,21,0,1,0,0],[4,21,0,10,14,1,0,0,0],[14,3,0,10,22,0,1,0,0],[4,18,0,10,18,0,0,0,0],[4,8,0,9,29,0,0,0,0],[4,7,0,9,30,0,0,0,0]]],[0,5,"es","retail",[[37,7,0,4,2,0,0,0,0],[17,12,0,7,14,0,0,0,0],[3,26,0,1,20,0,0,0,0],[14,13,0,6,17,0,0,0,0],[2,26,0,2,20,0,0,0,0],[2,17,0,1,30,0,0,0,0],[2,17,0,1,30,0,0,0,0]]],[0,5,"es","telecom",[[44,1,0,5,0,0,0,0,0],[13,18,0,3,16,0,0,0,0],[13,26,0,1,10,0,0,0,0],[12,16,0,4,18,0,0,0,0],[12,22,0,2,14,0,0,0,0],[4,22,0,2,22,0,0,0,0],[4,19,0,2,25,0,0,0,0]]],[0,5,"hi","airline",[[38,6,0,2,4,0,0,0,0],[15,11,0,8,16,0,0,0,0],[2,6,0,5,36,0,0,1,0],[13,11,0,7,19,0,0,0,0],[2,6,0,5,37,0,0,0,0],[2,3,0,4,41,0,0,0,0],[2,3,0,4,41,0,0,0,0]]],[0,5,"hi","retail",[[25,18,0,3,4,0,0,0,0],[11,15,0,7,17,0,0,0,0],[0,9,0,3,38,0,0,0,0],[7,17,0,1,25,0,0,0,0],[0,8,0,0,42,0,0,0,0],[0,5,0,1,44,0,0,0,0],[0,4,0,0,46,0,0,0,0]]],[0,5,"hi","telecom",[[46,0,0,4,0,0,0,0,0],[14,11,0,10,15,0,0,0,0],[3,28,0,2,16,0,0,1,0],[13,9,0,11,17,0,0,0,0],[3,25,0,2,19,0,0,1,0],[1,14,0,2,32,0,0,1,0],[1,12,0,2,34,0,0,1,0]]],[0,5,"ko","airline",[[30,13,0,3,4,0,0,0,0],[3,16,0,6,24,1,0,0,0],[4,23,0,6,17,0,0,0,0],[3,16,0,3,28,0,0,0,0],[2,21,0,5,22,0,0,0,0],[0,9,0,3,38,0,0,0,0],[0,9,0,3,38,0,0,0,0]]],[0,5,"ko","retail",[[19,23,0,0,8,0,0,0,0],[4,26,0,5,15,0,0,0,0],[9,17,0,10,12,0,0,2,0],[0,27,0,1,22,0,0,0,0],[1,22,0,1,24,0,0,2,0],[0,17,0,2,29,0,0,2,0],[0,16,0,0,32,0,0,2,0]]],[0,5,"ko","telecom",[[42,5,0,3,0,0,0,0,0],[6,31,0,1,12,0,0,0,0],[12,33,0,1,2,0,1,1,0],[5,31,0,1,13,0,0,0,0],[9,33,0,1,5,0,1,1,0],[1,32,0,2,13,0,0,2,0],[0,32,0,2,14,0,0,2,0]]],[0,5,"pt","airline",[[36,3,0,5,6,0,0,0,0],[20,10,0,5,14,0,1,0,0],[14,21,0,6,9,0,0,0,0],[18,10,0,5,17,0,0,0,0],[12,19,0,7,12,0,0,0,0],[10,12,0,6,21,0,1,0,0],[9,12,0,7,22,0,0,0,0]]],[0,5,"pt","retail",[[39,4,0,4,3,0,0,0,0],[11,24,0,6,9,0,0,0,0],[6,28,0,1,15,0,0,0,0],[10,21,0,4,15,0,0,0,0],[4,24,0,2,20,0,0,0,0],[2,21,0,1,26,0,0,0,0],[1,18,0,1,30,0,0,0,0]]],[0,5,"pt","telecom",[[47,0,0,3,0,0,0,0,0],[20,18,0,2,10,0,0,0,0],[25,19,0,4,1,0,1,0,0],[19,17,0,3,11,0,0,0,0],[22,19,0,7,1,0,1,0,0],[10,22,0,4,13,0,0,1,0],[9,21,0,5,14,0,0,1,0]]],[0,5,"zh","airline",[[41,4,0,2,3,0,0,0,0],[6,11,0,6,27,0,0,0,0],[13,24,0,5,6,0,0,2,0],[5,11,0,7,27,0,0,0,0],[11,23,0,5,10,0,0,1,0],[2,11,0,3,34,0,0,0,0],[2,10,0,3,35,0,0,0,0]]],[0,5,"zh","retail",[[40,2,0,3,5,0,0,0,0],[13,18,0,3,16,0,0,0,0],[4,24,0,1,21,0,0,0,0],[12,17,0,3,18,0,0,0,0],[2,21,0,1,26,0,0,0,0],[1,17,0,1,31,0,0,0,0],[0,16,0,1,33,0,0,0,0]]],[0,5,"zh","telecom",[[47,0,0,3,0,0,0,0,0],[5,22,0,1,22,0,0,0,0],[12,25,0,1,6,0,3,3,0],[5,21,0,1,23,0,0,0,0],[12,23,0,2,8,0,2,3,0],[1,18,0,2,25,0,0,4,0],[1,18,0,2,26,0,0,3,0]]],[1,2,"en","airline",[[37,3,0,6,4,0,0,0,0],[5,9,0,13,23,0,0,0,0],[29,11,0,6,1,0,3,0,0],[4,9,0,12,25,0,0,0,0],[23,9,0,10,6,0,2,0,0],[4,8,0,10,27,0,0,1,0],[3,8,0,10,28,0,0,1,0]]],[1,2,"en","retail",[[32,5,0,5,8,0,0,0,0],[6,4,0,15,25,0,0,0,0],[23,5,1,14,6,0,1,0,0],[4,3,0,10,33,0,0,0,0],[10,6,1,17,15,0,1,0,0],[4,3,0,12,31,0,0,0,0],[2,2,0,9,37,0,0,0,0]]],[1,2,"en","telecom",[[42,3,0,5,0,0,0,0,0],[6,1,0,15,27,0,1,0,0],[16,1,0,26,5,0,2,0,0],[5,0,0,16,29,0,0,0,0],[14,1,0,26,7,0,2,0,0],[2,1,0,18,28,0,1,0,0],[2,0,0,18,30,0,0,0,0]]],[1,2,"es","airline",[[33,4,0,9,4,0,0,0,0],[8,6,0,11,25,0,0,0,0],[11,7,0,17,15,0,0,0,0],[7,3,0,12,28,0,0,0,0],[8,3,0,17,22,0,0,0,0],[3,4,0,11,32,0,0,0,0],[2,2,0,12,34,0,0,0,0]]],[1,2,"es","retail",[[27,5,0,9,9,0,0,0,0],[5,1,0,19,25,0,0,0,0],[4,7,0,22,14,0,2,1,0],[2,2,0,13,33,0,0,0,0],[2,4,0,17,25,0,1,1,0],[0,1,0,16,33,0,0,0,0],[0,1,0,10,39,0,0,0,0]]],[1,2,"es","telecom",[[42,1,0,6,1,0,0,0,0],[3,2,0,16,29,0,0,0,0],[9,1,0,32,7,0,0,1,0],[3,2,0,15,30,0,0,0,0],[7,1,0,32,9,0,0,1,0],[1,0,0,14,35,0,0,0,0],[1,0,0,13,36,0,0,0,0]]],[1,2,"hi","airline",[[38,3,0,4,5,0,0,0,0],[5,7,0,13,25,0,0,0,0],[3,12,0,8,26,1,0,0,0],[5,6,0,13,26,0,0,0,0],[2,11,0,8,28,1,0,0,0],[0,4,0,4,41,1,0,0,0],[0,4,0,4,41,1,0,0,0]]],[1,2,"hi","retail",[[28,5,0,7,10,0,0,0,0],[4,4,0,13,29,0,0,0,0],[0,4,0,7,37,0,0,2,0],[1,4,0,10,35,0,0,0,0],[0,2,0,5,42,0,0,1,0],[0,1,0,3,45,0,0,1,0],[0,0,0,2,48,0,0,0,0]]],[1,2,"hi","telecom",[[38,3,1,4,4,0,0,0,0],[6,2,0,10,31,1,0,0,0],[4,0,0,21,24,1,0,0,0],[4,2,0,11,32,1,0,0,0],[3,0,0,18,28,1,0,0,0],[2,0,0,8,39,1,0,0,0],[1,0,0,9,39,1,0,0,0]]],[1,2,"ko","airline",[[4,2,0,34,9,0,1,0,0],[2,5,0,4,38,0,0,1,0],[13,21,0,7,5,0,2,2,0],[0,0,0,6,43,0,0,1,0],[1,2,0,17,28,0,0,2,0],[2,4,0,4,39,0,0,1,0],[0,0,0,6,43,0,0,1,0]]],[1,2,"ko","retail",[[15,2,0,16,17,0,0,0,0],[2,3,0,8,37,0,0,0,0],[15,11,2,10,12,0,0,0,0],[1,1,0,4,44,0,0,0,0],[3,4,0,10,32,1,0,0,0],[0,4,0,3,43,0,0,0,0],[0,1,0,2,47,0,0,0,0]]],[1,2,"ko","telecom",[[30,8,0,7,5,0,0,0,0],[3,1,0,4,41,0,1,0,0],[18,8,0,15,8,0,1,0,0],[2,2,0,4,41,0,0,1,0],[10,9,0,15,15,0,1,0,0],[1,1,0,4,43,0,1,0,0],[1,1,0,4,43,0,0,1,0]]],[1,2,"pt","airline",[[39,2,0,4,5,0,0,0,0],[7,8,0,9,26,0,0,0,0],[20,7,1,15,6,0,1,0,0],[5,7,0,7,31,0,0,0,0],[18,7,1,13,10,0,1,0,0],[3,4,0,9,34,0,0,0,0],[2,4,0,8,36,0,0,0,0]]],[1,2,"pt","retail",[[26,4,0,14,6,0,0,0,0],[3,3,1,15,27,0,0,1,0],[19,4,0,21,5,1,0,0,0],[2,0,0,14,34,0,0,0,0],[10,2,0,23,14,1,0,0,0],[2,3,0,11,32,1,0,1,0],[2,0,0,9,38,1,0,0,0]]],[1,2,"pt","telecom",[[32,12,0,4,2,0,0,0,0],[4,2,0,12,32,0,0,0,0],[23,2,0,21,1,1,2,0,0],[4,1,0,8,37,0,0,0,0],[18,5,0,15,11,0,1,0,0],[1,1,0,12,35,1,0,0,0],[1,0,0,10,39,0,0,0,0]]],[1,2,"zh","airline",[[19,3,0,21,6,0,1,0,0],[2,4,0,8,35,0,0,1,0],[3,2,0,20,21,2,0,1,1],[1,1,0,8,39,0,0,1,0],[1,0,0,18,27,2,0,1,1],[1,0,0,3,45,0,0,1,0],[0,0,0,3,46,0,0,1,0]]],[1,2,"zh","retail",[[22,3,1,16,7,1,0,0,0],[2,3,0,11,31,2,1,0,0],[4,7,0,22,12,4,1,0,0],[1,1,0,9,36,2,1,0,0],[1,3,0,19,22,4,1,0,0],[0,1,0,4,40,4,0,1,0],[0,0,0,3,42,4,0,1,0]]],[1,2,"zh","telecom",[[32,5,5,3,4,1,0,0,0],[2,0,0,12,30,6,0,0,0],[1,0,1,26,13,6,1,2,0],[1,0,0,11,32,6,0,0,0],[1,0,0,22,17,7,1,2,0],[0,0,0,9,35,6,0,0,0],[0,0,0,8,36,6,0,0,0]]],[1,3,"en","airline",[[29,11,0,4,6,0,0,0,0],[10,3,1,19,16,1,0,0,0],[18,20,2,5,2,0,0,1,2],[8,5,0,14,23,0,0,0,0],[11,19,2,4,12,0,0,1,1],[3,7,2,10,25,2,0,1,0],[2,8,1,8,29,1,0,1,0]]],[1,3,"en","retail",[[30,7,0,6,7,0,0,0,0],[6,4,0,26,14,0,0,0,0],[10,19,0,9,11,0,0,1,0],[2,5,0,18,25,0,0,0,0],[4,13,0,8,24,0,0,1,0],[3,4,0,11,32,0,0,0,0],[1,3,0,8,38,0,0,0,0]]],[1,3,"en","telecom",[[40,5,0,5,0,0,0,0,0],[5,2,0,23,19,0,1,0,0],[2,15,0,1,30,0,0,2,0],[5,0,0,24,21,0,0,0,0],[1,14,0,1,32,0,0,2,0],[0,3,0,2,44,0,0,1,0],[0,2,0,2,46,0,0,0,0]]],[1,3,"es","airline",[[30,7,0,5,8,0,0,0,0],[9,5,0,21,15,0,0,0,0],[2,16,0,5,27,0,0,0,0],[8,2,0,16,24,0,0,0,0],[1,10,0,3,36,0,0,0,0],[0,7,0,5,38,0,0,0,0],[0,4,0,2,44,0,0,0,0]]],[1,3,"es","retail",[[25,7,0,12,6,0,0,0,0],[4,2,0,14,30,0,0,0,0],[2,9,0,2,34,0,0,3,0],[3,1,0,11,35,0,0,0,0],[1,5,0,2,40,0,0,2,0],[0,1,0,2,47,0,0,0,0],[0,1,0,1,48,0,0,0,0]]],[1,3,"es","telecom",[[36,7,0,6,1,0,0,0,0],[4,1,0,21,24,0,0,0,0],[1,8,1,0,39,0,0,1,0],[3,2,0,19,26,0,0,0,0],[0,8,0,1,40,0,0,1,0],[0,1,0,1,48,0,0,0,0],[0,1,0,1,48,0,0,0,0]]],[1,3,"hi","airline",[[28,13,0,6,3,0,0,0,0],[7,4,1,22,16,0,0,0,0],[2,12,1,6,27,2,0,0,0],[7,3,1,15,24,0,0,0,0],[1,11,1,5,30,2,0,0,0],[1,3,0,3,40,3,0,0,0],[1,3,0,2,41,3,0,0,0]]],[1,3,"hi","retail",[[24,9,0,8,9,0,0,0,0],[6,2,0,29,13,0,0,0,0],[1,3,0,6,38,0,0,2,0],[3,2,0,22,23,0,0,0,0],[1,1,0,1,46,0,0,1,0],[0,1,0,6,42,0,0,1,0],[0,0,0,2,48,0,0,0,0]]],[1,3,"hi","telecom",[[37,5,0,7,1,0,0,0,0],[8,0,0,29,13,0,0,0,0],[0,4,0,1,45,0,0,0,0],[5,1,0,28,16,0,0,0,0],[0,3,0,1,46,0,0,0,0],[0,2,0,1,47,0,0,0,0],[0,1,0,1,48,0,0,0,0]]],[1,3,"ko","airline",[[5,1,0,20,23,0,1,0,0],[3,4,0,12,28,2,0,1,0],[16,18,0,3,9,0,2,2,0],[0,0,0,8,39,2,0,1,0],[2,1,0,6,39,0,1,1,0],[1,5,0,9,33,1,0,1,0],[0,0,0,5,43,1,0,1,0]]],[1,3,"ko","retail",[[13,4,0,9,24,0,0,0,0],[3,2,0,21,23,1,0,0,0],[3,23,2,2,19,1,0,0,0],[1,1,0,8,40,0,0,0,0],[0,7,0,1,40,2,0,0,0],[0,4,0,5,40,1,0,0,0],[0,1,0,1,48,0,0,0,0]]],[1,3,"ko","telecom",[[35,3,0,10,2,0,0,0,0],[4,0,0,8,37,0,1,0,0],[2,23,1,0,23,0,0,1,0],[4,0,0,7,38,0,1,0,0],[2,16,1,0,30,0,0,1,0],[0,2,0,0,47,0,0,1,0],[0,2,0,0,47,0,0,1,0]]],[1,3,"pt","airline",[[29,12,0,3,6,0,0,0,0],[12,3,0,22,13,0,0,0,0],[9,19,0,6,14,1,1,0,0],[10,2,0,14,24,0,0,0,0],[7,19,0,4,18,1,1,0,0],[3,4,0,11,31,1,0,0,0],[3,3,0,8,35,1,0,0,0]]],[1,3,"pt","retail",[[13,17,0,9,11,0,0,0,0],[6,1,0,22,17,3,1,0,0],[11,12,0,7,20,0,0,0,0],[1,1,0,11,37,0,0,0,0],[0,12,0,5,33,0,0,0,0],[1,4,0,9,32,3,1,0,0],[0,2,0,3,45,0,0,0,0]]],[1,3,"pt","telecom",[[41,3,0,5,1,0,0,0,0],[5,1,0,27,17,0,0,0,0],[5,20,0,2,21,0,0,2,0],[4,1,0,26,19,0,0,0,0],[4,19,0,3,23,0,0,1,0],[2,0,0,5,43,0,0,0,0],[1,0,0,6,43,0,0,0,0]]],[1,3,"zh","airline",[[15,7,0,16,10,1,0,1,0],[3,2,1,7,36,0,0,1,0],[3,1,1,5,37,1,0,2,0],[0,2,0,7,39,1,0,1,0],[1,0,0,5,40,2,0,2,0],[0,0,1,1,46,1,0,1,0],[0,0,0,0,47,2,0,1,0]]],[1,3,"zh","retail",[[20,5,1,14,10,0,0,0,0],[2,3,0,24,19,1,1,0,0],[2,9,0,3,32,3,0,1,0],[1,1,0,14,32,1,1,0,0],[1,3,0,0,42,3,0,1,0],[0,1,0,5,40,3,0,1,0],[0,0,0,1,45,3,0,1,0]]],[1,3,"zh","telecom",[[37,5,0,8,0,0,0,0,0],[2,0,0,18,30,0,0,0,0],[0,2,0,1,44,0,0,3,0],[1,0,0,18,31,0,0,0,0],[0,1,0,1,45,0,0,3,0],[0,0,0,0,50,0,0,0,0],[0,0,0,0,50,0,0,0,0]]],[1,4,"en","airline",[[40,0,0,4,6,0,0,0,0],[6,8,0,12,24,0,0,0,0],[30,10,0,6,1,0,2,0,1],[5,8,0,11,26,0,0,0,0],[26,6,0,8,8,0,2,0,0],[4,8,0,10,27,0,0,1,0],[4,7,0,8,30,0,0,1,0]]],[1,4,"en","retail",[[32,5,0,7,6,0,0,0,0],[4,6,0,8,32,0,0,0,0],[11,18,0,4,16,0,0,1,0],[3,4,0,8,35,0,0,0,0],[5,12,0,5,27,0,0,1,0],[1,6,0,1,42,0,0,0,0],[0,4,0,1,45,0,0,0,0]]],[1,4,"en","telecom",[[43,2,0,5,0,0,0,0,0],[5,2,0,14,28,0,1,0,0],[10,7,0,22,9,0,1,1,0],[4,1,0,16,29,0,0,0,0],[8,7,0,23,10,0,1,1,0],[2,1,0,14,32,0,1,0,0],[2,0,0,15,33,0,0,0,0]]],[1,4,"es","airline",[[34,3,0,8,5,0,0,0,0],[4,10,0,7,29,0,0,0,0],[6,12,0,5,27,0,0,0,0],[3,7,0,7,33,0,0,0,0],[5,6,0,6,33,0,0,0,0],[0,7,0,4,39,0,0,0,0],[0,4,0,4,42,0,0,0,0]]],[1,4,"es","retail",[[31,1,0,16,2,0,0,0,0],[3,3,0,6,38,0,0,0,0],[0,11,0,5,31,0,0,3,0],[3,1,0,6,40,0,0,0,0],[0,6,0,4,38,0,0,2,0],[0,1,0,3,46,0,0,0,0],[0,1,0,3,46,0,0,0,0]]],[1,4,"es","telecom",[[43,0,0,7,0,0,0,0,0],[3,2,0,9,36,0,0,0,0],[6,4,0,12,26,1,0,1,0],[3,2,0,9,36,0,0,0,0],[5,3,0,13,27,1,0,1,0],[0,1,0,4,45,0,0,0,0],[0,1,0,4,45,0,0,0,0]]],[1,4,"hi","airline",[[39,2,0,5,4,0,0,0,0],[6,6,0,13,25,0,0,0,0],[4,11,0,6,29,0,0,0,0],[6,5,0,13,26,0,0,0,0],[4,9,0,6,31,0,0,0,0],[0,4,0,7,39,0,0,0,0],[0,4,0,7,39,0,0,0,0]]],[1,4,"hi","retail",[[30,3,0,12,5,0,0,0,0],[0,8,0,5,37,0,0,0,0],[0,4,0,1,41,2,0,2,0],[0,5,0,4,41,0,0,0,0],[0,2,0,1,44,2,0,1,0],[0,1,0,0,47,1,0,1,0],[0,0,0,0,49,1,0,0,0]]],[1,4,"hi","telecom",[[42,0,0,8,0,0,0,0,0],[6,2,0,13,29,0,0,0,0],[1,3,0,7,39,0,0,0,0],[4,2,0,15,29,0,0,0,0],[0,3,0,8,39,0,0,0,0],[1,1,0,2,46,0,0,0,0],[0,1,0,3,46,0,0,0,0]]],[1,4,"ko","airline",[[2,4,0,29,14,0,0,1,0],[1,5,1,5,37,0,0,1,0],[3,31,0,0,12,0,0,3,1],[0,0,0,2,47,0,0,1,0],[0,3,0,3,42,0,0,2,0],[0,6,0,1,42,0,0,1,0],[0,0,0,1,48,0,0,1,0]]],[1,4,"ko","retail",[[13,4,0,22,11,0,0,0,0],[0,5,0,2,43,0,0,0,0],[6,22,0,2,19,1,0,0,0],[0,2,0,0,48,0,0,0,0],[2,5,0,4,38,1,0,0,0],[0,4,0,0,46,0,0,0,0],[0,1,0,0,49,0,0,0,0]]],[1,4,"ko","telecom",[[38,0,0,12,0,0,0,0,0],[1,3,0,3,41,1,1,0,0],[5,18,3,5,14,4,0,1,0],[1,3,0,3,41,1,1,0,0],[2,15,2,8,17,5,0,1,0],[0,2,0,1,45,1,0,1,0],[0,2,0,1,45,1,0,1,0]]],[1,4,"pt","airline",[[37,4,0,6,3,0,0,0,0],[7,8,0,8,27,0,0,0,0],[15,13,0,9,12,0,0,1,0],[7,5,0,6,32,0,0,0,0],[15,11,0,9,14,0,0,1,0],[2,5,0,7,36,0,0,0,0],[2,4,0,7,37,0,0,0,0]]],[1,4,"pt","retail",[[26,4,0,13,7,0,0,0,0],[3,4,0,10,32,0,0,1,0],[4,19,0,0,27,0,0,0,0],[1,1,0,12,36,0,0,0,0],[2,10,0,1,37,0,0,0,0],[0,5,0,0,44,0,0,1,0],[0,2,0,0,48,0,0,0,0]]],[1,4,"pt","telecom",[[43,1,0,6,0,0,0,0,0],[3,3,0,12,32,0,0,0,0],[13,12,0,10,13,0,1,1,0],[3,2,0,12,33,0,0,0,0],[12,11,0,11,15,0,1,0,0],[1,1,0,10,38,0,0,0,0],[1,0,0,10,39,0,0,0,0]]],[1,4,"zh","airline",[[20,2,0,22,5,0,0,1,0],[2,4,0,9,34,0,0,1,0],[3,2,0,24,18,1,0,2,0],[1,1,0,9,38,0,0,1,0],[1,0,0,24,22,1,0,2,0],[0,1,0,6,42,0,0,1,0],[0,0,0,5,44,0,0,1,0]]],[1,4,"zh","retail",[[25,1,0,16,8,0,0,0,0],[0,5,0,10,34,0,1,0,0],[1,10,0,9,28,1,0,1,0],[0,2,0,8,39,0,1,0,0],[1,3,0,7,37,1,0,1,0],[0,1,0,3,45,0,1,0,0],[0,0,0,3,46,0,1,0,0]]],[1,4,"zh","telecom",[[42,0,0,8,0,0,0,0,0],[1,1,0,14,34,0,0,0,0],[1,1,0,12,32,1,1,2,0],[1,0,0,14,35,0,0,0,0],[1,0,0,12,33,1,1,2,0],[0,0,0,6,44,0,0,0,0],[0,0,0,6,44,0,0,0,0]]],[1,5,"en","airline",[[37,3,0,5,5,0,0,0,0],[9,5,0,20,16,0,0,0,0],[28,12,0,6,1,0,2,1,0],[8,5,0,17,20,0,0,0,0],[22,10,0,8,8,0,1,1,0],[6,6,0,17,20,0,1,0,0],[5,6,0,15,23,0,1,0,0]]],[1,5,"en","retail",[[32,5,0,6,7,0,0,0,0],[6,4,0,17,23,0,0,0,0],[15,14,0,11,9,0,0,1,0],[4,3,0,14,29,0,0,0,0],[7,10,0,10,22,0,0,1,0],[3,4,0,9,34,0,0,0,0],[2,2,0,5,41,0,0,0,0]]],[1,5,"en","telecom",[[43,2,0,5,0,0,0,0,0],[5,2,0,14,28,0,0,1,0],[13,4,0,20,11,0,0,2,0],[4,1,0,15,30,0,0,0,0],[12,3,0,20,13,0,0,2,0],[2,1,0,13,33,0,0,1,0],[2,0,0,13,35,0,0,0,0]]],[1,5,"es","airline",[[37,0,0,9,4,0,0,0,0],[10,4,0,15,21,0,0,0,0],[6,12,0,8,23,1,0,0,0],[8,2,0,17,23,0,0,0,0],[5,6,0,9,30,0,0,0,0],[4,3,0,9,34,0,0,0,0],[3,1,0,10,36,0,0,0,0]]],[1,5,"es","retail",[[27,5,0,14,4,0,0,0,0],[5,1,0,19,25,0,0,0,0],[2,9,0,2,34,0,0,3,0],[3,1,0,17,29,0,0,0,0],[2,4,0,2,40,0,0,2,0],[0,1,0,3,46,0,0,0,0],[0,1,0,3,46,0,0,0,0]]],[1,5,"es","telecom",[[42,1,0,7,0,0,0,0,0],[3,2,0,13,32,0,0,0,0],[1,9,0,12,27,0,1,0,0],[3,2,0,13,32,0,0,0,0],[1,7,0,12,29,0,1,0,0],[0,1,0,6,43,0,0,0,0],[0,1,0,6,43,0,0,0,0]]],[1,5,"hi","airline",[[37,4,0,3,6,0,0,0,0],[9,3,0,14,24,0,0,0,0],[3,12,0,4,31,0,0,0,0],[8,3,0,12,27,0,0,0,0],[2,11,0,5,32,0,0,0,0],[1,3,0,5,41,0,0,0,0],[1,3,0,5,41,0,0,0,0]]],[1,5,"hi","retail",[[21,12,0,7,10,0,0,0,0],[3,5,0,15,27,0,0,0,0],[0,4,0,3,41,0,0,2,0],[1,4,0,7,38,0,0,0,0],[0,2,0,0,47,0,0,1,0],[0,1,0,1,47,0,0,1,0],[0,0,0,0,50,0,0,0,0]]],[1,5,"hi","telecom",[[42,0,0,8,0,0,0,0,0],[7,1,0,17,25,0,0,0,0],[0,4,0,5,41,0,0,0,0],[5,1,0,19,25,0,0,0,0],[0,3,0,5,42,0,0,0,0],[0,2,0,3,45,0,0,0,0],[0,1,0,3,46,0,0,0,0]]],[1,5,"ko","airline",[[4,2,0,29,14,0,0,1,0],[2,5,0,6,35,1,1,0,0],[7,27,0,3,9,0,0,4,0],[0,0,0,6,43,0,0,1,0],[1,2,0,6,39,0,0,2,0],[1,5,0,2,41,0,0,1,0],[0,0,0,3,46,0,0,1,0]]],[1,5,"ko","retail",[[9,8,0,10,23,0,0,0,0],[3,2,0,6,39,0,0,0,0],[9,19,0,10,12,0,0,0,0],[0,2,0,1,47,0,0,0,0],[0,7,0,2,41,0,0,0,0],[1,3,0,1,45,0,0,0,0],[0,1,0,0,49,0,0,0,0]]],[1,5,"ko","telecom",[[34,4,0,11,1,0,0,0,0],[1,3,0,6,39,0,0,1,0],[8,18,0,5,18,0,1,0,0],[1,3,0,5,40,0,0,1,0],[7,12,0,3,27,0,1,0,0],[0,2,0,3,44,0,0,1,0],[0,2,0,2,45,0,0,1,0]]],[1,5,"pt","airline",[[37,4,0,4,5,0,0,0,0],[10,5,0,16,19,0,0,0,0],[12,16,0,8,13,0,0,1,0],[8,4,0,15,23,0,0,0,0],[10,16,0,9,14,0,0,1,0],[3,4,0,14,29,0,0,0,0],[2,4,0,14,30,0,0,0,0]]],[1,5,"pt","retail",[[28,2,0,15,5,0,0,0,0],[6,1,0,11,31,0,0,1,0],[4,19,0,3,24,0,0,0,0],[2,0,0,12,36,0,0,0,0],[1,11,0,5,33,0,0,0,0],[0,5,0,3,41,0,0,1,0],[0,2,0,2,46,0,0,0,0]]],[1,5,"pt","telecom",[[44,0,0,6,0,0,0,0,0],[4,2,0,18,26,0,0,0,0],[12,13,0,16,7,0,2,0,0],[4,1,0,18,27,0,0,0,0],[11,12,0,18,8,0,1,0,0],[0,2,0,14,34,0,0,0,0],[0,1,0,14,35,0,0,0,0]]],[1,5,"zh","airline",[[22,0,0,21,6,0,0,1,0],[2,4,0,10,33,0,0,1,0],[1,4,0,15,28,0,2,0,0],[2,0,0,10,37,0,0,1,0],[0,1,0,15,32,0,1,1,0],[0,1,0,5,43,0,0,1,0],[0,0,0,5,44,0,0,1,0]]],[1,5,"zh","retail",[[25,1,0,18,6,0,0,0,0],[2,3,0,13,31,0,1,0,0],[0,11,0,5,33,0,0,1,0],[1,1,0,13,34,0,1,0,0],[0,4,0,3,42,0,0,1,0],[0,1,0,2,46,0,0,1,0],[0,0,0,1,48,0,0,1,0]]],[1,5,"zh","telecom",[[42,0,0,8,0,0,0,0,0],[0,2,0,6,42,0,0,0,0],[1,1,0,14,31,0,1,2,0],[0,1,0,6,43,0,0,0,0],[1,0,0,14,32,0,1,2,0],[0,0,0,3,47,0,0,0,0],[0,0,0,3,47,0,0,0,0]]],[2,3,"en","airline",[[28,15,0,5,2,0,0,0,0],[11,7,0,18,12,2,0,0,0],[17,18,3,6,5,1,0,0,0],[9,7,0,13,21,0,0,0,0],[12,21,2,3,11,1,0,0,0],[6,8,0,7,25,4,0,0,0],[4,9,0,6,29,2,0,0,0]]],[2,3,"en","retail",[[27,10,0,9,4,0,0,0,0],[14,7,0,18,11,0,0,0,0],[13,25,0,6,5,0,0,1,0],[6,8,0,14,22,0,0,0,0],[7,21,0,5,16,0,0,1,0],[5,11,0,9,25,0,0,0,0],[3,8,0,6,33,0,0,0,0]]],[2,3,"en","telecom",[[43,4,0,2,1,0,0,0,0],[18,4,0,11,17,0,0,0,0],[3,41,0,0,6,0,0,0,0],[17,4,0,12,17,0,0,0,0],[2,40,0,0,8,0,0,0,0],[2,19,0,0,29,0,0,0,0],[2,18,0,0,30,0,0,0,0]]],[2,3,"es","airline",[[31,11,0,4,4,0,0,0,0],[13,6,0,17,14,0,0,0,0],[3,25,0,4,18,0,0,0,0],[13,6,0,11,20,0,0,0,0],[0,25,0,4,21,0,0,0,0],[0,14,0,5,31,0,0,0,0],[0,14,0,2,34,0,0,0,0]]],[2,3,"es","retail",[[30,6,0,7,7,0,0,0,0],[11,13,0,7,19,0,0,0,0],[1,27,0,3,19,0,0,0,0],[6,9,0,8,27,0,0,0,0],[1,19,0,2,28,0,0,0,0],[1,15,0,1,33,0,0,0,0],[1,9,0,0,40,0,0,0,0]]],[2,3,"es","telecom",[[40,8,0,2,0,0,0,0,0],[13,6,0,12,19,0,0,0,0],[1,39,1,0,9,0,0,0,0],[12,6,0,10,22,0,0,0,0],[1,38,0,0,11,0,0,0,0],[1,14,0,0,35,0,0,0,0],[1,13,0,0,36,0,0,0,0]]],[2,3,"hi","airline",[[29,13,0,5,3,0,0,0,0],[12,5,1,17,15,0,0,0,0],[2,8,1,6,30,2,0,1,0],[9,8,1,13,19,0,0,0,0],[2,7,1,4,33,2,0,1,0],[0,4,0,4,38,3,0,1,0],[0,4,0,3,39,3,0,1,0]]],[2,3,"hi","retail",[[26,9,0,6,9,0,0,0,0],[11,6,0,24,9,0,0,0,0],[1,6,0,6,37,0,0,0,0],[7,4,0,18,21,0,0,0,0],[0,5,0,2,43,0,0,0,0],[0,3,0,6,41,0,0,0,0],[0,2,0,2,46,0,0,0,0]]],[2,3,"hi","telecom",[[37,5,0,6,1,0,1,0,0],[14,2,0,23,10,0,0,1,0],[1,24,0,0,24,0,0,1,0],[12,3,0,21,13,0,0,1,0],[1,20,0,0,28,0,0,1,0],[1,9,0,0,39,0,0,1,0],[1,9,0,0,39,0,0,1,0]]],[2,3,"ko","airline",[[21,18,0,5,6,0,0,0,0],[3,3,0,12,30,2,0,0,0],[10,12,0,11,17,0,0,0,0],[2,4,0,6,36,2,0,0,0],[5,13,0,4,28,0,0,0,0],[3,3,0,7,36,1,0,0,0],[2,4,0,3,40,1,0,0,0]]],[2,3,"ko","retail",[[15,16,0,7,12,0,0,0,0],[6,4,0,18,21,1,0,0,0],[2,22,1,3,19,1,0,1,1],[2,3,0,7,38,0,0,0,0],[1,12,0,0,35,1,0,0,1],[0,3,0,5,41,1,0,0,0],[0,2,0,1,47,0,0,0,0]]],[2,3,"ko","telecom",[[35,2,0,10,3,0,0,0,0],[4,4,0,9,33,0,0,0,0],[2,32,0,0,15,1,0,0,0],[2,4,0,10,34,0,0,0,0],[2,24,0,0,23,1,0,0,0],[0,6,0,0,44,0,0,0,0],[0,5,0,0,45,0,0,0,0]]],[2,3,"pt","airline",[[30,13,0,2,5,0,0,0,0],[11,5,0,23,11,0,0,0,0],[13,23,0,2,10,1,1,0,0],[9,3,0,15,23,0,0,0,0],[12,20,0,0,16,1,0,1,0],[4,8,0,10,27,1,0,0,0],[3,7,0,8,31,1,0,0,0]]],[2,3,"pt","retail",[[20,20,0,2,8,0,0,0,0],[11,6,1,17,12,2,1,0,0],[13,27,0,5,4,0,0,1,0],[5,11,0,7,27,0,0,0,0],[3,30,0,2,14,0,0,1,0],[2,10,1,9,25,2,0,1,0],[1,10,0,2,36,0,0,1,0]]],[2,3,"pt","telecom",[[34,2,0,12,2,0,0,0,0],[13,3,0,19,15,0,0,0,0],[6,40,0,1,2,0,0,1,0],[10,2,0,20,18,0,0,0,0],[4,30,0,3,13,0,0,0,0],[2,11,0,5,31,0,0,1,0],[2,9,0,5,34,0,0,0,0]]],[2,3,"zh","airline",[[27,13,1,4,5,0,0,0,0],[2,7,1,8,32,0,0,0,0],[6,16,1,2,21,1,0,3,0],[1,7,1,6,35,0,0,0,0],[5,13,1,1,26,1,0,3,0],[0,3,1,1,44,1,0,0,0],[0,2,1,0,46,1,0,0,0]]],[2,3,"zh","retail",[[29,8,1,5,5,0,0,2,0],[8,5,1,18,16,0,1,1,0],[1,24,2,4,14,1,0,4,0],[5,5,1,11,26,0,0,2,0],[0,19,2,1,23,1,0,4,0],[0,3,1,5,35,2,0,4,0],[0,2,1,1,40,2,0,4,0]]],[2,3,"zh","telecom",[[31,4,0,8,1,0,6,0,0],[8,6,0,10,20,0,2,4,0],[1,27,0,0,15,0,0,7,0],[6,6,0,11,21,0,2,4,0],[1,23,0,0,19,0,0,7,0],[0,9,0,0,35,0,0,6,0],[0,8,0,0,36,0,0,6,0]]],[2,4,"en","airline",[[40,3,0,4,3,0,0,0,0],[8,10,0,10,22,0,0,0,0],[29,8,1,9,3,0,0,0,0],[7,9,0,9,25,0,0,0,0],[28,7,0,8,7,0,0,0,0],[5,9,0,9,27,0,0,0,0],[5,8,0,7,30,0,0,0,0]]],[2,4,"en","retail",[[31,6,0,8,5,0,0,0,0],[7,14,0,5,24,0,0,0,0],[13,25,0,2,9,0,0,1,0],[4,10,0,7,29,0,0,0,0],[7,21,0,3,18,0,0,1,0],[2,14,0,0,34,0,0,0,0],[1,10,0,0,39,0,0,0,0]]],[2,4,"en","telecom",[[46,1,0,2,1,0,0,0,0],[15,7,0,5,23,0,0,0,0],[29,15,0,4,2,0,0,0,0],[15,6,0,5,24,0,0,0,0],[27,15,0,5,3,0,0,0,0],[12,9,0,5,24,0,0,0,0],[12,8,0,5,25,0,0,0,0]]],[2,4,"es","airline",[[39,3,0,3,5,0,0,0,0],[7,12,0,4,27,0,0,0,0],[7,21,0,4,18,0,0,0,0],[6,13,0,4,27,0,0,0,0],[7,18,0,4,21,0,0,0,0],[2,12,0,2,34,0,0,0,0],[2,12,0,2,34,0,0,0,0]]],[2,4,"es","retail",[[35,1,0,12,2,0,0,0,0],[5,19,0,4,22,0,0,0,0],[3,25,0,2,20,0,0,0,0],[4,11,0,5,30,0,0,0,0],[3,17,0,1,29,0,0,0,0],[3,13,0,0,34,0,0,0,0],[3,7,0,0,40,0,0,0,0]]],[2,4,"es","telecom",[[48,0,0,2,0,0,0,0,0],[6,13,0,6,25,0,0,0,0],[14,26,1,4,5,0,0,0,0],[6,12,0,6,26,0,0,0,0],[14,24,1,4,7,0,0,0,0],[2,13,0,2,33,0,0,0,0],[2,12,0,2,34,0,0,0,0]]],[2,4,"hi","airline",[[40,2,0,4,4,0,0,0,0],[12,6,0,7,25,0,0,0,0],[6,5,0,4,34,0,0,1,0],[12,6,0,7,25,0,0,0,0],[6,4,0,4,35,0,0,1,0],[2,2,0,5,40,0,0,1,0],[2,2,0,5,40,0,0,1,0]]],[2,4,"hi","retail",[[32,3,0,10,5,0,0,0,0],[2,15,0,3,30,0,0,0,0],[0,6,1,1,41,1,0,0,0],[1,10,0,3,36,0,0,0,0],[0,4,1,1,43,1,0,0,0],[0,3,0,0,46,1,0,0,0],[0,2,0,0,47,1,0,0,0]]],[2,4,"hi","telecom",[[42,0,0,7,0,0,1,0,0],[9,7,0,10,23,0,0,1,0],[4,21,0,4,20,0,0,1,0],[9,6,0,10,24,0,0,1,0],[4,17,0,4,24,0,0,1,0],[2,8,0,1,38,0,0,1,0],[2,8,0,1,38,0,0,1,0]]],[2,4,"ko","airline",[[27,12,0,4,7,0,0,0,0],[0,5,1,6,38,0,0,0,0],[1,21,0,2,25,1,0,0,0],[0,6,0,2,42,0,0,0,0],[1,17,0,2,30,0,0,0,0],[0,6,0,1,43,0,0,0,0],[0,6,0,1,43,0,0,0,0]]],[2,4,"ko","retail",[[24,7,0,11,8,0,0,0,0],[0,10,0,2,38,0,0,0,0],[6,19,0,2,20,1,0,2,0],[0,5,0,0,45,0,0,0,0],[4,9,0,2,33,1,0,1,0],[0,3,0,0,47,0,0,0,0],[0,2,0,0,48,0,0,0,0]]],[2,4,"ko","telecom",[[37,0,0,13,0,0,0,0,0],[2,6,0,3,38,1,0,0,0],[7,24,3,3,9,4,0,0,0],[0,6,0,5,38,1,0,0,0],[6,18,2,4,15,5,0,0,0],[0,6,0,1,42,1,0,0,0],[0,5,0,1,43,1,0,0,0]]],[2,4,"pt","airline",[[40,3,0,3,4,0,0,0,0],[7,9,0,8,26,0,0,0,0],[21,15,0,3,10,0,0,1,0],[6,6,0,7,31,0,0,0,0],[21,11,0,3,14,0,0,1,0],[5,7,0,4,34,0,0,0,0],[5,5,0,4,36,0,0,0,0]]],[2,4,"pt","retail",[[36,4,0,3,7,0,0,0,0],[4,14,0,8,23,0,1,0,0],[3,37,0,1,8,0,0,1,0],[4,12,0,9,25,0,0,0,0],[3,30,0,0,16,0,0,1,0],[0,13,0,0,36,0,0,1,0],[0,11,0,0,38,0,0,1,0]]],[2,4,"pt","telecom",[[35,1,0,14,0,0,0,0,0],[8,8,0,7,27,0,0,0,0],[20,26,0,3,0,0,1,0,0],[7,5,0,8,30,0,0,0,0],[15,19,0,9,7,0,0,0,0],[6,7,0,4,32,0,1,0,0],[6,5,0,5,34,0,0,0,0]]],[2,4,"zh","airline",[[39,2,0,3,6,0,0,0,0],[3,7,0,8,32,0,0,0,0],[13,10,0,13,10,1,1,2,0],[3,6,0,7,34,0,0,0,0],[11,8,0,13,14,1,1,2,0],[0,4,0,6,40,0,0,0,0],[0,3,0,5,42,0,0,0,0]]],[2,4,"zh","retail",[[36,2,0,5,5,0,0,2,0],[4,10,0,6,28,0,1,1,0],[7,20,0,2,16,1,1,3,0],[3,8,0,6,31,0,0,2,0],[6,15,0,1,23,1,1,3,0],[0,4,0,3,39,0,1,3,0],[0,3,0,3,40,0,1,3,0]]],[2,4,"zh","telecom",[[35,0,0,9,0,0,6,0,0],[6,8,0,5,25,0,4,2,0],[10,17,1,4,11,0,0,7,0],[5,7,0,6,26,0,4,2,0],[9,15,0,5,13,1,0,7,0],[2,7,0,4,31,0,0,6,0],[2,6,0,4,32,0,0,6,0]]],[2,5,"en","airline",[[39,4,0,3,4,0,0,0,0],[10,8,0,19,13,0,0,0,0],[28,10,0,8,4,0,0,0,0],[8,8,0,17,17,0,0,0,0],[25,10,0,6,9,0,0,0,0],[6,8,0,18,18,0,0,0,0],[5,8,0,16,21,0,0,0,0]]],[2,5,"en","retail",[[30,7,0,8,5,0,0,0,0],[12,9,0,11,18,0,0,0,0],[21,17,0,5,6,0,0,1,0],[5,9,0,13,23,0,0,0,0],[12,16,0,5,16,0,0,1,0],[4,12,0,8,26,0,0,0,0],[2,9,0,5,34,0,0,0,0]]],[2,5,"en","telecom",[[46,1,0,2,1,0,0,0,0],[14,8,0,5,23,0,0,0,0],[27,17,0,6,0,0,0,0,0],[13,8,0,6,23,0,0,0,0],[26,16,0,6,2,0,0,0,0],[10,11,0,5,24,0,0,0,0],[10,10,0,5,25,0,0,0,0]]],[2,5,"es","airline",[[42,0,0,4,4,0,0,0,0],[12,7,0,13,18,0,0,0,0],[8,20,0,6,15,1,0,0,0],[12,7,0,13,18,0,0,0,0],[7,18,0,7,18,0,0,0,0],[5,9,0,8,28,0,0,0,0],[5,9,0,8,28,0,0,0,0]]],[2,5,"es","retail",[[32,4,0,9,5,0,0,0,0],[12,12,0,12,14,0,0,0,0],[2,26,0,2,20,0,0,0,0],[8,7,0,12,23,0,0,0,0],[2,18,0,2,28,0,0,0,0],[2,14,0,1,33,0,0,0,0],[2,8,0,1,39,0,0,0,0]]],[2,5,"es","telecom",[[47,1,0,2,0,0,0,0,0],[12,7,0,4,27,0,0,0,0],[10,31,0,4,5,0,0,0,0],[12,6,0,4,28,0,0,0,0],[9,30,0,5,6,0,0,0,0],[3,12,0,3,32,0,0,0,0],[3,11,0,3,33,0,0,0,0]]],[2,5,"hi","airline",[[37,5,0,3,5,0,0,0,0],[11,7,0,12,20,0,0,0,0],[3,8,0,4,34,0,0,1,0],[11,7,0,9,23,0,0,0,0],[3,7,0,4,35,0,0,1,0],[1,3,0,5,40,0,0,1,0],[1,3,0,5,40,0,0,1,0]]],[2,5,"hi","retail",[[19,16,0,9,6,0,0,0,0],[5,12,0,13,20,0,0,0,0],[2,5,0,1,42,0,0,0,0],[1,10,0,7,32,0,0,0,0],[0,5,0,0,45,0,0,0,0],[0,3,0,1,46,0,0,0,0],[0,2,0,0,48,0,0,0,0]]],[2,5,"hi","telecom",[[42,0,0,7,0,0,1,0,0],[11,5,0,13,20,0,0,1,0],[0,25,0,5,19,0,0,1,0],[11,4,0,13,21,0,0,1,0],[0,21,0,5,23,0,0,1,0],[0,10,0,3,36,0,0,1,0],[0,10,0,3,36,0,0,1,0]]],[2,5,"ko","airline",[[27,12,0,6,5,0,0,0,0],[1,5,0,8,35,1,0,0,0],[5,17,0,5,23,0,0,0,0],[1,5,0,5,39,0,0,0,0],[3,15,0,4,28,0,0,0,0],[1,5,0,2,42,0,0,0,0],[1,5,0,2,42,0,0,0,0]]],[2,5,"ko","retail",[[13,18,0,6,13,0,0,0,0],[2,8,0,7,33,0,0,0,0],[11,14,0,7,16,0,1,1,0],[0,5,0,1,44,0,0,0,0],[1,12,0,1,35,0,0,1,0],[0,3,0,2,45,0,0,0,0],[0,2,0,0,48,0,0,0,0]]],[2,5,"ko","telecom",[[32,5,0,13,0,0,0,0,0],[1,7,0,6,36,0,0,0,0],[9,25,0,5,11,0,0,0,0],[0,6,0,6,38,0,0,0,0],[7,19,0,4,20,0,0,0,0],[0,6,0,3,41,0,0,0,0],[0,5,0,2,43,0,0,0,0]]],[2,5,"pt","airline",[[38,5,0,3,4,0,0,0,0],[8,8,0,18,16,0,0,0,0],[17,19,0,3,10,0,0,1,0],[8,4,0,15,23,0,0,0,0],[16,16,0,3,14,0,0,1,0],[5,7,0,12,26,0,0,0,0],[5,5,0,11,29,0,0,0,0]]],[2,5,"pt","retail",[[39,1,0,4,6,0,0,0,0],[7,11,0,9,22,0,1,0,0],[5,35,0,1,8,0,1,0,0],[6,10,0,8,26,0,0,0,0],[4,29,0,1,15,0,1,0,0],[0,13,0,2,34,0,1,0,0],[0,11,0,1,37,0,1,0,0]]],[2,5,"pt","telecom",[[36,0,0,14,0,0,0,0,0],[12,4,0,10,24,0,0,0,0],[28,18,0,2,1,0,0,1,0],[9,3,0,13,25,0,0,0,0],[20,14,0,10,6,0,0,0,0],[7,6,0,7,29,0,0,1,0],[6,5,0,8,31,0,0,0,0]]],[2,5,"zh","airline",[[38,3,0,5,4,0,0,0,0],[5,5,0,7,33,0,0,0,0],[7,16,0,10,14,0,1,2,0],[5,4,0,7,34,0,0,0,0],[7,12,0,9,19,0,0,3,0],[0,4,0,5,41,0,0,0,0],[0,3,0,5,42,0,0,0,0]]],[2,5,"zh","retail",[[37,1,0,6,4,0,0,2,0],[5,9,0,11,23,0,0,2,0],[2,25,0,2,17,0,1,3,0],[5,6,0,10,27,0,0,2,0],[1,20,0,1,24,0,1,3,0],[0,4,0,1,41,0,1,3,0],[0,3,0,0,43,0,1,3,0]]],[2,5,"zh","telecom",[[35,0,0,9,0,0,6,0,0],[4,10,0,2,28,0,0,6,0],[9,19,0,5,10,0,2,5,0],[4,8,0,2,30,0,0,6,0],[8,16,0,6,13,0,2,5,0],[2,7,0,1,34,0,0,6,0],[2,6,0,1,35,0,0,6,0]]],[3,4,"en","airline",[[32,1,0,12,5,0,0,0,0],[11,18,0,6,13,0,1,1,0],[19,4,0,16,7,0,3,0,1],[10,12,0,6,22,0,0,0,0],[14,1,0,19,13,0,3,0,0],[6,7,0,6,27,0,2,2,0],[6,4,0,5,33,0,1,1,0]]],[3,4,"en","retail",[[30,6,0,9,5,0,0,0,0],[11,21,0,1,17,0,0,0,0],[7,12,0,8,23,0,0,0,0],[10,10,0,1,29,0,0,0,0],[3,9,0,7,31,0,0,0,0],[1,13,0,1,35,0,0,0,0],[1,8,0,0,41,0,0,0,0]]],[3,4,"en","telecom",[[43,2,0,5,0,0,0,0,0],[17,12,0,3,18,0,0,0,0],[2,1,0,31,16,0,0,0,0],[17,12,0,3,18,0,0,0,0],[2,0,0,30,18,0,0,0,0],[2,0,0,15,33,0,0,0,0],[2,0,0,15,33,0,0,0,0]]],[3,4,"es","airline",[[31,4,0,11,4,0,0,0,0],[10,20,0,1,19,0,0,0,0],[2,5,0,9,34,0,0,0,0],[8,16,0,2,24,0,0,0,0],[2,2,0,9,37,0,0,0,0],[0,5,0,4,41,0,0,0,0],[0,2,0,4,44,0,0,0,0]]],[3,4,"es","retail",[[35,2,0,12,1,0,0,0,0],[6,12,0,3,29,0,0,0,0],[1,3,0,4,42,0,0,0,0],[5,9,0,4,32,0,0,0,0],[1,2,0,3,44,0,0,0,0],[1,1,0,2,46,0,0,0,0],[1,0,0,2,47,0,0,0,0]]],[3,4,"es","telecom",[[42,0,0,8,0,0,0,0,0],[9,16,0,3,22,0,0,0,0],[1,0,0,17,30,1,0,1,0],[9,13,0,3,25,0,0,0,0],[1,0,0,17,31,1,0,0,0],[0,1,0,4,45,0,0,0,0],[0,1,0,4,45,0,0,0,0]]],[3,4,"hi","airline",[[31,3,0,13,3,0,0,0,0],[14,15,0,4,16,0,1,0,0],[4,4,0,5,34,0,1,2,0],[10,12,0,8,19,0,1,0,0],[3,3,0,6,35,0,1,2,0],[3,1,0,3,40,0,1,2,0],[2,1,0,4,40,0,1,2,0]]],[3,4,"hi","retail",[[29,3,0,13,5,0,0,0,0],[4,31,0,1,14,0,0,0,0],[0,7,0,1,40,2,0,0,0],[2,23,0,2,23,0,0,0,0],[0,2,0,1,45,2,0,0,0],[0,6,0,0,43,1,0,0,0],[0,2,0,0,47,1,0,0,0]]],[3,4,"hi","telecom",[[44,0,0,6,0,0,0,0,0],[16,21,0,3,10,0,0,0,0],[0,1,0,8,41,0,0,0,0],[14,19,0,5,12,0,0,0,0],[0,1,0,8,41,0,0,0,0],[0,1,0,3,46,0,0,0,0],[0,1,0,3,46,0,0,0,0]]],[3,4,"ko","airline",[[18,8,0,13,11,0,0,0,0],[3,12,0,3,29,1,0,2,0],[1,19,1,2,27,0,0,0,0],[0,8,0,2,38,0,0,2,0],[1,8,0,2,39,0,0,0,0],[0,10,0,1,38,0,0,1,0],[0,5,0,1,43,0,0,1,0]]],[3,4,"ko","retail",[[15,7,0,20,8,0,0,0,0],[1,23,0,1,24,0,0,1,0],[1,4,0,6,35,1,1,2,0],[0,9,0,0,41,0,0,0,0],[1,0,0,5,41,1,0,2,0],[0,5,0,0,44,0,0,1,0],[0,1,0,0,49,0,0,0,0]]],[3,4,"ko","telecom",[[45,0,0,5,0,0,0,0,0],[4,9,0,1,35,1,0,0,0],[2,0,0,8,33,6,0,0,1],[4,8,0,1,36,1,0,0,0],[2,0,0,8,33,6,0,0,1],[0,0,0,1,48,1,0,0,0],[0,0,0,1,48,1,0,0,0]]],[3,4,"pt","airline",[[30,2,0,13,5,0,0,0,0],[10,24,0,5,11,0,0,0,0],[9,7,0,15,18,0,0,1,0],[10,14,0,3,23,0,0,0,0],[9,3,0,15,22,0,0,1,0],[4,10,0,5,30,0,0,1,0],[4,7,0,5,33,0,0,1,0]]],[3,4,"pt","retail",[[20,2,0,19,9,0,0,0,0],[8,21,0,5,13,0,0,3,0],[1,17,0,3,29,0,0,0,0],[4,8,0,9,29,0,0,0,0],[0,5,0,3,42,0,0,0,0],[0,11,0,0,36,0,0,3,0],[0,3,0,0,47,0,0,0,0]]],[3,4,"pt","telecom",[[45,1,0,4,0,0,0,0,0],[12,20,0,3,15,0,0,0,0],[6,1,0,18,25,0,0,0,0],[11,19,0,4,16,0,0,0,0],[6,1,0,18,25,0,0,0,0],[3,4,0,8,35,0,0,0,0],[3,4,0,8,35,0,0,0,0]]],[3,4,"zh","airline",[[28,3,0,13,5,0,1,0,0],[3,7,0,8,31,0,0,1,0],[6,2,0,20,19,1,1,1,0],[2,5,0,8,34,0,0,1,0],[4,2,0,20,21,1,1,1,0],[0,1,0,5,42,0,1,1,0],[0,0,0,4,44,0,1,1,0]]],[3,4,"zh","retail",[[31,3,0,9,6,0,1,0,0],[6,21,0,5,17,0,0,1,0],[1,3,1,8,34,0,1,2,0],[4,12,0,5,28,0,0,1,0],[0,1,0,7,38,1,1,2,0],[0,5,0,3,39,0,1,2,0],[0,1,0,3,43,0,1,2,0]]],[3,4,"zh","telecom",[[45,0,0,5,0,0,0,0,0],[7,13,0,8,22,0,0,0,0],[0,1,0,14,34,1,0,0,0],[7,12,0,8,23,0,0,0,0],[0,1,0,14,34,1,0,0,0],[0,0,0,6,44,0,0,0,0],[0,0,0,6,44,0,0,0,0]]],[3,5,"en","airline",[[31,2,0,11,6,0,0,0,0],[19,10,0,8,11,0,2,0,0],[18,5,0,16,7,0,2,2,0],[15,7,0,10,18,0,0,0,0],[11,4,0,18,14,0,2,1,0],[9,4,0,12,21,0,3,1,0],[7,3,0,13,25,0,1,1,0]]],[3,5,"en","retail",[[30,6,0,8,6,0,0,0,0],[15,17,0,8,10,0,0,0,0],[12,7,0,14,17,0,0,0,0],[10,10,0,8,22,0,0,0,0],[8,4,0,9,29,0,0,0,0],[5,9,0,7,29,0,0,0,0],[4,5,0,3,38,0,0,0,0]]],[3,5,"en","telecom",[[44,1,0,4,1,0,0,0,0],[16,13,0,3,18,0,0,0,0],[3,0,0,30,17,0,0,0,0],[16,13,0,3,18,0,0,0,0],[2,0,0,30,18,0,0,0,0],[2,0,0,13,35,0,0,0,0],[2,0,0,13,35,0,0,0,0]]],[3,5,"es","airline",[[34,1,0,12,3,0,0,0,0],[19,11,0,6,14,0,0,0,0],[3,4,0,11,31,1,0,0,0],[17,7,0,8,18,0,0,0,0],[3,1,0,11,35,0,0,0,0],[1,4,0,12,33,0,0,0,0],[1,1,0,12,36,0,0,0,0]]],[3,5,"es","retail",[[32,5,0,9,4,0,0,0,0],[7,11,0,17,15,0,0,0,0],[1,3,0,3,43,0,0,0,0],[4,10,0,16,20,0,0,0,0],[1,2,0,3,44,0,0,0,0],[1,1,0,2,46,0,0,0,0],[1,0,0,2,47,0,0,0,0]]],[3,5,"es","telecom",[[42,0,0,7,1,0,0,0,0],[11,14,0,5,20,0,0,0,0],[0,1,0,14,34,0,0,1,0],[10,12,0,6,22,0,0,0,0],[0,1,0,14,35,0,0,0,0],[0,1,0,6,43,0,0,0,0],[0,1,0,6,43,0,0,0,0]]],[3,5,"hi","airline",[[28,6,0,12,4,0,0,0,0],[13,16,0,9,11,0,1,0,0],[1,7,0,6,33,0,0,3,0],[11,11,0,8,19,0,1,0,0],[1,5,0,6,35,0,0,3,0],[1,3,0,5,38,0,0,3,0],[1,2,0,5,39,0,0,3,0]]],[3,5,"hi","retail",[[21,11,0,7,11,0,0,0,0],[16,19,0,2,13,0,0,0,0],[1,6,0,2,41,0,0,0,0],[5,20,0,3,22,0,0,0,0],[0,2,0,0,48,0,0,0,0],[1,5,0,0,44,0,0,0,0],[0,2,0,0,48,0,0,0,0]]],[3,5,"hi","telecom",[[44,0,0,6,0,0,0,0,0],[22,15,0,2,11,0,0,0,0],[0,1,0,5,44,0,0,0,0],[21,12,0,3,14,0,0,0,0],[0,1,0,5,44,0,0,0,0],[0,1,0,3,46,0,0,0,0],[0,1,0,3,46,0,0,0,0]]],[3,5,"ko","airline",[[19,7,0,14,10,0,0,0,0],[4,11,0,5,27,1,0,2,0],[7,14,0,3,26,0,0,0,0],[3,5,0,3,37,0,0,2,0],[3,6,0,4,37,0,0,0,0],[2,8,0,1,38,0,0,1,0],[2,3,0,1,43,0,0,1,0]]],[3,5,"ko","retail",[[10,12,0,9,19,0,0,0,0],[6,18,0,3,22,0,0,1,0],[3,2,0,16,26,0,0,3,0],[1,8,0,0,41,0,0,0,0],[1,0,0,1,46,0,0,2,0],[0,5,0,2,42,0,0,1,0],[0,1,0,0,49,0,0,0,0]]],[3,5,"ko","telecom",[[40,5,0,5,0,0,0,0,0],[2,11,0,5,32,0,0,0,0],[2,0,0,12,35,0,0,1,0],[2,10,0,4,34,0,0,0,0],[2,0,0,9,38,0,0,1,0],[0,0,0,3,47,0,0,0,0],[0,0,0,2,48,0,0,0,0]]],[3,5,"pt","airline",[[29,3,0,12,6,0,0,0,0],[20,14,0,6,10,0,0,0,0],[7,9,0,12,21,0,1,0,0],[17,7,0,6,20,0,0,0,0],[7,5,0,11,26,0,1,0,0],[6,8,0,10,25,0,1,0,0],[6,5,0,9,29,0,1,0,0]]],[3,5,"pt","retail",[[20,2,0,23,5,0,0,0,0],[12,17,0,3,15,0,2,1,0],[3,15,0,4,28,0,0,0,0],[5,7,0,9,29,0,0,0,0],[1,4,0,5,40,0,0,0,0],[0,11,0,3,33,0,0,3,0],[0,3,0,2,45,0,0,0,0]]],[3,5,"pt","telecom",[[46,0,0,4,0,0,0,0,0],[18,14,0,4,14,0,0,0,0],[5,2,0,25,18,0,0,0,0],[18,12,0,4,16,0,0,0,0],[5,2,0,25,18,0,0,0,0],[4,3,0,10,33,0,0,0,0],[4,3,0,10,33,0,0,0,0]]],[3,5,"zh","airline",[[30,1,0,13,5,0,0,1,0],[4,6,0,8,31,0,0,1,0],[5,3,0,12,28,0,1,1,0],[2,5,0,10,32,0,0,1,0],[5,1,0,10,32,0,1,1,0],[0,1,0,4,43,0,1,1,0],[0,0,0,4,44,0,1,1,0]]],[3,5,"zh","retail",[[33,1,0,9,6,0,1,0,0],[10,17,0,6,16,0,0,1,0],[2,3,0,2,40,0,1,2,0],[7,9,0,8,25,0,0,1,0],[0,1,0,2,44,0,1,2,0],[1,4,0,1,41,0,0,3,0],[0,1,0,1,45,0,0,3,0]]],[3,5,"zh","telecom",[[45,0,0,5,0,0,0,0,0],[4,16,0,2,28,0,0,0,0],[0,1,0,16,33,0,0,0,0],[4,15,0,2,29,0,0,0,0],[0,1,0,16,33,0,0,0,0],[0,0,0,3,47,0,0,0,0],[0,0,0,3,47,0,0,0,0]]],[4,5,"en","airline",[[41,3,0,1,5,0,0,0,0],[12,6,0,17,15,0,0,0,0],[31,7,0,5,6,0,0,1,0],[11,5,0,14,20,0,0,0,0],[29,7,0,2,12,0,0,0,0],[8,6,0,16,20,0,0,0,0],[8,4,0,13,25,0,0,0,0]]],[4,5,"en","retail",[[33,6,0,5,6,0,0,0,0],[9,3,0,14,24,0,0,0,0],[10,5,0,16,19,0,0,0,0],[7,4,0,11,28,0,0,0,0],[7,3,0,10,30,0,0,0,0],[0,2,0,12,36,0,0,0,0],[0,1,0,7,42,0,0,0,0]]],[4,5,"en","telecom",[[46,2,0,2,0,0,0,0,0],[12,8,0,7,23,0,0,0,0],[24,9,0,9,8,0,0,0,0],[12,8,0,7,23,0,0,0,0],[23,9,0,9,9,0,0,0,0],[10,7,0,5,28,0,0,0,0],[10,7,0,5,28,0,0,0,0]]],[4,5,"es","airline",[[42,0,0,4,4,0,0,0,0],[10,1,0,15,24,0,0,0,0],[6,5,0,8,30,1,0,0,0],[9,1,0,16,24,0,0,0,0],[6,5,0,8,31,0,0,0,0],[1,3,0,12,34,0,0,0,0],[1,3,0,12,34,0,0,0,0]]],[4,5,"es","retail",[[40,7,0,1,2,0,0,0,0],[7,2,0,17,24,0,0,0,0],[1,4,0,3,42,0,0,0,0],[6,3,0,14,27,0,0,0,0],[1,3,0,3,43,0,0,0,0],[1,2,0,2,45,0,0,0,0],[1,2,0,2,45,0,0,0,0]]],[4,5,"es","telecom",[[49,1,0,0,0,0,0,0,0],[5,7,0,11,27,0,0,0,0],[6,12,0,8,23,0,0,1,0],[5,7,0,11,27,0,0,0,0],[6,12,0,8,23,0,0,1,0],[1,3,0,5,41,0,0,0,0],[1,3,0,5,41,0,0,0,0]]],[4,5,"hi","airline",[[39,5,0,1,5,0,0,0,0],[12,7,0,11,20,0,0,0,0],[3,7,0,4,36,0,0,0,0],[12,7,0,8,23,0,0,0,0],[3,7,0,4,36,0,0,0,0],[1,6,0,5,38,0,0,0,0],[1,6,0,5,38,0,0,0,0]]],[4,5,"hi","retail",[[26,16,0,2,6,0,0,0,0],[3,2,0,15,30,0,0,0,0],[0,1,0,3,44,0,0,2,0],[2,2,0,6,40,0,0,0,0],[0,1,0,0,47,0,0,2,0],[0,0,0,1,48,0,0,1,0],[0,0,0,0,49,0,0,1,0]]],[4,5,"hi","telecom",[[50,0,0,0,0,0,0,0,0],[14,5,0,10,21,0,0,0,0],[2,6,0,3,39,0,0,0,0],[14,5,0,10,21,0,0,0,0],[2,6,0,3,39,0,0,0,0],[0,3,0,3,44,0,0,0,0],[0,3,0,3,44,0,0,0,0]]],[4,5,"ko","airline",[[24,7,0,9,10,0,0,0,0],[1,5,0,8,34,1,0,1,0],[1,2,0,9,37,0,0,1,0],[0,2,0,6,42,0,0,0,0],[1,2,0,6,41,0,0,0,0],[0,1,0,3,46,0,0,0,0],[0,1,0,3,46,0,0,0,0]]],[4,5,"ko","retail",[[17,18,0,2,13,0,0,0,0],[1,1,0,8,40,0,0,0,0],[3,5,0,16,25,0,0,1,0],[0,0,0,1,49,0,0,0,0],[2,4,0,0,43,0,0,1,0],[0,0,0,2,48,0,0,0,0],[0,0,0,0,50,0,0,0,0]]],[4,5,"ko","telecom",[[45,5,0,0,0,0,0,0,0],[2,3,0,4,40,0,1,0,0],[2,8,0,10,23,0,2,5,0],[2,3,0,3,41,0,1,0,0],[2,8,0,8,25,0,1,6,0],[0,1,0,2,46,0,1,0,0],[0,1,0,1,47,0,1,0,0]]],[4,5,"pt","airline",[[39,4,0,2,5,0,0,0,0],[10,5,0,16,19,0,0,0,0],[15,9,0,5,21,0,0,0,0],[10,3,0,13,24,0,0,0,0],[15,9,0,4,22,0,0,0,0],[5,4,0,12,29,0,0,0,0],[5,4,0,11,30,0,0,0,0]]],[4,5,"pt","retail",[[39,0,0,4,7,0,0,0,0],[5,8,0,12,25,0,0,0,0],[0,4,0,7,39,0,0,0,0],[5,8,0,9,28,0,0,0,0],[0,3,0,6,41,0,0,0,0],[0,0,0,3,47,0,0,0,0],[0,0,0,2,48,0,0,0,0]]],[4,5,"pt","telecom",[[49,0,0,1,0,0,0,0,0],[12,3,0,10,25,0,0,0,0],[17,7,0,13,13,0,0,0,0],[12,3,0,10,25,0,0,0,0],[17,7,0,13,13,0,0,0,0],[6,5,0,8,31,0,0,0,0],[6,5,0,8,31,0,0,0,0]]],[4,5,"zh","airline",[[40,2,0,3,5,0,0,0,0],[5,6,0,7,32,0,0,0,0],[11,16,0,6,16,0,1,0,0],[5,5,0,7,33,0,0,0,0],[11,14,0,5,19,0,0,1,0],[3,3,0,2,42,0,0,0,0],[3,2,0,2,43,0,0,0,0]]],[4,5,"zh","retail",[[40,1,0,3,6,0,0,0,0],[8,3,0,8,31,0,0,0,0],[3,7,0,2,37,0,0,1,0],[7,2,0,8,33,0,0,0,0],[1,7,0,2,39,0,0,1,0],[1,3,0,1,45,0,0,0,0],[1,3,0,0,46,0,0,0,0]]],[4,5,"zh","telecom",[[50,0,0,0,0,0,0,0,0],[4,11,0,2,33,0,0,0,0],[8,6,0,8,27,0,0,1,0],[4,11,0,2,33,0,0,0,0],[8,6,0,8,27,0,0,1,0],[2,4,0,1,43,0,0,0,0],[2,4,0,1,43,0,0,0,0]]]],"rules":["T","I","G","TI","TG","IG","TIG"]},"sample":"case,old_task,old_interaction,old_generation,new_task,new_interaction,new_generation,new_tool\n1,1,1,1,1,0,1,0\n2,1,1,1,1,1,1,1\n3,0,1,1,1,1,1,0\n4,1,1,1,1,1,?,0\n5,1,0,0,1,1,0,0\n6,0,1,1,1,1,1,0\n7,1,1,1,1,1,1,0\n8,1,0,1,0,0,1,0\n9,1,1,1,1,1,1,0\n10,0,1,0,1,1,0,1\n11,1,1,1,1,1,1,0\n12,1,1,1,1,1,1,0\n"}</script>
+<script>/* Same Call · no runtime dependencies. Shared by the offline page and the CLI. */
+"use strict";
+const SameCall = (() => {
+  const rules = ["T", "I", "G", "TI", "TG", "IG", "TIG"];
+  const fields = ["nonresponse", "interruption", "selectivity", "monologue", "tool_misuse"];
+  const order = "10?";
+  const MAX_BYTES = 3000000;
+  const MAX_ROWS = 100000;
+  const headers = [
+    "case,task,interaction,generation",
+    "case,task,interaction,generation,tool",
+    "case,old_task,old_interaction,old_generation,new_task,new_interaction,new_generation",
+    "case,old_task,old_interaction,old_generation,new_task,new_interaction,new_generation,new_tool",
+  ];
+  function reject(code, line = 0) {
+    const e = new Error(code + (line ? " @ " + line : ""));
+    e.code = code;
+    e.line = line;
+    throw e;
+  }
+  function read(text) {
+    if (typeof text !== "string" || text.length > MAX_BYTES) reject("size");
+    const lines = text
+      .replace(/^\uFEFF/, "")
+      .replace(/\r\n?/g, "\n")
+      .replace(/\n$/, "")
+      .split("\n");
+    const type = headers.indexOf(lines[0]);
+    if (type < 0) reject("header", 1);
+    const paired = type > 1,
+      hasTool = Boolean(type % 2);
+    const cols = lines[0].split(",").length;
+    const n = lines.length - 1;
+    if (n < 1 || n > MAX_ROWS) reject("length");
+    const rows = Array(n);
+    for (let i = 1; i <= n; i++) {
+      if (lines[i].length > 32) reject("format", i + 1);
+      const [id, ...values] = lines[i].split(",");
+      if (values.length !== cols - 1 || values.some((x) => x.length !== 1 || !order.includes(x)))
+        reject("format", i + 1);
+      if (!/^[1-9]\d{0,5}$/.test(id) || Number(id) > n || rows[Number(id) - 1])
+        reject("number", i + 1);
+      const mark = hasTool ? values.pop() : "?";
+      const now = values.slice(-3).join("") + "????" + mark;
+      const old = paired ? values.slice(0, 3).join("") + "?????" : null;
+      rows[Number(id) - 1] = [Number(id), old, now];
+    }
+    return { paired, hasTool, n, rows };
+  }
+  function combine(a, b) {
+    if (a.paired || b.paired || a.n !== b.n) reject("mismatch");
+    return {
+      n: a.n,
+      paired: true,
+      hasTool: b.hasTool,
+      rows: a.rows.map(([id, , bits], i) => [id, bits, b.rows[i][2]]),
+    };
+  }
+  function state(bits, rule) {
+    let result = 0;
+    for (const k of rule) {
+      const v = bits["TIG".indexOf(k)];
+      if (v === "0") return 1;
+      if (v === "?") result = 2;
+    }
+    return result;
+  }
+  const zero = () => [0, 0, 0];
+  function tally(bins, rule, flag = "tool_misuse") {
+    if (!rules.includes(rule) || !fields.includes(flag)) reject("mode");
+    const counts = zero(),
+      task = zero(),
+      byCheck = [zero(), zero(), zero()];
+    const flags = zero(),
+      missing = zero();
+    const taskSplit = [0, 0, 0, 0, 0];
+    const col = 3 + fields.indexOf(flag);
+    let n = 0,
+      taskAlso = 0,
+      taskFail = 0,
+      taskUnknown = 0;
+    for (const [bits, num] of bins) {
+      const status = state(bits, rule);
+      counts[status] += num;
+      if (status === 0) flags[order.indexOf(bits[col])] += num;
+      const t = order.indexOf(bits[0]);
+      task[t] += num;
+      if (t === 0) {
+        if (status === 0) taskAlso += num;
+        else if (status === 1) taskFail += num;
+        else taskUnknown += num;
+        const i = bits[1] === "0",
+          g = bits[2] === "0";
+        const which = i && g ? 3 : i ? 1 : g ? 2 : bits[1] === "1" && bits[2] === "1" ? 0 : 4;
+        taskSplit[which] += num;
+      }
+      for (let k = 0; k < 3; k++) {
+        byCheck[k][order.indexOf(bits[k])] += num;
+        if (bits[k] === "?") missing[k] += num;
+      }
+      n += num;
+    }
+    if (!n) reject("empty");
+    const chosen = [...rule].map((x) => byCheck["TIG".indexOf(x)]);
+    const low = Math.max(0, chosen.reduce((s, c) => s + c[0], 0) - (chosen.length - 1) * n);
+    const high = n - Math.max(...chosen.map((c) => c[1]));
+    return {
+      n,
+      counts,
+      task,
+      flags,
+      taskSplit,
+      taskAlso,
+      taskFail,
+      taskUnknown,
+      byCheck,
+      missing,
+      lo: counts[0],
+      hi: counts[0] + counts[2],
+      low,
+      high,
+    };
+  }
+  function select(data, id, lang = "*", domain = "*") {
+    return data.bins
+      .filter(
+        ([i, l, d]) => i === id && (lang === "*" || lang === l) && (domain === "*" || domain === d),
+      )
+      .map((row) => [row[3], row[4]]);
+  }
+  function transitions(data, a, b, lang, domain, rule) {
+    if (data.rules.indexOf(rule) < 0 || a === b) reject("mode");
+    const hits = Array(9).fill(0);
+    for (const [i, j, l, d, q] of data.pairs) {
+      if (
+        i !== Math.min(a, b) ||
+        j !== Math.max(a, b) ||
+        (lang !== "*" && lang !== l) ||
+        (domain !== "*" && domain !== d)
+      )
+        continue;
+      q[data.rules.indexOf(rule)].forEach((x, k) => {
+        hits[a < b ? k : 3 * (k % 3) + Math.floor(k / 3)] += x;
+      });
+    }
+    if (!hits.some(Boolean)) reject("empty");
+    return hits;
+  }
+  function sign(left, right) {
+    if (left.n !== right.n) reject("mismatch");
+    return left.lo > right.hi ? 1 : right.lo > left.hi ? -1 : 0;
+  }
+  function review(local, rule = "TIG") {
+    if (!rules.includes(rule)) reject("mode");
+    const matrix = local.paired ? Array(9).fill(0) : null;
+    const prev = local.paired ? new Map() : null,
+      now = new Map(),
+      queue = [];
+    for (const [id, old, next] of local.rows) {
+      const a = old ? state(old, rule) : null,
+        b = state(next, rule);
+      if (matrix) {
+        matrix[a * 3 + b]++;
+        prev.set(old, (prev.get(old) || 0) + 1);
+      }
+      now.set(next, (now.get(next) || 0) + 1);
+      const reason =
+        b === 1 && (!matrix || a === 0)
+          ? matrix
+            ? "lost"
+            : "fail"
+          : b === 2
+            ? "unknown"
+            : b === 0 && next[7] === "1"
+              ? "tool"
+              : "";
+      if (reason) queue.push([id, reason, old ? order[a] : "", order[b], ...next.slice(0, 3)]);
+    }
+    const before = prev ? tally(prev, rule) : null;
+    const after = tally(now, rule);
+    return { before, after, rule, matrix, queue, hasTool: local.hasTool };
+  }
+  function estimate(lost, unknown, flagged, minutes, repeats = 1) {
+    if (
+      ![lost, unknown, flagged].every((x) => Number.isInteger(x) && x >= 0 && x <= MAX_ROWS) ||
+      !Number.isFinite(minutes) ||
+      minutes < 0.1 ||
+      minutes > 120 ||
+      !Number.isInteger(repeats) ||
+      repeats < 1 ||
+      repeats > 10
+    )
+      reject("budget");
+    const cases = lost + unknown + flagged;
+    return { cases, minutes: Math.round(cases * minutes * repeats * 100) / 100 };
+  }
+  function queueCSV(result) {
+    const lines = [
+      "case,reason,old_result,new_result,new_task,new_interaction,new_generation,checks",
+    ];
+    const bucket = { lost: [], fail: [], unknown: [], tool: [] };
+    for (const row of result.queue) bucket[row[1]].push(row.join(",") + "," + result.rule);
+    return lines.concat(...Object.values(bucket)).join("\r\n") + "\r\n";
+  }
+  return {
+    rules,
+    headers,
+    fields,
+    order,
+    read,
+    combine,
+    state,
+    tally,
+    select,
+    transitions,
+    sign,
+    review,
+    estimate,
+    queueCSV,
+    MAX_BYTES,
+    MAX_ROWS,
+  };
+})();
+if (typeof module === "object" && module.exports) module.exports = SameCall;</script>
+<script>/* Visible controls affect only this open document. */
+"use strict";
+(() => {
+  const C = SameCall;
+  const $ = (name) => document.getElementById(name);
+  const { hist, pairs, sample } = JSON.parse($("assets").textContent);
+  const product = hist.submissions;
+  const vg = (id) => product[id].name;
+  const labels = [
+    "Ava Zero",
+    "Gemini 3.8 Live · Extended",
+    "GPT Live 1",
+    "Grok Voice Think Fast 2.0",
+    "Phonic 1.1",
+    "Phonic 1",
+  ];
+  const short = ["Ava Zero", "Gemini", "GPT Live 1", "Grok", "Phonic 1.1", "Phonic 1"];
+  const locales = {
+    "*": ["6 languages", "全部六种语言"],
+    en: ["English", "英语"],
+    es: ["Spanish", "西班牙语"],
+    pt: ["Portuguese", "葡萄牙语"],
+    hi: ["Hindi", "印地语"],
+    ko: ["Korean", "韩语"],
+    zh: ["Mandarin", "普通话"],
+  };
+  const areas = {
+    "*": ["3 domains", "全部三个领域"],
+    airline: ["Airline", "航空"],
+    retail: ["Retail", "零售"],
+    telecom: ["Telecom", "电信"],
+  };
+  const req = {
+    TIG: ["All three checks", "三项都过"],
+    T: ["Task only", "只看任务"],
+    TI: ["Task + interaction", "任务和交互"],
+    TG: ["Task + generation", "任务和语音生成"],
+    I: ["Interaction only", "只看交互"],
+    G: ["Generation only", "只看语音生成"],
+    IG: ["Interaction + generation", "交互和语音生成"],
+  };
+  const signals = {
+    tool_misuse: ["Tool use", "工具使用"],
+    nonresponse: ["Response", "响应"],
+    interruption: ["Interruptions", "抢话"],
+    selectivity: ["Selectivity", "辨别插话"],
+    monologue: ["Monologue", "独白"],
+  };
+  const pairedHeaders = C.headers;
+  let zh = /(^#|-)zh(?:-|$)/.test(location.hash);
+  let joint = true,
+    local = null,
+    localKind = "",
+    result = null,
+    error = "",
+    line = 0,
+    serial = 0;
+  const t = (en, cn) => (zh ? cn : en);
+  const text = (id, s) => ($(id).textContent = s);
+  const html = (id, s) => ($(id).innerHTML = s);
+  const val = (id) => $(id).value;
+  const per = (x, n, d = 1) => (n ? ((100 * x) / n).toFixed(d) + "%" : "—");
+  const rowscore = (i, l, d, r, f) => C.tally(C.select(hist, i, l, d), r, f);
+  const dict = (d, key) => t(...d[key]);
+  const status = () => [t("Pass", "通过"), t("Fail", "失败"), t("Open", "待定")];
+  const sw = (id, on) => $(id).setAttribute("aria-pressed", String(on));
+  function options(id, map, defaultValue) {
+    const previous = val(id) || defaultValue;
+    $(id).replaceChildren(...Object.entries(map).map(([k, n]) => new Option(t(...n), k)));
+    $(id).value = previous;
+  }
+  const named = () => Object.fromEntries(labels.map((name, i) => [i, [name, name]]));
+  const filters = () => [val("locale"), val("area"), val("rule")];
+  function plot(i) {
+    const r = rowscore(i, "*", "*", "TIG"),
+      [yes, , , , open] = r.taskSplit;
+    const n = joint ? yes : r.task[0],
+      miss = joint ? r.taskFail : 0,
+      u = joint ? open : 0;
+    const cells = [n, miss, u, r.n - r.task[0]];
+    const colors = ["var(--dot)", "var(--coral)", "var(--amber)", "var(--fog)"];
+    let start = 0,
+      grid = "";
+    cells.forEach((count, k) => {
+      // Short paths, arranged by outcome. No cell corresponds to an identified record.
+      let path = "";
+      for (let h = 0; h < count; h++) {
+        const p = start + h;
+        path += "M" + ((p % 30) * 10 + 1) + " " + (Math.floor(p / 30) * 10 + 1) + "h8v8h-8Z";
+      }
+      grid += '<path fill="' + colors[k] + '" d="' + path + '"/>';
+      start += count;
+    });
+    const s = joint
+      ? t(miss + " quality misses", miss + " 次质量未过")
+      : t(r.n - n + " task misses", r.n - n + " 次任务未过");
+    const hint = joint ? t(u + " open", u + " 次待定") : per(n, r.n);
+    return (
+      "<figure><figcaption>" +
+      labels[i] +
+      '</figcaption><div class="num">' +
+      n +
+      "<small>/ 900</small></div>" +
+      '<svg class="dots" viewBox="0 0 300 300" aria-hidden="true">' +
+      grid +
+      '</svg><div class="miniCount"><b>' +
+      s +
+      "</b><span>" +
+      hint +
+      "</span></div></figure>"
+    );
+  }
+  function hero() {
+    sw("joint", joint);
+    sw("solo", !joint);
+    html("gallery", plot(0) + plot(4));
+    const keys = [["dot", joint ? t("All passed", "三项都过") : t("Task passed", "任务通过")]];
+    if (joint)
+      keys.push(
+        ["coral", t("Task passed, quality failed", "任务过，质量未过")],
+        ["amber", t("Open", "待定")],
+      );
+    keys.push(["fog", t("Task failed", "任务失败")]);
+    html(
+      "key",
+      keys.map(([c, s]) => '<span style="--color:var(--' + c + ')">' + s + "</span>").join(""),
+    );
+    text(
+      "explain",
+      joint
+        ? t(
+            "Sorted by outcome in each panel. Even if all open cases passed, the counts would be 348 and 90.",
+            "每张图各自按结果排列。即使待定全部通过，两边也分别是 348 和 90 次。",
+          )
+        : t(
+            "Same totals. But 67 scenarios passed only on the left and 67 only on the right.",
+            "总数相同。左侧独有的通过题有 67 道，右侧也有 67 道。",
+          ),
+    );
+  }
+  function cellText(c, i) {
+    return (
+      '<div class="cells ' +
+      ["ok", "bad", ""][i] +
+      '"><small>' +
+      status()[i] +
+      "</small>" +
+      c +
+      "</div>"
+    );
+  }
+  function bars(x) {
+    const w = (r) => (100 * r) / x.n + "%";
+    const s = x.lo === x.hi ? per(x.lo, x.n) : per(x.lo, x.n) + " – " + per(x.hi, x.n);
+    return (
+      '<div class="stack"><div class="base" aria-hidden="true">' +
+      [0, 2, 1]
+        .map(
+          (ix) =>
+            '<div style="background:var(--' +
+            ["dot", "coral", "amber"][ix] +
+            ");width:" +
+            w(x.counts[ix]) +
+            '"></div>',
+        )
+        .join("") +
+      "</div><span>" +
+      s +
+      "</span></div>"
+    );
+  }
+  function renderResults() {
+    const [l, d, r] = filters();
+    const set = product.map((_, i) => rowscore(i, l, d, r));
+    const n = set[0].n;
+    let flips = 0,
+      substantial = 0;
+    const buttons = [];
+    for (let a = 0; a < set.length; a++)
+      for (let b = a + 1; b < set.length; b++) {
+        const s = set[a],
+          u = set[b];
+        const gap = (x, y) =>
+          x[0] > y[0] + y[2] ? x[0] - y[0] - y[2] : x[0] + x[2] < y[0] ? x[0] + x[2] - y[0] : 0;
+        const task = gap(s.task, u.task);
+        const score = gap(s.counts, u.counts);
+        const opposite = task * score < 0;
+        const strong = opposite && Math.min(Math.abs(task), Math.abs(score)) * 50 >= n;
+        if (opposite) flips++;
+        if (strong) substantial++;
+        const desc = opposite
+          ? t(strong ? "Reversal · ≥2 pp" : "Reversal", strong ? "反转 · ≥2 个百分点" : "反转")
+          : !task || !score
+            ? t("Tie or overlap", "持平或重叠")
+            : t("Same order", "顺序不变");
+        buttons.push(
+          '<button data-choice="' +
+            a +
+            "," +
+            b +
+            '" class="' +
+            (opposite ? "warn" : "") +
+            '">' +
+            short[a] +
+            " / " +
+            short[b] +
+            "<span>" +
+            desc +
+            " ↘</span></button>",
+        );
+      }
+    const intro = t(
+      "<b>" +
+        n +
+        "</b> slots each. Compared with task alone, <b>" +
+        flips +
+        " of 15</b> pairs reverse order. " +
+        substantial +
+        " clear a two-point gap in both directions.",
+      "每套系统 <b>" +
+        n +
+        "</b> 题。与只看任务相比，15 对中有 <b>" +
+        flips +
+        " 对</b>顺序反转，其中 " +
+        substantial +
+        " 对在两个方向上都至少相差 2 个百分点。",
+    );
+    html("scope", intro + (n === 50 ? t(" Exploratory sample.", " 单一小组，结果仅供探索。") : ""));
+    const headers = [
+      t("Submission", "公开提交"),
+      t("Possible pass rate", "可能通过率范围"),
+      ...status(),
+    ];
+    html(
+      "grid",
+      '<div class="rrow hd">' +
+        headers
+          .map((x, j) => '<div class="' + ["product", "stack", "", "", ""][j] + '">' + x + "</div>")
+          .join("") +
+        "</div>" +
+        set
+          .map(
+            (x, i) =>
+              '<div class="rrow data"><div class="product"><b>' +
+              labels[i] +
+              "</b><span>" +
+              product[i].vendor +
+              " · " +
+              product[i].date.slice(5) +
+              "</span></div>" +
+              bars(x) +
+              x.counts.map(cellText).join("") +
+              "</div>",
+          )
+          .join(""),
+    );
+    text(
+      "unknown",
+      t(
+        "Green = confirmed pass. Orange = at least one required check failed. Yellow = open. The range puts open cases at either extreme. It does not measure sampling variation. Dates show month and day in 2026.",
+        "绿色代表确认通过，橙色代表至少一项必选检查失败，黄色代表待定。区间用待定全部失败和全部通过计算，不包含抽样波动。日期为 2026 年提交月日。",
+      ),
+    );
+    const columns = [
+      t("Entry", "原始名称"),
+      t("Task", "任务"),
+      t("Interaction", "交互"),
+      t("Generation", "语音生成"),
+      t("Separate bounds", "只知单项时"),
+      t("Same call", "对齐后"),
+    ];
+    html(
+      "singles",
+      "<table><thead><tr>" +
+        columns.map((x) => "<th>" + x + "</th>").join("") +
+        "</tr></thead><tbody>" +
+        set
+          .map(
+            (x, i) =>
+              "<tr><td>" +
+              vg(i) +
+              "</td>" +
+              x.byCheck.map(([p, f]) => "<td>" + p + "/" + (p + f) + "</td>").join("") +
+              "<td>" +
+              x.low +
+              "–" +
+              x.high +
+              "</td><td>" +
+              x.lo +
+              "–" +
+              x.hi +
+              "</td></tr>",
+          )
+          .join("") +
+        "</tbody></table>",
+    );
+    text(
+      "denoms",
+      t(
+        "Each single check uses passes / known verdicts. The last columns bound the count for the selected rule, first from separate totals, then from aligned calls, out of all " +
+          n +
+          " slots.",
+        "单项列是通过数 / 有明确结果的题数。后两列针对选定规则，分别给出只知道单项总数、按通话对齐后的可能通过数范围，分母均为 " +
+          n +
+          "。",
+      ),
+    );
+    html("vs", buttons.join(""));
+    text(
+      "opposite",
+      t(
+        "Select a pair to see the aligned attempts. A reversal requires non-overlapping ranges in opposite directions. No significance tests.",
+        "点击任一对查看逐题变化。反转要求两边区间严格错开且方向相反。未做显著性检验。",
+      ),
+    );
+  }
+
+  function boxes(arr) {
+    return (
+      '<div class="miniGrid">' +
+      arr
+        .map(([v, s, css]) => '<div class="' + (css || "") + '"><b>' + v + "</b>" + s + "</div>")
+        .join("") +
+      "</div>"
+    );
+  }
+  function renderMatrix(id, a, b, m, la, lb) {
+    const n = b.n;
+    if (!a) {
+      html(
+        id,
+        '<div><div class="mini">' +
+          t("SINGLE RUN", "单组结果") +
+          '</div><div class="bigLine">' +
+          b.lo +
+          " / " +
+          n +
+          "</div>" +
+          t("Confirmed passes", "确认通过") +
+          "</div>" +
+          boxes(b.counts.map((v, i) => [v, status()[i], ["won", "lost", ""][i]])),
+      );
+      return;
+    }
+    const head = '<div class="mini">' + t("CONFIRMED PASSES  /  ", "确认通过  /  ") + n + "</div>";
+    const summary =
+      "<div>" +
+      head +
+      '<div class="bigLine">' +
+      a.lo +
+      " <b>→</b> " +
+      b.lo +
+      "</div><b>" +
+      la +
+      " → " +
+      lb +
+      "</b>" +
+      boxes([
+        [m[1], t("Pass → fail", "过 → 未过"), "lost"],
+        [m[3], t("Fail → pass", "未过 → 过"), "won"],
+        [m[0], t("Both pass", "两边都过"), ""],
+      ]) +
+      "</div>";
+    const h = status();
+    const box =
+      '<div class="matrix"><p class="note">' +
+      t("A in rows · B in columns", "行是 A，列是 B") +
+      "</p><table><thead><tr><th>A ↓ B →</th>" +
+      h.map((v) => '<th scope="col">' + v + "</th>").join("") +
+      "</tr></thead><tbody>" +
+      h
+        .map(
+          (s, j) =>
+            '<tr><th scope="row">' +
+            s +
+            "</th>" +
+            h
+              .map(
+                (_, i) =>
+                  '<td class="' +
+                  (i === 2 || j === 2 ? "caution" : i === j ? "" : j === 0 ? "lost" : "won") +
+                  '">' +
+                  m[3 * j + i] +
+                  "</td>",
+              )
+              .join("") +
+            "</tr>",
+        )
+        .join("") +
+      "</tbody></table></div>";
+    html(id, summary + box);
+  }
+  function renderMix() {
+    const focus = val("focus"),
+      w = Number(val("share")),
+      a = Number(val("old")),
+      b = Number(val("new"));
+    text("percent", w + "%");
+    function parts(i, rule) {
+      const base = rowscore(i, "*", "*", rule),
+        main = rowscore(i, focus, "*", rule);
+      const rate = (k) => 5 * w * main[k] + (100 - w) * (base[k] - main[k]);
+      return { lo: rate("lo"), hi: rate("hi"), n: 75000, source: main };
+    }
+    const percent = (x) => per(x, 75000, 2);
+    const fmt = (o) => (o.lo === o.hi ? percent(o.lo) : percent(o.lo) + "–" + percent(o.hi));
+    const raw = (o) => o.source.lo + (o.source.hi > o.source.lo ? "–" + o.source.hi : "") + "/150";
+    const cards = ["T", "TIG"].map((rule) => {
+      const x = parts(a, rule),
+        y = parts(b, rule);
+      const dir = C.sign(x, y);
+      return (
+        "<div>" +
+        dict(req, rule) +
+        "<b>" +
+        fmt(x) +
+        " → " +
+        fmt(y) +
+        "</b><i>" +
+        t("Higher", "较高") +
+        " · " +
+        (dir === 1 ? "A" : dir === -1 ? "B" : t("Tie or overlap", "持平或重叠")) +
+        "</i><p>" +
+        dict(locales, focus) +
+        " · " +
+        raw(x) +
+        " → " +
+        raw(y) +
+        "</p></div>"
+      );
+    });
+    html("blended", cards.join(""));
+    text(
+      "tipping",
+      t(
+        "This post-hoc scenario reweights existing results. It adds no trials. A small difference may disappear on a rerun. The two raw ranges use only the focus language.",
+        "这是看过结果后的试算，调整权重不会增加样本量。微小差距可能在复测时消失。卡片下方为主要语言的原始通过数范围。",
+      ),
+    );
+  }
+  let liveReview = null;
+  function makeControls(id, localMode) {
+    const p = id + "-";
+    const last = $(p + "flag")
+      ? [val(p + "flag"), val(p + "min"), val(p + "times")]
+      : ["tool_misuse", "3", "1"];
+    html(
+      id,
+      '<div class="work"><div class="settings"><div class="filters cost"><label><span>' +
+        t("Flag on passes", "通过后复查") +
+        '</span><select id="' +
+        p +
+        'flag"></select></label>' +
+        "<label><span>" +
+        t("Minutes", "每题分钟") +
+        '</span><input id="' +
+        p +
+        'min" type="number" min="0.1" max="120" step="0.1"></label>' +
+        "<label><span>" +
+        t("Repeats", "重复次数") +
+        '</span><input id="' +
+        p +
+        'times" type="number" min="1" max="10" step="1"></label></div><div id="' +
+        p +
+        'list"></div></div>' +
+        '<div class="answer" id="' +
+        p +
+        'answer" aria-live="polite"></div></div>',
+    );
+    options(p + "flag", localMode ? { tool_misuse: signals.tool_misuse } : signals, last[0]);
+    $(p + "flag").disabled = localMode;
+    $(p + "min").value = last[1];
+    $(p + "times").value = last[2];
+    $(p + "min").oninput = $(p + "times").oninput = () => cost(id);
+    if (!localMode) $(p + "flag").onchange = renderPair;
+  }
+  function cost(id) {
+    const localMode = id === "localReview",
+      v = localMode ? result : liveReview;
+    if (!v) return;
+    const p = id + "-",
+      a = $(p + "answer");
+    const lost = v.before ? v.matrix[1] : v.after.counts[1],
+      u = v.after.counts[2],
+      f = v.after.flags[0];
+    const data = [
+      [lost, v.before ? t("Lost", "从过到未过") : t("Failed", "未过"), "lost"],
+      [u, t("Open", "待定")],
+      [v.hasTool ? f : "—", t("Flagged pass", "过但有标记")],
+    ];
+    html(p + "list", boxes(data));
+    const minutes = Number(val(p + "min")),
+      times = Number(val(p + "times"));
+    let effort;
+    try {
+      if (!$(p + "min").validity.valid) throw new Error("minutes");
+      effort = C.estimate(lost, u, f, minutes, times);
+    } catch {
+      a.classList.add("invalid");
+      a.textContent = t(
+        "Use 0.1–120 minutes in tenths and 1–10 whole repeats.",
+        "每题 0.1 至 120 分钟，保留一位小数。重复 1 至 10 次，填整数。",
+      );
+      return;
+    }
+    a.classList.remove("invalid");
+    html(
+      p + "answer",
+      "<b>" +
+        t(effort.cases + " cases", "复查 " + effort.cases + " 题") +
+        " · <strong>" +
+        t((effort.minutes / 60).toFixed(1) + " h", (effort.minutes / 60).toFixed(1) + " 小时") +
+        "</strong></b><p>" +
+        t(
+          effort.cases +
+            " × " +
+            minutes +
+            " min × " +
+            times +
+            " = " +
+            effort.minutes +
+            " min. Planning example only.",
+          effort.cases +
+            " × " +
+            minutes +
+            " 分钟 × " +
+            times +
+            " 次 = " +
+            effort.minutes +
+            " 分钟。工时为假设。",
+        ) +
+        "</p>",
+    );
+  }
+  function renderPair() {
+    const [l, d, r] = filters(),
+      a = Number(val("old")),
+      b = Number(val("new"));
+    const flag = val("review-flag"),
+      before = rowscore(a, l, d, r),
+      after = rowscore(b, l, d, r, flag);
+    const matrix = C.transitions(pairs, a, b, l, d, r);
+    liveReview = { before, after, matrix, hasTool: true };
+    renderMatrix("duo", before, after, matrix, short[a], short[b]);
+    text(
+      "setting",
+      dict(locales, l) +
+        " · " +
+        dict(areas, d) +
+        " · " +
+        dict(req, r) +
+        t("  Change ↑", "  调整 ↑"),
+    );
+    text(
+      "matrixNote",
+      t(
+        "Of " +
+          before.lo +
+          " scenarios that passed in A, " +
+          matrix[0] +
+          " passed in B, " +
+          matrix[1] +
+          " failed and " +
+          matrix[2] +
+          " are unresolved. One try each. These are observations under different conditions.",
+        "A 通过的 " +
+          before.lo +
+          " 题里，B 仍然通过 " +
+          matrix[0] +
+          " 题，失败 " +
+          matrix[1] +
+          " 题，待定 " +
+          matrix[2] +
+          " 题。每题只试一次，两次测试条件有差别。",
+      ),
+    );
+    renderMix();
+    cost("review");
+    const [f, c, u] = after.flags;
+    text(
+      "flagNote",
+      t(
+        "Among B passes, " +
+          f +
+          " flagged, " +
+          c +
+          " clear, " +
+          u +
+          " unknown. A single flag can coexist with an interaction pass. A flag requests review. It does not prove a business error.",
+        "B 通过的题中，所选标记有 " +
+          f +
+          " 次触发、" +
+          c +
+          " 次未触发、" +
+          u +
+          " 次未知。交互规则允许只触发一项标记。标记提示复核，不能证明发生了实际业务差错。",
+      ),
+    );
+  }
+
+  function download(name, data) {
+    const link = document.createElement("a");
+    const url = URL.createObjectURL(new Blob([data], { type: "text/csv;charset=UTF-8" }));
+    link.href = url;
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+  }
+  const errors = {
+    header: [
+      "Use exactly one supported header. Extra columns are rejected.",
+      "使用指定表头。为保护隐私，不接受多余列。",
+    ],
+    size: ["The file exceeds 3 MB.", "文件超过 3 MB。"],
+    length: ["Use 1 to 100,000 data rows.", "需要 1 至 100,000 行数据。"],
+    format: [
+      "Use only 1, 0, ? in score columns. Check the number of columns.",
+      "分数只允许 1、0、?。请检查列数。",
+    ],
+    number: [
+      "Case numbers must run from 1 to N without gaps or duplicates.",
+      "临时题号必须覆盖 1 到 N，不可重复或缺失。",
+    ],
+    read: ["Could not read the file.", "读取失败。"],
+  };
+  function localView() {
+    const empty = !local;
+    $("localResult").hidden = empty;
+    $("status").classList.toggle("caution", Boolean(error));
+    result = null;
+    if (empty) {
+      text(
+        "status",
+        error
+          ? (line ? t("Line " + line + ". ", "第 " + line + " 行。") : "") + dict(errors, error)
+          : localKind === "busy"
+            ? t("Reading file…", "读取中…")
+            : t("No scores loaded.", "尚未载入任何分数。"),
+      );
+      html("localMatrix", "");
+      html("localReview", "");
+      $("queue").disabled = true;
+      text("listNote", "");
+      return;
+    }
+    if (!$("localReview-min")) makeControls("localReview", true);
+    result = C.review(local, val("mine"));
+    const { before, after, matrix, queue } = result;
+    const mode =
+      localKind === "example"
+        ? t("Fictional example", "虚构示例")
+        : t("Your local data", "本地数据");
+    text(
+      "status",
+      mode +
+        " · " +
+        local.n +
+        t(" cases · ", " 题 · ") +
+        (before ? t("Paired", "两版对比") : t("Single run", "单版")) +
+        " · " +
+        (local.hasTool ? t("Tool flag included", "含工具标记") : t("No tool column", "没有工具列")),
+    );
+    renderMatrix(
+      "localMatrix",
+      before,
+      after,
+      matrix,
+      t("Reference", "参照版"),
+      t("Candidate", "候选版"),
+    );
+    cost("localReview");
+    $("queue").disabled = !queue.length;
+    const n = queue.length;
+    text(
+      "listNote",
+      t(
+        n +
+          " cases for review. " +
+          (before
+            ? "New failures are listed only for confirmed prior passes."
+            : "All failures included."),
+        "需复查 " +
+          n +
+          " 题。" +
+          (before ? "没有计入 A 未确认通过且 B 明确失败的题。" : "已计入全部失败题。"),
+      ),
+    );
+  }
+  function clearData() {
+    serial++;
+    local = null;
+    localKind = "";
+    error = "";
+    line = 0;
+    $("file").value = "";
+    localView();
+  }
+  function loadScore(csv, kind) {
+    try {
+      local = C.read(csv);
+      localKind = kind;
+      error = "";
+      line = 0;
+    } catch (e) {
+      local = null;
+      localKind = "";
+      error = Object.hasOwn(errors, e.code) ? e.code : "read";
+      line = e.line || 0;
+    }
+    localView();
+  }
+  $("file").onchange = async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    clearData();
+    const stamp = serial;
+    if (f.size > C.MAX_BYTES) {
+      error = "size";
+      localView();
+      return;
+    }
+    localKind = "busy";
+    localView();
+    try {
+      const csv = await f.text();
+      if (stamp === serial) loadScore(csv, "file");
+    } catch {
+      if (stamp === serial) {
+        error = "read";
+        localView();
+      }
+    }
+  };
+  $("clear").onclick = clearData;
+  $("example").onclick = () => {
+    clearData();
+    loadScore(sample, "example");
+  };
+  $("download").onclick = () => download("same-call-example.csv", sample);
+  $("queue").onclick = () => {
+    if (result && result.queue.length) download("same-call-review.csv", C.queueCSV(result));
+  };
+  $("mine").onchange = localView;
+  window.addEventListener("pagehide", clearData);
+  function notes() {
+    const blocks = zh
+      ? [
+          [
+            "怎样对齐一通电话？",
+            "用公开的模拟编号把任务得分与两项质量判断连起来。范围是 6 份标准提交、6 种语言、3 个领域，每格 50 题。13 次基础设施故障保留为未知。跨提交只按同一题配对，对话各自生成。",
+          ],
+          [
+            "为什么和原榜有差别？",
+            "原榜的任务分数对各格已判分的成功率求平均，质量分数各自用已判的通话。这里把每次计划测试都算进分母。必选项全过才过，任一失败就失败，其余待定。区间表示缺测的可能影响。",
+          ],
+          [
+            "交互和生成怎样判分？",
+            "沿用发布者的规则。响应、抢话、辨别插话、独白和工具使用五项中，至少两项触发则交互失败。即使未知都触发也不足两项才通过。参与判定的语音片段中，问题比例超过四分之一则生成失败，判定不完整时可能待定。",
+          ],
+          [
+            "还缺什么证据？",
+            "一次模拟难以估计重复使用时的波动。日期、音色、运行条件和系统配置各有差异。分数不能保证真实订单状态或收入。跨版本配对和语言试算是在看过总表后追加的探索。",
+          ],
+        ]
+      : [
+          [
+            "How did we align calls?",
+            "A public simulation ID links the task reward to the two quality verdicts. Six standard submissions cover six languages and three domains, 50 tasks per cell. Thirteen infrastructure errors remain unknown. Across systems we align assigned scenarios. The conversations differ.",
+          ],
+          [
+            "Why can these rates differ?",
+            "The source averages task rates across cells and pools known verdicts for each quality measure. Here each scheduled slot counts. A required failure settles a miss. All selected checks must pass for a pass. The rest stay open. Ranges show missing data only.",
+          ],
+          [
+            "How is quality judged?",
+            "We keep the published verdicts. Interaction fails on two or more of five flags covering response, interruptions, selectivity, monologues and tool use. It passes only if even all unknown flags cannot bring it to two. Generation fails above 25% problematic eligible utterances. Incomplete judging can leave it open.",
+          ],
+          [
+            "What can change?",
+            "Each task was attempted once. Dates, voices, settings and runtime conditions vary. Scores cannot establish real bookings, repeatability or revenue. Cross-system pairing and language weighting were added after inspecting overall counts.",
+          ],
+        ];
+    html(
+      "notes",
+      blocks.map(([h, p]) => "<article><h3>" + h + "</h3><p>" + p + "</p></article>").join(""),
+    );
+  }
+  function language() {
+    document.documentElement.lang = zh ? "zh-CN" : "en";
+    document.title = t(
+      "Same Call · Did the same call pass all three checks?",
+      "Same Call · 同一通电话，三项都过了吗？",
+    );
+    for (const e of document.querySelectorAll("[data-en]"))
+      e.textContent = zh ? e.dataset.zh : e.dataset.en;
+    sw("langZh", zh);
+    sw("langEn", !zh);
+    $("logo").href = zh ? "#zh" : "#en";
+    for (const l of document.querySelectorAll("[data-dest]"))
+      l.href = "#" + l.dataset.dest + (zh ? "-zh" : "-en");
+    options("locale", locales, "*");
+    options("area", areas, "*");
+    options("focus", Object.fromEntries(Object.entries(locales).slice(1)), "zh");
+    options("rule", req, "TIG");
+    options("mine", req, "TIG");
+    options("old", named(), "5");
+    options("new", named(), "4");
+    makeControls("review", false);
+    if (local) makeControls("localReview", true);
+    hero();
+    renderResults();
+    renderPair();
+    localView();
+    notes();
+    text("templates", pairedHeaders.join("\n"));
+  }
+  function localeChange(next) {
+    zh = next;
+    const section = location.hash.match(/^#(all|moves|own|method)-(en|zh)$/);
+    const hash = "#" + (section ? section[1] + "-" : "") + (zh ? "zh" : "en");
+    try {
+      history.replaceState(null, "", hash);
+    } catch {
+      location.hash = hash;
+    }
+    language();
+  }
+  $("langZh").onclick = () => localeChange(true);
+  $("langEn").onclick = () => localeChange(false);
+  $("logo").onclick = () => window.scrollTo(0, 0);
+  $("joint").onclick = () => {
+    joint = true;
+    hero();
+  };
+  $("solo").onclick = () => {
+    joint = false;
+    hero();
+  };
+  $("focus").onchange = $("share").oninput = renderMix;
+  $("locale").onchange =
+    $("area").onchange =
+    $("rule").onchange =
+      () => {
+        renderResults();
+        renderPair();
+      };
+  function defaults() {
+    $("locale").value = "*";
+    $("area").value = "*";
+    $("rule").value = "TIG";
+    renderResults();
+    renderPair();
+  }
+  $("reset").onclick = defaults;
+  $("back").onclick = () => {
+    $("old").value = "5";
+    $("new").value = "4";
+    $("focus").value = "zh";
+    $("share").value = 60;
+    $("review-flag").value = "tool_misuse";
+    defaults();
+  };
+  $("vs").onclick = (e) => {
+    const button = e.target.closest("[data-choice]");
+    if (!button) return;
+    const [a, b] = button.dataset.choice.split(",");
+    $("old").value = a;
+    $("new").value = b;
+    renderPair();
+    $("moves").scrollIntoView();
+  };
+  $("flip").onclick = () => {
+    const tmp = val("old");
+    $("old").value = val("new");
+    $("new").value = tmp;
+    renderPair();
+  };
+  for (const k of ["old", "new"])
+    $(k).onchange = () => {
+      const other = k === "old" ? "new" : "old";
+      if (val(k) === val(other)) $(other).value = String((Number(val(k)) + 1) % 6);
+      renderPair();
+    };
+  language();
+  function go() {
+    const hit = location.hash.match(/^#(?:(all|moves|own|method)-)?(en|zh)$/);
+    if (!hit) return;
+    if (zh !== (hit[2] === "zh")) {
+      zh = !zh;
+      language();
+    }
+    if (hit[1]) $(hit[1]).scrollIntoView();
+    else window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", go);
+  window.addEventListener("load", go);
+  for (const link of document.querySelectorAll('a[href^="#"]')) {
+    const key = link.hash.slice(1);
+    if (!["all", "moves", "own", "method"].includes(key)) continue;
+    link.dataset.dest = key;
+    link.href = "#" + key + (zh ? "-zh" : "-en");
+    link.addEventListener("click", (e) => {
+      if (e.button || e.altKey || e.ctrlKey || e.shiftKey || e.metaKey) return;
+      e.preventDefault();
+      const h = "#" + key + (zh ? "-zh" : "-en");
+      if (location.hash === h) go();
+      else location.hash = h;
+    });
+  }
+  go();
+})();</script>
+</body></html>

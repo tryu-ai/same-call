@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Same Call · Did the same call pass all three checks?</title>
+<meta name="description" content="Two voice agents finished 786 of 900 simulated tasks each. Compare the same-call results across six submissions, then find retests in your own anonymous CSV. Local and open source.">
+<meta property="og:title" content="Both completed 786 tasks. What happens when you check the same call?">
+<meta property="og:description" content="Explore 5,400 simulated voice-agent trials, then compare your own releases offline.">
+<meta property="og:image" content="https://tryu-ai.github.io/same-call/preview.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<style>__CSS__</style></head>
+<body>
+<header class="bound top">
+<a class="word" id="logo" href="#en"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect rx="10" width="32" height="32" fill="#143c39"/><g fill="none" stroke="#bcf6be" stroke-width="2.3" stroke-linecap="round"><path d="M7 14v4M11.5 9v14M16 12v8M20.5 7v18M25 13v6"/></g></svg>Same Call</a>
+<nav>
+<a href="#all" data-en="Results" data-zh="六组结果"></a>
+<a href="#moves" data-en="What changed?" data-zh="逐题变化"></a>
+<a href="#own" data-en="Your CSV" data-zh="本地复测"></a>
+<a href="#method" data-en="Method" data-zh="方法"></a>
+</nav>
+<div class="switch"><button id="langZh" lang="zh">中文</button><button id="langEn" lang="en">EN</button></div>
+</header>
+<main>
+<noscript>This offline page requires JavaScript. 打开本地脚本后即可交互。</noscript>
+<div class="bound hero">
+<section class="intro">
+<div class="label"><span class="pulse"></span><span data-en="VOICE AGENTS  /  5,400 SIMULATED TRIALS" data-zh="语音智能体   /   5,400 次模拟测试"></span></div>
+<h1><span data-en="A tie at 786." data-zh="同样完成 786 次。"></span><br><em data-en="Still a tie?" data-zh="还算平手吗？"></em></h1>
+<p class="lead" data-en="Two systems each completed 786 of 900 tasks. How often did they also pass interaction and speech quality on that very call?" data-zh="两套系统各完成了 900 次模拟任务中的 786 次。如果同一通电话还要兼顾交互和语音生成质量，结果会怎样？"></p>
+<div class="row"><a class="primary" href="#all" data-en="Compare six systems ↓" data-zh="看全部六套系统 ↓"></a><a class="link" href="#own" data-en="Try my own CSV" data-zh="用自己的 CSV 复测"></a></div>
+<p class="note" data-en="Independent analysis of public τ³-Voice results. One attempt per task. Different settings. No customer calls." data-zh="独立复算公开的 τ³-Voice 成绩。每题只试一次，配置有差异。未使用客户来电。"></p>
+</section>
+<div class="print">
+<div class="row printHead"><span class="mini" data-en="ONE CELL = ONE TRIAL" data-zh="一格代表一次模拟测试"></span>
+<div class="switch"><button id="solo" data-en="Task" data-zh="仅看任务"></button><button id="joint" data-en="All three" data-zh="三项都过"></button></div></div>
+<div class="plots" id="gallery" aria-live="polite"></div>
+<div class="keys" id="key"></div><p class="legend" id="explain"></p>
+</div>
+</div>
+<div class="strip"><div class="bound">
+<div class="mini" data-en="THE TEST" data-zh="三种判断"></div>
+<div><b data-en="Task" data-zh="任务"></b><span data-en="Did the scenario succeed?" data-zh="模拟的任务做成了吗？"></span></div>
+<div><b data-en="Interaction" data-zh="交互"></b><span data-en="Did it handle turn-taking and tools?" data-zh="接话、让话和工具使用合格吗？"></span></div>
+<div><b data-en="Generation" data-zh="语音生成"></b><span data-en="Was the speech natural and faithful?" data-zh="语音的自然度与保真度合格吗？"></span></div>
+</div></div>
+<div class="bound">
+<section class="chapter" id="all">
+<div class="label" data-en="01   /   PUBLIC RESULTS" data-zh="01   /   公开结果"></div>
+<h2 data-en="Would you pick the same system?" data-zh="换一条验收条件，你还会做同一个选择吗？"></h2>
+<p class="lead" data-en="Choose a language, a domain and the checks you require on the same call. Every scheduled trial stays in the denominator." data-zh="选择语言、领域和同一通电话必须通过的检查。分母始终包含所有计划测试的题目。"></p>
+<div class="paper">
+<div class="filters">
+<label><span data-en="Language" data-zh="语言"></span><select id="locale"></select></label>
+<label><span data-en="Domain" data-zh="领域"></span><select id="area"></select></label>
+<label><span data-en="Required checks" data-zh="必须通过的项目"></span><select id="rule"></select></label>
+<button id="reset" data-en="Reset" data-zh="重置"></button>
+</div>
+<div id="scope" class="scope" aria-live="polite"></div>
+<div id="grid"></div>
+<p class="note" id="unknown"></p>
+<details><summary data-en="See the three separate checks and all 15 comparisons" data-zh="看各项通过数和全部 15 对比较"></summary>
+<div id="singles" class="scroll"></div><p class="note" id="denoms"></p><div id="vs" class="scopeLinks"></div><p class="note" id="opposite"></p></details>
+</div>
+</section>
+<section class="chapter" id="moves">
+<div class="label" data-en="02   /   MATCH THE TEST CASES" data-zh="02   /   按同一道题配对"></div>
+<h2 data-en="What do the totals hide?" data-zh="通过数的变化藏着多少需要复测的题？"></h2>
+<p class="lead" data-en="A and B attempted the same assigned scenarios. The conversations differed. A pass that turns into a fail is a reason to retest." data-zh="A 和 B 尝试的是同一批题，各自经历的对话不同。一次从通过变为失败，值得重新测试。"></p>
+<div class="paper">
+<div class="filters pair">
+<label><span data-en="A · Reference" data-zh="A · 参照"></span><select id="old"></select></label>
+<button id="flip" data-en="Swap" data-zh="互换"></button>
+<label><span data-en="B · Candidate" data-zh="B · 候选"></span><select id="new"></select></label>
+</div>
+<div class="row slim"><a href="#all" class="link" id="setting"></a><button id="back" data-en="Load version example" data-zh="看同厂两版示例"></button></div>
+<div class="duo" id="duo"></div>
+<p class="note" id="matrixNote"></p>
+<details class="blend" open>
+<summary data-en="What if one language dominates your calls?" data-zh="如果来电集中在一种语言，会怎样？"></summary>
+<p class="note" data-en="A separate what-if for the A and B above. Use all three domains equally. Split the remaining share evenly across five languages." data-zh="单独推演上面的 A 和 B。这里始终把三个领域等权，剩余占比均分给其他五种语言。"></p>
+<div class="row mixControls">
+<label><span data-en="Focus language" data-zh="主要语言"></span><select id="focus"></select></label>
+<label class="grow"><span data-en="Assumed share" data-zh="假设占比"></span><input id="share" type="range" min="0" max="100" value="60"></label><output id="percent" for="share"></output>
+</div>
+<div id="blended" class="blended"></div>
+<p class="note" id="tipping"></p>
+</details>
+<div class="divider"></div>
+<h3 data-en="Which calls would you check first?" data-zh="先把复查时间花在哪些题上？"></h3>
+<p class="note" data-en="Count A passes lost in B, B outcomes still unresolved, and B passes with a chosen flag. These groups do not overlap." data-zh="把 A 过而 B 没过的题、B 待定的题、B 通过但有指定标记的题分开数，三类互不重叠。"></p>
+<div id="review"></div>
+<p class="note" id="flagNote"></p>
+</div>
+</section>
+
+<section class="chapter" id="own">
+<div class="label" data-en="03   /   LOCAL REVIEW" data-zh="03   /   本地复测"></div>
+<h2 data-en="Make your own retest list." data-zh="生成自己的复测清单"></h2>
+<p class="lead" data-en="Already have test results? Use anonymous scores only. This page makes no network requests for your data. You can save the page and work offline." data-zh="已经有测试结果了？只需匿名分数。页面不会把文件发送到网上，保存本页也能断网使用。"></p>
+<div class="paper">
+<div class="localIntro">
+<div>
+<h3 data-en="1. Prepare an anonymous CSV" data-zh="1. 准备匿名 CSV"></h3>
+<p class="note" data-en="Assign each scenario a temporary number from 1 to N. Put A and B on one row only if both tried the same scenario. One attempt per system. No phone numbers, call IDs, transcripts or audio." data-zh="从 1 到 N 临时给每道题编号。两版都做了同一道题才放在一行，每版一次。禁止填写手机号、真实记录编号、文字对话或录音。"></p>
+<div class="row"><button id="download" data-en="Example CSV ↓" data-zh="下载示例 ↓"></button><button id="example" data-en="Try 12 fictional cases" data-zh="试用 12 道虚构题"></button></div>
+</div>
+<div><h3 data-en="2. Check the results" data-zh="2. 核对测试结果"></h3>
+<label class="file"><span data-en="Read a CSV on this device" data-zh="在本机读取一个 CSV"></span><input id="file" type="file" accept=".csv,text/csv"></label>
+<div class="row"><label class="grow"><span data-en="Required checks" data-zh="必须通过的项目"></span><select id="mine"></select></label><button id="clear" data-en="Clear" data-zh="清空"></button></div>
+</div>
+</div>
+<details id="headers"><summary data-en="Column formats, limits and examples" data-zh="表头、取值与限制"></summary>
+<p class="note" data-en="UTF-8 CSV. No quotes or spaces. 1 means pass, 0 fail and ? unknown. In the optional tool column 1 means flagged, 0 unflagged and ? unknown. Pick one header. For single runs, include every failed case. Maximum 3 MB and 100,000 rows." data-zh="UTF-8 CSV，不加引号或空格。1 为通过，0 为失败，? 为未知。可选工具列中 1 表示有标记，0 为无标记，? 为未知。任选一种表头。单次结果的清单会列出全部失败题。最多 3 MB 和 10 万行。"></p>
+<pre id="templates"></pre>
+<p class="note" data-en="Task, interaction and generation can stand for any three binary checks set before the test. A tool flag never changes a pass. Use the same scoring scheme and case mapping on both sides. A missing observation needs a ?, never an invented score." data-zh="任务、交互和语音生成三列也可以对应你事先定义的三项检查。工具标记不会改写通过结果。两版应使用同样的判断规则与题号。缺失的分数填 ?。"></p>
+</details>
+<p role="status" id="status" class="scope"></p>
+<div id="localResult" hidden>
+<div class="duo" id="localMatrix"></div>
+<div class="divider"></div><div id="localReview"></div>
+<div class="row"><button id="queue" class="primary" data-zh="导出复查题号 CSV ↓" data-en="Download retest CSV ↓"></button><span class="note" id="listNote"></span></div>
+<p class="note" data-en="lost = A passed and B failed. fail = failed single run. unknown = unresolved in B. tool = B passed with a tool flag. The CSV includes the case number, check outcomes and selected rule." data-zh="lost 表示 A 过而 B 失败，fail 是单次失败，unknown 是 B 待定，tool 是 B 过但工具有标记。导出文件含临时题号、各项结果与所选规则。"></p>
+</div>
+</div>
+</section>
+<section class="chapter" id="method">
+<div class="label" data-en="04   /   METHODS &amp; LIMITS" data-zh="04   /   方法与局限"></div>
+<h2 data-en="How to read these numbers" data-zh="这些数字能说明什么？"></h2>
+<div class="methods" id="notes"></div>
+<div class="row"><a class="primary" href="https://github.com/tryu-ai/same-call" data-en="Code and data ↗" data-zh="代码与数据 ↗"></a>
+<a class="link" href="https://github.com/tryu-ai/same-call/blob/main/STUDY.md" data-zh="完整分析 ↗" data-en="Full results ↗"></a>
+<a class="link" href="https://github.com/sierra-research/tau2-bench/blob/d92229001ad574251e4696545abcae1e74c3edaf/docs/glossary.md#interaction" data-en="Scoring definitions ↗" data-zh="原始计分规则 ↗"></a>
+<a class="link" href="https://taubench.com/leaderboard?benchmark=voice" data-en="τ-bench ↗" data-zh="τ-bench 原榜 ↗"></a>
+</div>
+</section>
+<footer><b>Same Call</b><span data-en="Independent, AI-assisted study · December 2026" data-zh="独立研究 · AI 辅助 · 2026 年 12 月"></span><a href="#logo" data-en="Top ↑" data-zh="回到顶部 ↑"></a></footer>
+</div>
+</main>
+<script id="assets" type="application/json">__DATA__</script>
+<script>__CORE__</script>
+<script>__APP__</script>
+</body></html>
